@@ -1,0 +1,1134 @@
+<?php
+session_start();
+
+if (
+    !isset($_SESSION["idCuenta"]) ||
+    !isset($_SESSION["rol"]) ||
+    !isset($_SESSION["tipoAcceso"]) ||
+    $_SESSION["rol"] !== "Administrador" ||
+    $_SESSION["tipoAcceso"] !== "Administrador"
+) {
+    header("Location: index.php");
+    exit;
+}
+
+ob_start();
+require_once "conexion.php";
+ob_end_clean();
+
+date_default_timezone_set("America/Mexico_City");
+
+
+function obtenerDatosMensuales($conexion)
+{
+    $inicio = new DateTime("first day of this month");
+    $inicio->modify("-11 months");
+
+    $fin = new DateTime("first day of next month");
+
+    $fechaInicio = $inicio->format("Y-m-d");
+    $fechaFin = $fin->format("Y-m-d");
+
+    $sql = "
+        SELECT
+            DATE_FORMAT(FechaCreacion, '%Y-%m') AS Mes,
+            COUNT(*) AS Total
+        FROM tickets
+        WHERE FechaCreacion >= :inicio
+          AND FechaCreacion < :fin
+        GROUP BY DATE_FORMAT(FechaCreacion, '%Y-%m')
+        ORDER BY Mes ASC
+    ";
+
+    $consulta = $conexion->prepare($sql);
+
+    $consulta->execute([
+        ":inicio" => $fechaInicio,
+        ":fin" => $fechaFin
+    ]);
+
+    $resultados = $consulta->fetchAll(PDO::FETCH_ASSOC);
+
+    $datosBD = [];
+
+    foreach ($resultados as $fila) {
+        $datosBD[$fila["Mes"]] = (int)$fila["Total"];
+    }
+
+    $meses = [
+        "01" => "Enero",
+        "02" => "Febrero",
+        "03" => "Marzo",
+        "04" => "Abril",
+        "05" => "Mayo",
+        "06" => "Junio",
+        "07" => "Julio",
+        "08" => "Agosto",
+        "09" => "Septiembre",
+        "10" => "Octubre",
+        "11" => "Noviembre",
+        "12" => "Diciembre"
+    ];
+
+    $datos = [];
+
+    $actual = clone $inicio;
+
+    while ($actual < $fin) {
+
+        $clave = $actual->format("Y-m");
+        $numeroMes = $actual->format("m");
+
+        $datos[] = [
+            "mes" => $meses[$numeroMes] . " " . $actual->format("Y"),
+            "total" => $datosBD[$clave] ?? 0
+        ];
+
+        $actual->modify("+1 month");
+    }
+
+    return $datos;
+}
+
+
+if (isset($_GET["actualizar"])) {
+
+    header("Content-Type: application/json; charset=UTF-8");
+
+    try {
+
+        echo json_encode(
+            obtenerDatosMensuales($conexion),
+            JSON_UNESCAPED_UNICODE
+        );
+
+    } catch (Throwable $e) {
+
+        http_response_code(500);
+
+        echo json_encode([
+            "error" => "No fue posible actualizar la gráfica."
+        ]);
+    }
+
+    exit;
+}
+
+
+try {
+
+    $datosMensuales = obtenerDatosMensuales($conexion);
+
+} catch (Throwable $e) {
+
+    die(
+        "No fue posible consultar los tickets: " .
+        htmlspecialchars($e->getMessage())
+    );
+}
+
+$datosJSON = json_encode(
+    $datosMensuales,
+    JSON_UNESCAPED_UNICODE
+);
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Tickets recibidos por mes</title>
+
+<style>
+
+:root {
+    --azul: #369DF7;
+    --azul-oscuro: #075DA6;
+    --azul-suave: #BADDFC;
+    --azul-profundo: #032645;
+    --fondo: #E7F3FE;
+    --blanco: #FFFFFF;
+    --texto: #253B50;
+    --gris: #6B7280;
+    --borde: #E1EEF8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: var(--fondo);
+
+    color: var(--texto);
+}
+
+
+/* =========================
+   ENCABEZADO PRINCIPAL
+========================= */
+
+.encabezado-principal {
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            110deg,
+            #075DA6 0%,
+            #369DF7 100%
+        );
+
+    color: #FFFFFF;
+
+    padding: 22px 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    box-shadow:
+        0 4px 14px rgba(3, 38, 69, .16);
+}
+
+.titulo-header h1 {
+
+    margin: 0;
+
+    font-size: 25px;
+
+    font-weight: 700;
+}
+
+.titulo-header p {
+
+    margin: 5px 0 0;
+
+    font-size: 14px;
+
+    opacity: .95;
+}
+
+.usuario-header {
+
+    text-align: right;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.usuario-header strong {
+
+    display: block;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.contenedor {
+
+    width: 92%;
+
+    max-width: 1200px;
+
+    margin: 35px auto 50px;
+}
+
+
+/* =========================
+   TARJETA PRINCIPAL
+========================= */
+
+.tarjeta {
+
+    background: var(--blanco);
+
+    border: 1px solid var(--azul-suave);
+
+    border-radius: 15px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 4px 14px rgba(3, 38, 69, .08);
+}
+
+
+/* =========================
+   TITULO + ICONO
+========================= */
+
+.titulo-grafica {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 0 0 24px;
+
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--borde);
+}
+
+
+/* ÍCONO */
+
+.icono-titulo {
+
+    width: 52px;
+
+    height: 52px;
+
+    min-width: 52px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #369DF7,
+            #075DA6
+        );
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 4px 10px rgba(7, 93, 166, .18);
+}
+
+.icono-titulo img {
+
+    width: 29px;
+
+    height: 29px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* TEXTO */
+
+.texto-titulo {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.texto-titulo h2 {
+
+    margin: 0 0 7px;
+
+    color: var(--azul-profundo);
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.descripcion {
+
+    margin: 0;
+
+    color: var(--gris);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   RESUMEN
+========================= */
+
+.resumen {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.indicador {
+
+    background: var(--blanco);
+
+    border: 1px solid var(--azul-suave);
+
+    border-top: 4px solid var(--azul);
+
+    border-radius: 14px;
+
+    padding: 21px;
+
+    min-height: 120px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+
+    box-shadow:
+        0 4px 14px rgba(3, 38, 69, .06);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.indicador:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(3, 38, 69, .12);
+}
+
+.indicador span {
+
+    display: block;
+
+    color: var(--gris);
+
+    font-size: 14px;
+
+    line-height: 1.4;
+}
+
+.indicador strong {
+
+    display: block;
+
+    margin-top: 9px;
+
+    color: var(--azul-oscuro);
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+
+/* =========================
+   GRÁFICA
+========================= */
+
+.grafica {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-around;
+
+    gap: 12px;
+
+    min-height: 320px;
+
+    padding: 25px 10px 0;
+
+    border-bottom: 2px solid var(--azul-suave);
+
+    overflow-x: auto;
+}
+
+
+/* COLUMNA */
+
+.columna {
+
+    min-width: 55px;
+
+    flex: 1;
+
+    max-width: 100px;
+
+    height: 280px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-end;
+}
+
+
+/* VALOR */
+
+.valor {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+
+    color: var(--azul-profundo);
+}
+
+
+/* BARRA */
+
+.barra {
+
+    width: 70%;
+
+    min-height: 3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #369DF7,
+            #075DA6
+        );
+
+    border-radius: 7px 7px 0 0;
+
+    transition:
+        height .4s ease;
+}
+
+
+/* ETIQUETA */
+
+.etiqueta {
+
+    font-size: 11px;
+
+    text-align: center;
+
+    margin-top: 9px;
+
+    color: var(--gris);
+
+    min-height: 30px;
+
+    line-height: 1.3;
+}
+
+
+/* =========================
+   BOTÓN EXPORTAR
+========================= */
+
+.boton-exportar {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 270px;
+
+    height: 48px;
+
+    margin: 25px auto 5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #369DF7,
+            #075DA6
+        );
+
+    color: #FFFFFF;
+
+    border: none;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 4px 10px rgba(7, 93, 166, .20);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.boton-exportar:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #075DA6,
+            #369DF7
+        );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 16px rgba(7, 93, 166, .25);
+}
+
+
+/* =========================
+   ACTUALIZACIÓN
+========================= */
+
+.actualizacion {
+
+    text-align: center;
+
+    color: var(--gris);
+
+    font-size: 12px;
+
+    margin-top: 18px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 700px) {
+
+    .encabezado-principal {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 20px 25px;
+    }
+
+    .usuario-header {
+
+        text-align: left;
+    }
+
+    .contenedor {
+
+        width: 94%;
+
+        margin-top: 25px;
+    }
+
+    .resumen {
+
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+
+        padding: 22px;
+    }
+
+}
+
+
+@media(max-width: 600px) {
+
+    .titulo-grafica {
+
+        align-items: flex-start;
+
+        gap: 13px;
+    }
+
+    .icono-titulo {
+
+        width: 46px;
+
+        height: 46px;
+
+        min-width: 46px;
+
+        border-radius: 10px;
+    }
+
+    .icono-titulo img {
+
+        width: 25px;
+
+        height: 25px;
+    }
+
+    .texto-titulo h2 {
+
+        font-size: 20px;
+    }
+
+    .descripcion {
+
+        font-size: 13px;
+    }
+
+    .grafica {
+
+        justify-content: flex-start;
+
+        padding-left: 5px;
+
+        padding-right: 5px;
+    }
+
+    .columna {
+
+        min-width: 65px;
+    }
+
+    .boton-exportar {
+
+        width: 100%;
+    }
+
+}
+
+
+@media(max-width: 450px) {
+
+    body {
+
+        font-size: 14px;
+    }
+
+    .tarjeta {
+
+        padding: 18px;
+    }
+
+    .titulo-grafica {
+
+        padding-bottom: 20px;
+
+        margin-bottom: 20px;
+    }
+
+    .texto-titulo h2 {
+
+        font-size: 19px;
+    }
+
+    .indicador strong {
+
+        font-size: 25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     ENCABEZADO PRINCIPAL
+========================= -->
+
+<header class="encabezado-principal">
+
+    <div class="titulo-header">
+
+        <h1>
+            Sistema de Gestión
+        </h1>
+
+        <p>
+            Solicitudes de Atención y Obtención de KPI’s
+        </p>
+
+    </div>
+
+
+    <div class="usuario-header">
+
+        <strong>
+            <?= htmlspecialchars($_SESSION["rol"]) ?>
+        </strong>
+
+        <?= htmlspecialchars($_SESSION["usuario"]) ?>
+
+    </div>
+
+</header>
+
+
+<div class="contenedor">
+
+
+    <div class="tarjeta">
+
+
+        <!-- =========================
+             TITULO DE LA GRÁFICA
+        ========================= -->
+
+        <div class="titulo-grafica">
+
+
+            <div class="icono-titulo">
+
+                <img
+                    src="img/calendario.png"
+                    alt="Tickets recibidos por mes"
+                >
+
+            </div>
+
+
+            <div class="texto-titulo">
+
+                <h2>
+                    Tickets recibidos por mes
+                </h2>
+
+                <p class="descripcion">
+                    Cantidad de tickets registrados durante los
+                    últimos 12 meses.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             RESUMEN
+        ========================= -->
+
+        <div class="resumen">
+
+
+            <div class="indicador">
+
+                <span>
+                    Total de tickets del periodo
+                </span>
+
+                <strong id="totalPeriodo">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="indicador">
+
+                <span>
+                    Mes con más solicitudes
+                </span>
+
+                <strong
+                    id="mesMayor"
+                    style="font-size:19px"
+                >
+                    Sin datos
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             GRÁFICA
+        ========================= -->
+
+        <div
+            class="grafica"
+            id="graficaMensual"
+        ></div>
+
+
+        <!-- =========================
+             EXPORTAR
+        ========================= -->
+
+        <a
+            href="exportar_grafica_mensual.php"
+            class="boton-exportar"
+        >
+            Descargar gráfica en Excel
+        </a>
+
+
+        <!-- =========================
+             ACTUALIZACIÓN
+        ========================= -->
+
+        <div
+            class="actualizacion"
+            id="actualizacion"
+        >
+            Gráfica actualizada
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+let datos =
+    <?php echo $datosJSON ?: "[]"; ?>;
+
+
+function dibujarGrafica(datos) {
+
+    const contenedor =
+        document.getElementById(
+            "graficaMensual"
+        );
+
+    contenedor.innerHTML = "";
+
+
+    const total =
+        datos.reduce(
+            (suma, dato) =>
+                suma + Number(dato.total),
+            0
+        );
+
+
+    document.getElementById(
+        "totalPeriodo"
+    ).textContent = total;
+
+
+    const mayor =
+        datos.reduce(
+            (a, b) =>
+                Number(b.total) >
+                Number(a.total)
+                    ? b
+                    : a,
+            {
+                mes: "Sin datos",
+                total: 0
+            }
+        );
+
+
+    document.getElementById(
+        "mesMayor"
+    ).textContent =
+        mayor.total > 0
+            ? mayor.mes
+            : "Sin datos";
+
+
+    const maximo =
+        Math.max(
+            1,
+            ...datos.map(
+                dato =>
+                    Number(dato.total)
+            )
+        );
+
+
+    datos.forEach(dato => {
+
+        const columna =
+            document.createElement(
+                "div"
+            );
+
+        columna.className =
+            "columna";
+
+
+        const valor =
+            document.createElement(
+                "div"
+            );
+
+        valor.className =
+            "valor";
+
+        valor.textContent =
+            dato.total;
+
+
+        const barra =
+            document.createElement(
+                "div"
+            );
+
+        barra.className =
+            "barra";
+
+
+        const altura =
+            dato.total > 0
+                ? (
+                    Number(dato.total) /
+                    maximo
+                ) * 220
+                : 3;
+
+
+        barra.style.height =
+            altura + "px";
+
+
+        barra.title =
+            dato.mes +
+            ": " +
+            dato.total +
+            " tickets";
+
+
+        const etiqueta =
+            document.createElement(
+                "div"
+            );
+
+        etiqueta.className =
+            "etiqueta";
+
+        etiqueta.textContent =
+            dato.mes;
+
+
+        columna.appendChild(
+            valor
+        );
+
+        columna.appendChild(
+            barra
+        );
+
+        columna.appendChild(
+            etiqueta
+        );
+
+        contenedor.appendChild(
+            columna
+        );
+
+    });
+
+
+    document.getElementById(
+        "actualizacion"
+    ).textContent =
+        "Última actualización: " +
+        new Date().toLocaleTimeString(
+            "es-MX"
+        );
+
+}
+
+
+dibujarGrafica(datos);
+
+
+setInterval(async function() {
+
+    try {
+
+        const respuesta =
+            await fetch(
+                "grafica_mensual.php?actualizar=1",
+                {
+                    cache: "no-store"
+                }
+            );
+
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                "Error al consultar los datos"
+            );
+
+        }
+
+
+        const nuevosDatos =
+            await respuesta.json();
+
+
+        if (
+            Array.isArray(nuevosDatos)
+        ) {
+
+            datos =
+                nuevosDatos;
+
+            dibujarGrafica(
+                datos
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "No se pudo actualizar la gráfica:",
+            error
+        );
+
+    }
+
+}, 5000);
+
+</script>
+
+</body>
+
+</html>
