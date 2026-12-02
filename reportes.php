@@ -21,9 +21,7 @@ if (ob_get_length()) {
     ob_clean();
 }
 
-/* =========================================================
-   FILTROS
-========================================================= */
+// FILTROS
 
 $filtroEstado = $_GET["estado"] ?? "";
 $filtroIngeniero = $_GET["ingeniero"] ?? "";
@@ -65,9 +63,7 @@ if (!empty($where)) {
     $whereSQL = " WHERE " . implode(" AND ", $where);
 }
 
-/* =========================================================
-   LISTA DE ÁREAS
-========================================================= */
+// LISTA DE AREAS 
 
 $stmtAreas = $conexion->query("
     SELECT DISTINCT Area
@@ -79,9 +75,7 @@ $stmtAreas = $conexion->query("
 
 $areas = $stmtAreas->fetchAll(PDO::FETCH_COLUMN);
 
-/* =========================================================
-   LISTA DE INGENIEROS
-========================================================= */
+// LISTA DE INGENIEROS 
 
 $stmtIngenieros = $conexion->query("
     SELECT IdIngeniero, Nombre
@@ -91,9 +85,7 @@ $stmtIngenieros = $conexion->query("
 
 $ingenieros = $stmtIngenieros->fetchAll(PDO::FETCH_ASSOC);
 
-/* =========================================================
-   INDICADORES
-========================================================= */
+// INDICADORES
 
 $sqlTotal = "
     SELECT COUNT(*)
@@ -108,9 +100,7 @@ $stmtTotal->execute($parametros);
 
 $totalTickets = (int)$stmtTotal->fetchColumn();
 
-/* =========================================================
-   ABIERTOS
-========================================================= */
+// ABIERTOS
 
 $sqlAbiertos = "
     SELECT COUNT(*)
@@ -126,9 +116,7 @@ $stmtAbiertos->execute($parametros);
 
 $totalAbiertos = (int)$stmtAbiertos->fetchColumn();
 
-/* =========================================================
-   CERRADOS
-========================================================= */
+// CERRADOS
 
 $sqlCerrados = "
     SELECT COUNT(*)
@@ -144,9 +132,7 @@ $stmtCerrados->execute($parametros);
 
 $totalCerrados = (int)$stmtCerrados->fetchColumn();
 
-/* =========================================================
-   TICKETS
-========================================================= */
+// TICKETS
 
 $sqlTickets = "
     SELECT
@@ -183,9 +169,7 @@ $stmtTickets->execute($parametros);
 
 $tickets = $stmtTickets->fetchAll(PDO::FETCH_ASSOC);
 
-/* =========================================================
-   RENDIMIENTO POR INGENIERO
-========================================================= */
+// RENDIMIENTO POR INGENIERO 
 
 $sqlRendimiento = "
     SELECT
@@ -232,9 +216,7 @@ $stmtRendimiento->execute($parametros);
 
 $rendimiento = $stmtRendimiento->fetchAll(PDO::FETCH_ASSOC);
 
-/* =========================================================
-   FORMATO DE TIEMPO
-========================================================= */
+// FORMATO DE TIEMPO
 
 function formatoTiempo($segundos)
 {
@@ -306,9 +288,7 @@ function formatoTiempo($segundos)
             color: var(--azul-profundo);
         }
 
-        /* =====================================================
-           ENCABEZADO PRINCIPAL
-        ===================================================== */
+        /* ENCABEZADO PRINCIPAL  */
 
         header {
 
@@ -372,9 +352,7 @@ function formatoTiempo($segundos)
             color: #EAF6FF;
         }
 
-        /* =====================================================
-           SESIÓN
-        ===================================================== */
+        /* SESION  */
 
         .sesion {
 
@@ -451,9 +429,7 @@ function formatoTiempo($segundos)
             object-fit: contain;
         }
 
-        /* =====================================================
-           CONTENEDOR
-        ===================================================== */
+        /* CONTENEDOR  */
 
         .contenedor {
 
@@ -464,9 +440,7 @@ function formatoTiempo($segundos)
             margin: 35px auto 50px;
         }
 
-        /* =====================================================
-           PANEL
-        ===================================================== */
+        /* PANEL */
 
         .panel {
 
@@ -485,9 +459,7 @@ function formatoTiempo($segundos)
             margin-bottom: 28px;
         }
 
-        /* =====================================================
-           ENCABEZADO REPORTES
-        ===================================================== */
+        /* ENCABEZADO REPORTES  */
 
         .encabezado-panel {
 
@@ -542,9 +514,7 @@ function formatoTiempo($segundos)
             font-size: 13px;
         }
 
-        /* =====================================================
-           BOTÓN REGRESAR
-        ===================================================== */
+        /* BOTON REGRESAR */
 
         .boton-regresar {
 
@@ -594,18 +564,14 @@ function formatoTiempo($segundos)
                 rgba(3,38,69,.18);
         }
 
-        /* =====================================================
-           CONTENIDO PANEL
-        ===================================================== */
+        /* CONTENIDO PANEL */
 
         .contenido-panel {
 
             padding: 28px;
         }
 
-        /* =====================================================
-           FORMULARIO FILTROS
-        ===================================================== */
+        /* FORMULARIO FILTROS */
 
         .formulario-filtros {
 
@@ -752,9 +718,7 @@ function formatoTiempo($segundos)
             color: #FFFFFF;
         }
 
-        /* =====================================================
-           INDICADORES
-        ===================================================== */
+        /* INDICADORES  */
 
         .indicadores {
 
@@ -814,9 +778,7 @@ function formatoTiempo($segundos)
             border-left: 5px solid var(--azul-profundo);
         }
 
-        /* =====================================================
-           TÍTULOS INTERNOS
-        ===================================================== */
+        /* TITULOS INTERNOS  */
 
         .titulo-seccion {
 
@@ -849,9 +811,7 @@ function formatoTiempo($segundos)
             font-size: 12px;
         }
 
-        /* =====================================================
-           TABLAS
-        ===================================================== */
+        /* TABLAS  */
 
         .tabla-contenedor {
 
@@ -951,9 +911,7 @@ function formatoTiempo($segundos)
             color: #687783;
         }
 
-        /* =====================================================
-           SEPARACIÓN
-        ===================================================== */
+        /* SEPARACION  */
 
         .separador {
 
@@ -964,9 +922,7 @@ function formatoTiempo($segundos)
             margin: 35px 0;
         }
 
-        /* =====================================================
-           BOTÓN EXPORTAR
-        ===================================================== */
+        /* BOTON EXPORTAR */
 
         .acciones-tabla {
 
@@ -977,9 +933,7 @@ function formatoTiempo($segundos)
             margin-bottom: 15px;
         }
 
-        /* =====================================================
-           RESPONSIVE
-        ===================================================== */
+        /* RESPONSIVE  */
 
         @media (max-width: 1000px) {
 
@@ -1154,9 +1108,7 @@ function formatoTiempo($segundos)
 
 <main class="contenedor">
 
-    <!-- =====================================================
-         PANEL REPORTES
-    ====================================================== -->
+<!-- PANEL REPORTES  -->
 
     <section class="panel">
 
@@ -1195,9 +1147,7 @@ function formatoTiempo($segundos)
 
         <div class="contenido-panel">
 
-            <!-- =================================================
-                 FILTROS
-            ================================================== -->
+           <!-- FILTROS -->
 
             <form
                 method="GET"
@@ -1341,9 +1291,7 @@ function formatoTiempo($segundos)
             </form>
 
 
-            <!-- =================================================
-                 INDICADORES
-            ================================================== -->
+           <!-- INDICADORES  -->
 
             <div class="indicadores">
 
@@ -1387,10 +1335,7 @@ function formatoTiempo($segundos)
 
             </div>
 
-
-            <!-- =================================================
-                 DETALLE DE TICKETS
-            ================================================== -->
+<!-- DETALLE DEL TICKET -->
 
             <div class="titulo-seccion">
 
@@ -1598,9 +1543,7 @@ function formatoTiempo($segundos)
             <div class="separador"></div>
 
 
-            <!-- =================================================
-                 RENDIMIENTO DE INGENIEROS
-            ================================================== -->
+            <!-- RENDIMIENTO DE INGENIEROS  -->
 
             <div class="titulo-seccion">
 

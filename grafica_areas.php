@@ -1047,7 +1047,7 @@ if (!empty($areas)) {
 
             .icono-encabezado img {
 
-                width: 31px;
+                width: 20px;
 
                 height: 31px;
             }

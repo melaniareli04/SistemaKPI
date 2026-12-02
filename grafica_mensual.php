@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 if (
@@ -18,6 +19,10 @@ ob_end_clean();
 
 date_default_timezone_set("America/Mexico_City");
 
+
+/* =========================================================
+   OBTENER DATOS MENSUALES
+   ========================================================= */
 
 function obtenerDatosMensuales($conexion)
 {
@@ -52,8 +57,11 @@ function obtenerDatosMensuales($conexion)
     $datosBD = [];
 
     foreach ($resultados as $fila) {
+
         $datosBD[$fila["Mes"]] = (int)$fila["Total"];
+
     }
+
 
     $meses = [
         "01" => "Enero",
@@ -70,13 +78,16 @@ function obtenerDatosMensuales($conexion)
         "12" => "Diciembre"
     ];
 
+
     $datos = [];
 
     $actual = clone $inicio;
 
+
     while ($actual < $fin) {
 
         $clave = $actual->format("Y-m");
+
         $numeroMes = $actual->format("m");
 
         $datos[] = [
@@ -87,9 +98,14 @@ function obtenerDatosMensuales($conexion)
         $actual->modify("+1 month");
     }
 
+
     return $datos;
 }
 
+
+/* =========================================================
+   ACTUALIZACIÓN AJAX
+   ========================================================= */
 
 if (isset($_GET["actualizar"])) {
 
@@ -115,6 +131,10 @@ if (isset($_GET["actualizar"])) {
 }
 
 
+/* =========================================================
+   CONSULTA INICIAL
+   ========================================================= */
+
 try {
 
     $datosMensuales = obtenerDatosMensuales($conexion);
@@ -127,10 +147,12 @@ try {
     );
 }
 
+
 $datosJSON = json_encode(
     $datosMensuales,
     JSON_UNESCAPED_UNICODE
 );
+
 ?>
 
 <!DOCTYPE html>
@@ -147,6 +169,7 @@ $datosJSON = json_encode(
 
 <title>Tickets recibidos por mes</title>
 
+
 <style>
 
 :root {
@@ -161,9 +184,11 @@ $datosJSON = json_encode(
     --borde: #E1EEF8;
 }
 
+
 * {
     box-sizing: border-box;
 }
+
 
 body {
     margin: 0;
@@ -176,9 +201,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    ENCABEZADO PRINCIPAL
-========================= */
+   ========================================================= */
 
 .encabezado-principal {
 
@@ -207,6 +232,90 @@ body {
         0 4px 14px rgba(3, 38, 69, .16);
 }
 
+
+/* =========================================================
+   TITULO DEL ENCABEZADO
+   ========================================================= */
+
+.titulo-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   ICONO DEL ENCABEZADO
+   ========================================================= */
+
+.icono-encabezado {
+
+    width: 58px;
+
+    height: 58px;
+
+    min-width: 58px;
+
+    min-height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(255, 255, 255, .16);
+
+    border:
+        2px solid rgba(255, 255, 255, .35);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 13px rgba(3, 38, 69, .16);
+
+    overflow: hidden;
+}
+
+
+.icono-encabezado img {
+
+    width: 36px;
+
+    height: 36px;
+
+    max-width: 36px;
+
+    max-height: 36px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* =========================================================
+   TEXTO DEL ENCABEZADO
+   ========================================================= */
+
+.texto-header {
+
+    min-width: 0;
+}
+
+
 .titulo-header h1 {
 
     margin: 0;
@@ -215,6 +324,7 @@ body {
 
     font-weight: 700;
 }
+
 
 .titulo-header p {
 
@@ -225,6 +335,11 @@ body {
     opacity: .95;
 }
 
+
+/* =========================================================
+   USUARIO
+   ========================================================= */
+
 .usuario-header {
 
     text-align: right;
@@ -232,7 +347,10 @@ body {
     font-size: 14px;
 
     line-height: 1.5;
+
+    flex-shrink: 0;
 }
+
 
 .usuario-header strong {
 
@@ -244,9 +362,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    CONTENEDOR
-========================= */
+   ========================================================= */
 
 .contenedor {
 
@@ -258,9 +376,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    TARJETA PRINCIPAL
-========================= */
+   ========================================================= */
 
 .tarjeta {
 
@@ -277,9 +395,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    TITULO + ICONO
-========================= */
+   ========================================================= */
 
 .titulo-grafica {
 
@@ -297,7 +415,9 @@ body {
 }
 
 
-/* ÍCONO */
+/* =========================================================
+   ICONO DE LA GRÁFICA
+   ========================================================= */
 
 .icono-titulo {
 
@@ -326,6 +446,7 @@ body {
         0 4px 10px rgba(7, 93, 166, .18);
 }
 
+
 .icono-titulo img {
 
     width: 29px;
@@ -338,7 +459,9 @@ body {
 }
 
 
-/* TEXTO */
+/* =========================================================
+   TEXTO DE LA GRÁFICA
+   ========================================================= */
 
 .texto-titulo {
 
@@ -346,6 +469,7 @@ body {
 
     min-width: 0;
 }
+
 
 .texto-titulo h2 {
 
@@ -360,6 +484,7 @@ body {
     line-height: 1.3;
 }
 
+
 .descripcion {
 
     margin: 0;
@@ -372,9 +497,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    RESUMEN
-========================= */
+   ========================================================= */
 
 .resumen {
 
@@ -387,6 +512,7 @@ body {
 
     margin-bottom: 25px;
 }
+
 
 .indicador {
 
@@ -418,6 +544,7 @@ body {
         box-shadow .2s ease;
 }
 
+
 .indicador:hover {
 
     transform: translateY(-3px);
@@ -425,6 +552,7 @@ body {
     box-shadow:
         0 8px 20px rgba(3, 38, 69, .12);
 }
+
 
 .indicador span {
 
@@ -436,6 +564,7 @@ body {
 
     line-height: 1.4;
 }
+
 
 .indicador strong {
 
@@ -453,9 +582,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    GRÁFICA
-========================= */
+   ========================================================= */
 
 .grafica {
 
@@ -477,7 +606,9 @@ body {
 }
 
 
-/* COLUMNA */
+/* =========================================================
+   COLUMNA
+   ========================================================= */
 
 .columna {
 
@@ -499,7 +630,9 @@ body {
 }
 
 
-/* VALOR */
+/* =========================================================
+   VALOR
+   ========================================================= */
 
 .valor {
 
@@ -513,7 +646,9 @@ body {
 }
 
 
-/* BARRA */
+/* =========================================================
+   BARRA
+   ========================================================= */
 
 .barra {
 
@@ -535,7 +670,9 @@ body {
 }
 
 
-/* ETIQUETA */
+/* =========================================================
+   ETIQUETA
+   ========================================================= */
 
 .etiqueta {
 
@@ -553,9 +690,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    BOTÓN EXPORTAR
-========================= */
+   ========================================================= */
 
 .boton-exportar {
 
@@ -599,6 +736,7 @@ body {
         background .2s ease;
 }
 
+
 .boton-exportar:hover {
 
     background:
@@ -615,9 +753,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    ACTUALIZACIÓN
-========================= */
+   ========================================================= */
 
 .actualizacion {
 
@@ -631,9 +769,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    RESPONSIVE
-========================= */
+   ========================================================= */
 
 @media(max-width: 700px) {
 
@@ -646,10 +784,12 @@ body {
         padding: 20px 25px;
     }
 
+
     .usuario-header {
 
         text-align: left;
     }
+
 
     .contenedor {
 
@@ -658,10 +798,12 @@ body {
         margin-top: 25px;
     }
 
+
     .resumen {
 
         grid-template-columns: 1fr;
     }
+
 
     .tarjeta {
 
@@ -680,6 +822,7 @@ body {
         gap: 13px;
     }
 
+
     .icono-titulo {
 
         width: 46px;
@@ -691,6 +834,7 @@ body {
         border-radius: 10px;
     }
 
+
     .icono-titulo img {
 
         width: 25px;
@@ -698,15 +842,18 @@ body {
         height: 25px;
     }
 
+
     .texto-titulo h2 {
 
         font-size: 20px;
     }
 
+
     .descripcion {
 
         font-size: 13px;
     }
+
 
     .grafica {
 
@@ -717,10 +864,12 @@ body {
         padding-right: 5px;
     }
 
+
     .columna {
 
         min-width: 65px;
     }
+
 
     .boton-exportar {
 
@@ -737,10 +886,12 @@ body {
         font-size: 14px;
     }
 
+
     .tarjeta {
 
         padding: 18px;
     }
+
 
     .titulo-grafica {
 
@@ -749,14 +900,56 @@ body {
         margin-bottom: 20px;
     }
 
+
     .texto-titulo h2 {
 
         font-size: 19px;
     }
 
+
     .indicador strong {
 
         font-size: 25px;
+    }
+
+
+    /* ÍCONO DEL ENCABEZADO EN CELULAR */
+
+    .icono-encabezado {
+
+        width: 50px;
+
+        height: 50px;
+
+        min-width: 50px;
+
+        min-height: 50px;
+
+        border-radius: 12px;
+    }
+
+
+    .icono-encabezado img {
+
+        width: 31px;
+
+        height: 31px;
+
+        max-width: 31px;
+
+        max-height: 31px;
+    }
+
+
+    .titulo-header h1 {
+
+        font-size: 21px;
+    }
+
+
+    .titulo-header p {
+
+        font-size: 13px;
     }
 
 }
@@ -765,24 +958,41 @@ body {
 
 </head>
 
+
 <body>
 
 
-<!-- =========================
+<!-- =========================================================
      ENCABEZADO PRINCIPAL
-========================= -->
+     ========================================================= -->
 
 <header class="encabezado-principal">
 
     <div class="titulo-header">
 
-        <h1>
-            Sistema de Gestión
-        </h1>
 
-        <p>
-            Solicitudes de Atención y Obtención de KPI’s
-        </p>
+        <div class="icono-encabezado">
+
+            <img
+                src="img/calendario.png"
+                alt="Empresario"
+            >
+
+        </div>
+
+
+        <div class="texto-header">
+
+            <h1>
+                Sistema de Gestión
+            </h1>
+
+            <p>
+                Solicitudes de Atención y Obtención de KPI’s
+            </p>
+
+        </div>
+
 
     </div>
 
@@ -797,6 +1007,7 @@ body {
 
     </div>
 
+
 </header>
 
 
@@ -806,9 +1017,9 @@ body {
     <div class="tarjeta">
 
 
-        <!-- =========================
+        <!-- =================================================
              TITULO DE LA GRÁFICA
-        ========================= -->
+             ================================================= -->
 
         <div class="titulo-grafica">
 
@@ -840,9 +1051,9 @@ body {
         </div>
 
 
-        <!-- =========================
+        <!-- =================================================
              RESUMEN
-        ========================= -->
+             ================================================= -->
 
         <div class="resumen">
 
@@ -879,9 +1090,9 @@ body {
         </div>
 
 
-        <!-- =========================
+        <!-- =================================================
              GRÁFICA
-        ========================= -->
+             ================================================= -->
 
         <div
             class="grafica"
@@ -889,9 +1100,9 @@ body {
         ></div>
 
 
-        <!-- =========================
+        <!-- =================================================
              EXPORTAR
-        ========================= -->
+             ================================================= -->
 
         <a
             href="exportar_grafica_mensual.php"
@@ -901,9 +1112,9 @@ body {
         </a>
 
 
-        <!-- =========================
+        <!-- =================================================
              ACTUALIZACIÓN
-        ========================= -->
+             ================================================= -->
 
         <div
             class="actualizacion"
@@ -925,6 +1136,10 @@ let datos =
     <?php echo $datosJSON ?: "[]"; ?>;
 
 
+/* =========================================================
+   DIBUJAR GRÁFICA
+   ========================================================= */
+
 function dibujarGrafica(datos) {
 
     const contenedor =
@@ -932,8 +1147,13 @@ function dibujarGrafica(datos) {
             "graficaMensual"
         );
 
+
     contenedor.innerHTML = "";
 
+
+    /* =====================================================
+       TOTAL DEL PERIODO
+       ===================================================== */
 
     const total =
         datos.reduce(
@@ -947,6 +1167,10 @@ function dibujarGrafica(datos) {
         "totalPeriodo"
     ).textContent = total;
 
+
+    /* =====================================================
+       MES CON MAYOR CANTIDAD
+       ===================================================== */
 
     const mayor =
         datos.reduce(
@@ -970,6 +1194,10 @@ function dibujarGrafica(datos) {
             : "Sin datos";
 
 
+    /* =====================================================
+       VALOR MÁXIMO
+       ===================================================== */
+
     const maximo =
         Math.max(
             1,
@@ -980,33 +1208,50 @@ function dibujarGrafica(datos) {
         );
 
 
+    /* =====================================================
+       CREAR COLUMNAS
+       ===================================================== */
+
     datos.forEach(dato => {
+
 
         const columna =
             document.createElement(
                 "div"
             );
 
+
         columna.className =
             "columna";
 
+
+        /* ================================================
+           VALOR
+           ================================================ */
 
         const valor =
             document.createElement(
                 "div"
             );
 
+
         valor.className =
             "valor";
+
 
         valor.textContent =
             dato.total;
 
 
+        /* ================================================
+           BARRA
+           ================================================ */
+
         const barra =
             document.createElement(
                 "div"
             );
+
 
         barra.className =
             "barra";
@@ -1032,29 +1277,42 @@ function dibujarGrafica(datos) {
             " tickets";
 
 
+        /* ================================================
+           ETIQUETA
+           ================================================ */
+
         const etiqueta =
             document.createElement(
                 "div"
             );
 
+
         etiqueta.className =
             "etiqueta";
+
 
         etiqueta.textContent =
             dato.mes;
 
 
+        /* ================================================
+           AGREGAR ELEMENTOS
+           ================================================ */
+
         columna.appendChild(
             valor
         );
+
 
         columna.appendChild(
             barra
         );
 
+
         columna.appendChild(
             etiqueta
         );
+
 
         contenedor.appendChild(
             columna
@@ -1062,6 +1320,10 @@ function dibujarGrafica(datos) {
 
     });
 
+
+    /* =====================================================
+       HORA DE ACTUALIZACIÓN
+       ===================================================== */
 
     document.getElementById(
         "actualizacion"
@@ -1074,8 +1336,16 @@ function dibujarGrafica(datos) {
 }
 
 
+/* =========================================================
+   DIBUJAR AL CARGAR
+   ========================================================= */
+
 dibujarGrafica(datos);
 
+
+/* =========================================================
+   ACTUALIZACIÓN AUTOMÁTICA
+   ========================================================= */
 
 setInterval(async function() {
 
@@ -1110,11 +1380,13 @@ setInterval(async function() {
             datos =
                 nuevosDatos;
 
+
             dibujarGrafica(
                 datos
             );
 
         }
+
 
     } catch (error) {
 
@@ -1128,6 +1400,7 @@ setInterval(async function() {
 }, 5000);
 
 </script>
+
 
 </body>
 

@@ -50,6 +50,11 @@ function convertirTiempo($segundos)
     return $segundosRestantes . " segundos";
 }
 
+
+/* =========================================================
+   OBTENER TIEMPOS
+   ========================================================= */
+
 function obtenerTiempos($conexion)
 {
     $sql = "
@@ -90,9 +95,11 @@ function obtenerTiempos($conexion)
 
         "solucion" => $solucion,
 
-        "respuestaFormato" => convertirTiempo($respuesta),
+        "respuestaFormato" =>
+            convertirTiempo($respuesta),
 
-        "solucionFormato" => convertirTiempo($solucion),
+        "solucionFormato" =>
+            convertirTiempo($solucion),
 
         "registrosRespuesta" =>
             (int)$resultado["RegistrosRespuesta"],
@@ -102,6 +109,11 @@ function obtenerTiempos($conexion)
 
     ];
 }
+
+
+/* =========================================================
+   ACTUALIZACIÓN AJAX
+   ========================================================= */
 
 if (
     isset($_GET["actualizar"]) &&
@@ -129,6 +141,11 @@ if (
     exit;
 }
 
+
+/* =========================================================
+   CONSULTA INICIAL
+   ========================================================= */
+
 try {
 
     $datos = obtenerTiempos($conexion);
@@ -140,6 +157,7 @@ try {
         htmlspecialchars($e->getMessage())
     );
 }
+
 
 $datosJSON = json_encode(
     $datos,
@@ -155,9 +173,13 @@ $datosJSON = json_encode(
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
 <title>Tiempo de respuesta y solución</title>
+
 
 <style>
 
@@ -174,9 +196,11 @@ $datosJSON = json_encode(
 
 }
 
+
 * {
     box-sizing: border-box;
 }
+
 
 body {
 
@@ -192,9 +216,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    ENCABEZADO PRINCIPAL
-========================= */
+   ========================================================= */
 
 .encabezado-principal {
 
@@ -225,6 +249,93 @@ body {
 }
 
 
+/* =========================================================
+   TITULO DEL ENCABEZADO
+   ========================================================= */
+
+.titulo-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+}
+
+
+/* =========================================================
+   ICONO DEL ENCABEZADO
+   ========================================================= */
+
+.icono-encabezado {
+
+    width: 58px;
+
+    height: 58px;
+
+    min-width: 58px;
+
+    min-height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(255, 255, 255, .16);
+
+    border:
+        2px solid rgba(255, 255, 255, .35);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 13px rgba(3, 38, 69, .16);
+
+    overflow: hidden;
+
+}
+
+
+.icono-encabezado img {
+
+    width: 36px;
+
+    height: 36px;
+
+    max-width: 36px;
+
+    max-height: 36px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* =========================================================
+   TEXTO DEL ENCABEZADO
+   ========================================================= */
+
+.texto-header {
+
+    min-width: 0;
+
+}
+
+
 .titulo-header h1 {
 
     margin: 0;
@@ -247,6 +358,10 @@ body {
 }
 
 
+/* =========================================================
+   USUARIO
+   ========================================================= */
+
 .usuario-header {
 
     text-align: right;
@@ -254,6 +369,8 @@ body {
     font-size: 13px;
 
     line-height: 1.5;
+
+    flex-shrink: 0;
 
 }
 
@@ -269,9 +386,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    CONTENEDOR
-========================= */
+   ========================================================= */
 
 .contenedor {
 
@@ -284,9 +401,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    TITULO DE LA GRAFICA
-========================= */
+   ========================================================= */
 
 .titulo-grafica {
 
@@ -384,9 +501,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    TARJETA PRINCIPAL
-========================= */
+   ========================================================= */
 
 .tarjeta-principal {
 
@@ -404,15 +521,16 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    INDICADORES
-========================= */
+   ========================================================= */
 
 .indicadores {
 
     display: grid;
 
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns:
+        repeat(2, 1fr);
 
     gap: 20px;
 
@@ -499,9 +617,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    GRAFICA
-========================= */
+   ========================================================= */
 
 .tarjeta-grafica {
 
@@ -541,9 +659,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    FILAS
-========================= */
+   ========================================================= */
 
 .fila-grafica {
 
@@ -598,9 +716,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    BARRAS
-========================= */
+   ========================================================= */
 
 .barra-fondo {
 
@@ -649,9 +767,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    REGISTROS
-========================= */
+   ========================================================= */
 
 .registros {
 
@@ -673,9 +791,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    ACTUALIZACION
-========================= */
+   ========================================================= */
 
 .actualizacion {
 
@@ -694,9 +812,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    BOTONES
-========================= */
+   ========================================================= */
 
 .botones {
 
@@ -762,9 +880,9 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
    RESPONSIVE
-========================= */
+   ========================================================= */
 
 @media(max-width: 700px) {
 
@@ -839,7 +957,6 @@ body {
 
 
     .tarjeta-principal,
-
     .tarjeta-grafica {
 
         padding: 20px;
@@ -869,6 +986,52 @@ body {
 
 }
 
+
+@media(max-width: 450px) {
+
+    .icono-encabezado {
+
+        width: 50px;
+
+        height: 50px;
+
+        min-width: 50px;
+
+        min-height: 50px;
+
+        border-radius: 12px;
+
+    }
+
+
+    .icono-encabezado img {
+
+        width: 31px;
+
+        height: 31px;
+
+        max-width: 31px;
+
+        max-height: 31px;
+
+    }
+
+
+    .titulo-header h1 {
+
+        font-size: 21px;
+
+    }
+
+
+    .titulo-header p {
+
+        font-size: 13px;
+
+    }
+
+}
+
 </style>
 
 </head>
@@ -877,17 +1040,38 @@ body {
 <body>
 
 
+<!-- =========================================================
+     ENCABEZADO PRINCIPAL
+     ========================================================= -->
+
 <header class="encabezado-principal">
+
 
     <div class="titulo-header">
 
-        <h1>
-            Sistema de Gestión
-        </h1>
 
-        <p>
-            Solicitudes de Atención y Obtención de KPI’s
-        </p>
+        <div class="icono-encabezado">
+
+            <img
+                src="img/cronografo.png"
+                alt="Empresario"
+            >
+
+        </div>
+
+
+        <div class="texto-header">
+
+            <h1>
+                Sistema de Gestión
+            </h1>
+
+            <p>
+                Solicitudes de Atención y Obtención de KPI’s
+            </p>
+
+        </div>
+
 
     </div>
 
@@ -902,22 +1086,31 @@ body {
 
     </div>
 
+
 </header>
 
 
 <div class="contenedor">
 
 
-    <!-- TITULO -->
+    <!-- =====================================================
+         TARJETA PRINCIPAL
+         ===================================================== -->
 
     <div class="tarjeta-principal">
 
+
+        <!-- =================================================
+             TITULO
+             ================================================= -->
+
         <div class="titulo-grafica">
+
 
             <div class="icono-titulo">
 
                 <img
-                    src="img/hora.png"
+                    src="img/cronografo.png"
                     alt="Tiempo de respuesta y solución"
                 >
 
@@ -940,10 +1133,13 @@ body {
 
             </div>
 
+
         </div>
 
 
-        <!-- INDICADORES -->
+        <!-- =================================================
+             INDICADORES
+             ================================================= -->
 
         <div class="indicadores">
 
@@ -961,9 +1157,12 @@ body {
                     id="promedioRespuesta"
                 >
 
-                    <?= htmlspecialchars($datos["respuestaFormato"]) ?>
+                    <?= htmlspecialchars(
+                        $datos["respuestaFormato"]
+                    ) ?>
 
                 </div>
+
 
                 <div class="detalle">
 
@@ -993,9 +1192,12 @@ body {
                     id="promedioSolucion"
                 >
 
-                    <?= htmlspecialchars($datos["solucionFormato"]) ?>
+                    <?= htmlspecialchars(
+                        $datos["solucionFormato"]
+                    ) ?>
 
                 </div>
+
 
                 <div class="detalle">
 
@@ -1011,16 +1213,21 @@ body {
 
             </div>
 
+
         </div>
 
 
-        <!-- TARJETA DE GRAFICA -->
+        <!-- =================================================
+             TARJETA DE GRÁFICA
+             ================================================= -->
 
         <div class="tarjeta-grafica">
+
 
             <h2>
                 Comparación de tiempos
             </h2>
+
 
             <p class="descripcion">
 
@@ -1030,9 +1237,12 @@ body {
             </p>
 
 
-            <!-- TIEMPO DE RESPUESTA -->
+            <!-- =============================================
+                 TIEMPO DE RESPUESTA
+                 ============================================= -->
 
             <div class="fila-grafica">
+
 
                 <div class="fila-encabezado">
 
@@ -1048,7 +1258,9 @@ body {
                         id="etiquetaRespuesta"
                     >
 
-                        <?= htmlspecialchars($datos["respuestaFormato"]) ?>
+                        <?= htmlspecialchars(
+                            $datos["respuestaFormato"]
+                        ) ?>
 
                     </span>
 
@@ -1077,12 +1289,16 @@ body {
 
                 </div>
 
+
             </div>
 
 
-            <!-- TIEMPO DE SOLUCIÓN -->
+            <!-- =============================================
+                 TIEMPO DE SOLUCIÓN
+                 ============================================= -->
 
             <div class="fila-grafica">
+
 
                 <div class="fila-encabezado">
 
@@ -1098,7 +1314,9 @@ body {
                         id="etiquetaSolucion"
                     >
 
-                        <?= htmlspecialchars($datos["solucionFormato"]) ?>
+                        <?= htmlspecialchars(
+                            $datos["solucionFormato"]
+                        ) ?>
 
                     </span>
 
@@ -1127,6 +1345,7 @@ body {
 
                 </div>
 
+
             </div>
 
 
@@ -1139,12 +1358,16 @@ body {
 
             </div>
 
+
         </div>
 
 
-        <!-- BOTONES -->
+        <!-- =================================================
+             BOTONES
+             ================================================= -->
 
         <div class="botones">
+
 
             <a
                 href="graficas.php"
@@ -1165,126 +1388,184 @@ body {
 
             </a>
 
+
         </div>
 
+
     </div>
+
 
 </div>
 
 
 <script>
 
-let datosIniciales = <?= $datosJSON ?: "{}" ?>;
+let datosIniciales =
+    <?= $datosJSON ?: "{}" ?>;
+
+
+/* =========================================================
+   DIBUJAR GRÁFICA
+   ========================================================= */
 
 function dibujarGrafica(datos)
 {
 
-    const respuesta = datos.respuesta;
+    const respuesta =
+        datos.respuesta;
 
-    const solucion = datos.solucion;
+    const solucion =
+        datos.solucion;
 
 
-    /* ACTUALIZAR INDICADORES */
+    /* =====================================================
+       ACTUALIZAR INDICADORES
+       ===================================================== */
 
     document.getElementById(
         "promedioRespuesta"
-    ).textContent = datos.respuestaFormato;
+    ).textContent =
+        datos.respuestaFormato;
 
 
     document.getElementById(
         "promedioSolucion"
-    ).textContent = datos.solucionFormato;
+    ).textContent =
+        datos.solucionFormato;
 
 
     document.getElementById(
         "registrosRespuesta"
-    ).textContent = datos.registrosRespuesta;
+    ).textContent =
+        datos.registrosRespuesta;
 
 
     document.getElementById(
         "registrosSolucion"
-    ).textContent = datos.registrosSolucion;
+    ).textContent =
+        datos.registrosSolucion;
 
 
-    /* ACTUALIZAR ETIQUETAS */
+    /* =====================================================
+       ACTUALIZAR ETIQUETAS
+       ===================================================== */
 
     document.getElementById(
         "etiquetaRespuesta"
-    ).textContent = datos.respuestaFormato;
+    ).textContent =
+        datos.respuestaFormato;
 
 
     document.getElementById(
         "etiquetaSolucion"
-    ).textContent = datos.solucionFormato;
+    ).textContent =
+        datos.solucionFormato;
 
 
     document.getElementById(
         "cantidadRespuesta"
-    ).textContent = datos.registrosRespuesta;
+    ).textContent =
+        datos.registrosRespuesta;
 
 
     document.getElementById(
         "cantidadSolucion"
-    ).textContent = datos.registrosSolucion;
+    ).textContent =
+        datos.registrosSolucion;
 
 
-    /* CALCULAR ESCALA COMÚN */
+    /* =====================================================
+       CALCULAR ESCALA COMÚN
+       ===================================================== */
 
     const valores = [
+
         respuesta || 0,
+
         solucion || 0
+
     ];
 
-    const maximo = Math.max(...valores, 1);
+
+    const maximo =
+        Math.max(
+            ...valores,
+            1
+        );
 
 
-    /* CALCULAR PORCENTAJES */
+    /* =====================================================
+       CALCULAR PORCENTAJES
+       ===================================================== */
 
-    const porcentajeRespuesta = respuesta !== null
-        ? (respuesta / maximo) * 100
-        : 0;
-
-
-    const porcentajeSolucion = solucion !== null
-        ? (solucion / maximo) * 100
-        : 0;
+    const porcentajeRespuesta =
+        respuesta !== null
+            ? (respuesta / maximo) * 100
+            : 0;
 
 
-    /* ACTUALIZAR BARRAS */
+    const porcentajeSolucion =
+        solucion !== null
+            ? (solucion / maximo) * 100
+            : 0;
+
+
+    /* =====================================================
+       ACTUALIZAR BARRAS
+       ===================================================== */
 
     document.getElementById(
         "barraRespuesta"
-    ).style.width = porcentajeRespuesta + "%";
+    ).style.width =
+        porcentajeRespuesta + "%";
 
 
     document.getElementById(
         "barraSolucion"
-    ).style.width = porcentajeSolucion + "%";
+    ).style.width =
+        porcentajeSolucion + "%";
 
 
-    /* ACTUALIZACIÓN */
+    /* =====================================================
+       ACTUALIZACIÓN
+       ===================================================== */
 
     document.getElementById(
         "actualizacion"
     ).textContent =
         "Última actualización: " +
-        new Date().toLocaleTimeString("es-MX");
+        new Date().toLocaleTimeString(
+            "es-MX"
+        );
 
 }
 
-dibujarGrafica(datosIniciales);
+
+/* =========================================================
+   DIBUJAR AL CARGAR
+   ========================================================= */
+
+dibujarGrafica(
+    datosIniciales
+);
+
+
+/* =========================================================
+   ACTUALIZACIÓN AUTOMÁTICA
+   ========================================================= */
 
 setInterval(async function()
 {
 
     try {
 
-        const respuesta = await fetch(
-            "grafica_tiempos.php?actualizar=1",
-            {
-                cache: "no-store"
-            }
-        );
+        const respuesta =
+            await fetch(
+                "grafica_tiempos.php?actualizar=1",
+                {
+                    cache: "no-store"
+                }
+            );
 
 
         if (!respuesta.ok) {
@@ -1296,14 +1577,19 @@ setInterval(async function()
         }
 
 
-        const nuevosDatos = await respuesta.json();
+        const nuevosDatos =
+            await respuesta.json();
 
 
         if (!nuevosDatos.error) {
 
-            datosIniciales = nuevosDatos;
+            datosIniciales =
+                nuevosDatos;
 
-            dibujarGrafica(datosIniciales);
+
+            dibujarGrafica(
+                datosIniciales
+            );
 
         }
 

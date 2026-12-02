@@ -308,6 +308,79 @@ $porcentajeGeneral =
         }
 
 
+        /* =====================================================
+           CONTENIDO DEL ENCABEZADO
+        ===================================================== */
+
+        .encabezado-principal {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            min-width: 0;
+
+            flex: 1;
+        }
+
+
+        .icono-encabezado {
+
+            width: 58px;
+
+            height: 58px;
+
+            min-width: 58px;
+
+            min-height: 58px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(255, 255, 255, .16);
+
+            border:
+                2px solid
+                rgba(255, 255, 255, .35);
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 5px 13px
+                rgba(3, 38, 69, .16);
+
+            overflow: hidden;
+        }
+
+
+        .icono-encabezado img {
+
+            width: 36px;
+
+            height: 36px;
+
+            max-width: 36px;
+
+            max-height: 36px;
+
+            object-fit: contain;
+
+            display: block;
+
+            margin: 0;
+
+            padding: 0;
+        }
+
+
         .encabezado-texto {
 
             flex: 1;
@@ -874,6 +947,12 @@ $porcentajeGeneral =
             }
 
 
+            .encabezado-principal {
+
+                width: 100%;
+            }
+
+
             .encabezado-texto h1 {
 
                 font-size: 23px;
@@ -937,19 +1016,47 @@ $porcentajeGeneral =
 
         @media (max-width: 450px) {
 
-            .encabezado-grafica {
+            .icono-encabezado {
 
-                flex-direction: column;
+                width: 50px;
+
+                height: 50px;
+
+                min-width: 50px;
+
+                min-height: 50px;
+
+                border-radius: 12px;
             }
 
 
-            .icono-titulo {
+            .icono-encabezado img {
 
-                width: 48px;
+                width: 31px;
 
-                height: 48px;
+                height: 31px;
 
-                min-width: 48px;
+                max-width: 31px;
+
+                max-height: 31px;
+            }
+
+
+            .encabezado-texto h1 {
+
+                font-size: 21px;
+            }
+
+
+            .encabezado-texto p {
+
+                font-size: 13px;
+            }
+
+
+            .encabezado-grafica {
+
+                flex-direction: column;
             }
 
 
@@ -981,16 +1088,30 @@ $porcentajeGeneral =
 
     <header class="encabezado">
 
-        <div class="encabezado-texto">
+        <div class="encabezado-principal">
 
-            <h1>
-                Satisfacción por área
-            </h1>
+            <div class="icono-encabezado">
 
-            <p>
-                Sistema de Gestión de Solicitudes de Atención
-                y Obtención de KPI’s
-            </p>
+                <img
+                    src="img/grafico.png"
+                    alt="Administrador"
+                >
+
+            </div>
+
+
+            <div class="encabezado-texto">
+
+                <h1>
+                    Satisfacción por área
+                </h1>
+
+                <p>
+                    Sistema de Gestión de Solicitudes de Atención
+                    y Obtención de KPI’s
+                </p>
+
+            </div>
 
         </div>
 
@@ -1557,7 +1678,7 @@ $porcentajeGeneral =
 
         /* =====================================================
            ESCAPAR HTML
-        ===================================================== */
+        ====================================================== */
 
         function escapeHTML(texto) {
 
@@ -1575,7 +1696,7 @@ $porcentajeGeneral =
 
         /* =====================================================
            ACTUALIZAR INDICADORES
-        ===================================================== */
+        ====================================================== */
 
         function actualizarIndicadores(datos) {
 

@@ -1,17 +1,10 @@
 <?php
 
-/* =========================================================
-   DETECTAR SI ES SINCRONIZACIÓN AUTOMÁTICA
-========================================================= */
+// SINCRONIZACION AUTOMATICA
 
 $esAutomatico =
     isset($_GET["automatico"]) &&
     $_GET["automatico"] == "1";
-
-
-/* =========================================================
-   SI ES AUTOMÁTICO, LA RESPUESTA DEBE SER JSON
-========================================================= */
 
 if ($esAutomatico) {
 
@@ -20,9 +13,7 @@ if ($esAutomatico) {
 }
 
 
-/* =========================================================
-   CAPTURAR CUALQUIER SALIDA ACCIDENTAL
-========================================================= */
+// CAPTURARA CUALQUIER SALIDA 
 
 ob_start();
 
@@ -30,10 +21,7 @@ require_once "conexion.php";
 
 ob_end_clean();
 
-
-/* =========================================================
-   FUNCIÓN PARA RESPONDER EN AUTOMÁTICO
-========================================================= */
+// RESPONDER EN AUTOMATICO 
 
 function responderAutomatico(
     $ok,
@@ -65,18 +53,8 @@ function responderAutomatico(
     exit;
 }
 
-
-/* =========================================================
-   URL GOOGLE APPS SCRIPT
-========================================================= */
-
 $url =
     "https://script.google.com/macros/s/AKfycbxVT4yvdu1Z3Ng8zmSIP_mQ6eqFu8jKE-MkYFgxPzqmedFlZWcC0McufWxZ5KWwxCGe/exec";
-
-
-/* =========================================================
-   CONSULTAR GOOGLE SHEETS
-========================================================= */
 
 $ch = curl_init($url);
 
@@ -123,10 +101,6 @@ $errorCurl =
 curl_close($ch);
 
 
-/* =========================================================
-   ERROR DE CURL
-========================================================= */
-
 if ($respuesta === false) {
 
     $mensaje =
@@ -154,10 +128,7 @@ if ($respuesta === false) {
     die($mensaje);
 }
 
-
-/* =========================================================
-   VALIDAR CÓDIGO HTTP
-========================================================= */
+// VALIDAR CODIGO
 
 if ($codigoHTTP != 200) {
 
@@ -180,10 +151,7 @@ if ($codigoHTTP != 200) {
     die($mensaje);
 }
 
-
-/* =========================================================
-   CONVERTIR RESPUESTA A JSON
-========================================================= */
+// CONVERTIR REPUESTA A JSON
 
 $datos =
     json_decode(
@@ -192,9 +160,7 @@ $datos =
     );
 
 
-/* =========================================================
-   VALIDAR JSON
-========================================================= */
+// VALIDAR JSON 
 
 if (
     $datos === null &&
@@ -218,10 +184,7 @@ if (
     die($mensaje);
 }
 
-
-/* =========================================================
-   VALIDAR ARREGLO datos
-========================================================= */
+// VALIDAR ARREGLO DE DATOS 
 
 if (!isset($datos["datos"])) {
 
@@ -247,9 +210,7 @@ $registros =
     $datos["datos"];
 
 
-/* =========================================================
-   CONTADORES
-========================================================= */
+// CONTADORES
 
 $insertados = 0;
 
@@ -259,17 +220,11 @@ $omitidos = 0;
 
 $errores = 0;
 
-
-/* =========================================================
-   GUARDAR DETALLE DE ERRORES
-========================================================= */
+// GUARADAR ERROR
 
 $listaErrores = [];
 
-
-/* =========================================================
-   CONVERTIR FECHA DEL SHEET
-========================================================= */
+// CONVERTIR FECHA DEL SHEET 
 
 function convertirFechaSheet($fecha)
 {
@@ -315,9 +270,7 @@ function convertirFechaSheet($fecha)
 }
 
 
-/* =========================================================
-   OBTENER FECHA DESDE CORREO / NOTIFICACIÓN
-========================================================= */
+// OBTENER FECHAS DE CORREO 
 
 function obtenerFechaCorreo($texto)
 {
@@ -371,10 +324,7 @@ function obtenerFechaCorreo($texto)
     return null;
 }
 
-
-/* =========================================================
-   CALCULAR TIEMPO
-========================================================= */
+// CALCULAR TIEMPO 
 
 function calcularTiempo(
     $fechaInicio,
@@ -447,20 +397,7 @@ function calcularTiempo(
 }
 
 
-/* =========================================================
-   OBTENER ID DEL ESTADO
-=========================================================
-
-   Closed  -> 2
-   On Hold -> 1
-   Otro    -> null
-
-   IMPORTANTE:
-   Este estado solamente se utiliza para tickets NUEVOS.
-
-   Los tickets existentes NO modifican su estado
-   mediante la sincronización.
-========================================================= */
+// OBTENER ID DEL ESTADO 
 
 function obtenerIdEstado($status)
 {
@@ -507,9 +444,7 @@ function obtenerIdEstado($status)
 }
 
 
-/* =========================================================
-   RECORRER REGISTROS
-========================================================= */
+// RECORRER REGISTROS 
 
 foreach ($registros as $fila) {
 
@@ -518,9 +453,7 @@ foreach ($registros as $fila) {
 
     try {
 
-        /* =================================================
-           OBTENER DATOS DEL SHEET
-        ================================================= */
+    //    OBTENER DATOS DEL SHEET 
 
         $nombre =
             trim(
@@ -603,11 +536,7 @@ foreach ($registros as $fila) {
                 $fila["Status Confirmation - Send Status"] ?? ""
             );
 
-
-        /* =================================================
-           VALIDAR CASE NO
-        ================================================= */
-
+// VALIDAR CASE NO 
         if ($numeroTicket == "") {
 
             throw new Exception(
@@ -616,9 +545,7 @@ foreach ($registros as $fila) {
         }
 
 
-        /* =================================================
-           FECHAS
-        ================================================= */
+    // FECHAS 
 
         $fechaTicket =
             convertirFechaSheet(
@@ -643,10 +570,7 @@ foreach ($registros as $fila) {
                 $confirmationStatus
             );
 
-
-        /* =================================================
-           TIEMPOS KPI
-        ================================================= */
+// TIEMPOS KPI
 
         $tiempoRespuesta =
             calcularTiempo(
@@ -668,13 +592,6 @@ foreach ($registros as $fila) {
                 $fechaSupport
             );
 
-
-        /* =================================================
-           ESTADO PROVENIENTE DE GOOGLE SHEETS
-           
-           IMPORTANTE:
-           Solamente se utilizará si el ticket es NUEVO.
-        ================================================= */
 
         $idEstadoSheet =
             obtenerIdEstado(
@@ -716,20 +633,7 @@ foreach ($registros as $fila) {
             );
 
 
-        /* =================================================
-           TICKET EXISTENTE
-           
-           IMPORTANTE:
-           
-           NO se modifica:
-           
-           - IdEstado
-           - FechaCierre
-           - IdIngeniero
-           
-           El estado y la asignación son controlados
-           por el Sistema KPI.
-        ================================================= */
+        
 
         if ($ticketExistente) {
 
@@ -737,9 +641,6 @@ foreach ($registros as $fila) {
                 $ticketExistente["IdTicket"];
 
 
-            /* =============================================
-               ACTUALIZAR SOLAMENTE DESCRIPCIÓN
-            ============================================= */
 
             $sql = "
                 UPDATE tickets
@@ -765,16 +666,7 @@ foreach ($registros as $fila) {
             ]);
 
 
-            /* =============================================
-               ACTUALIZAR TIEMPOS KPI
-
-               Solamente se actualiza un valor si Google
-               Sheets realmente proporciona ese tiempo.
-
-               De esta forma no se reemplaza un tiempo
-               existente por NULL.
-            ============================================= */
-
+           
             $camposTiempo = [];
 
             $parametrosTiempo = [
@@ -840,26 +732,6 @@ foreach ($registros as $fila) {
 
             }
 
-
-            /*
-             * IMPORTANTE:
-             *
-             * Aquí NO hacemos:
-             *
-             * UPDATE tickets SET IdEstado = ...
-             *
-             * Tampoco:
-             *
-             * FechaCierre = NULL
-             *
-             * ni:
-             *
-             * IdIngeniero = ...
-             *
-             * Por lo tanto, la sincronización no puede
-             * deshacer las acciones realizadas por
-             * los ingenieros desde el Sistema KPI.
-             */
 
 
             $actualizados++;
@@ -992,10 +864,7 @@ foreach ($registros as $fila) {
 
         }
 
-
-        /* =================================================
-           BUSCAR / CREAR PROBLEMA
-        ================================================= */
+// CREAR PROBLEMA
 
         $sql = "
             SELECT IdProblema
@@ -1064,17 +933,7 @@ foreach ($registros as $fila) {
         }
 
 
-        /* =================================================
-           ESTADO PARA TICKET NUEVO
-           
-           Google Sheets:
-           
-           Closed  -> 2
-           On Hold -> 1
-           Otro    -> 3
-        ================================================= */
-
-        $idEstado =
+    
             $idEstadoSheet;
 
 
@@ -1085,9 +944,7 @@ foreach ($registros as $fila) {
         }
 
 
-        /* =================================================
-           INSERTAR TICKET NUEVO
-        ================================================= */
+        // INSERTAR TICKET NUEVO 
 
         $sql = "
             INSERT INTO tickets
@@ -1144,9 +1001,7 @@ foreach ($registros as $fila) {
             $conexion->lastInsertId();
 
 
-        /* =================================================
-           CREAR COMENTARIO
-        ================================================= */
+        // CREAR COMENTARIO 
 
         $comentario = "";
 
@@ -1178,9 +1033,7 @@ foreach ($registros as $fila) {
         }
 
 
-        /* =================================================
-           FECHAS DE SEGUIMIENTO
-        ================================================= */
+        // FECHAS DE SEGUIMIENTO 
 
         $fechaInicio =
             $fechaRequester;
@@ -1198,10 +1051,7 @@ foreach ($registros as $fila) {
             $fechaConfirmation;
 
 
-        /* =================================================
-           INSERTAR SEGUIMIENTO
-        ================================================= */
-
+    //    INSERTAR SEGUIMIENTO 
         $sql = "
             INSERT INTO seguimientoticket
             (
@@ -1253,9 +1103,7 @@ foreach ($registros as $fila) {
         ]);
 
 
-        /* =================================================
-           INSERTAR TIEMPOS KPI
-        ================================================= */
+        // INSERTAR TIEMPOS DEL TICKET
 
         $tiempoReapertura =
             null;
@@ -1350,9 +1198,7 @@ foreach ($registros as $fila) {
 }
 
 
-/* =========================================================
-   MENSAJE FINAL
-========================================================= */
+// MENSAJE FINAL 
 
 $mensajeFinal =
     "Sincronización completada. "
@@ -1376,9 +1222,7 @@ $mensajeFinal =
     ".";
 
 
-/* =========================================================
-   RESPUESTA PARA SINCRONIZACIÓN AUTOMÁTICA
-========================================================= */
+// RESPUESTA PARA SINCRONIZAR 
 
 if ($esAutomatico) {
 
@@ -1415,9 +1259,7 @@ if ($esAutomatico) {
 }
 
 
-/* =========================================================
-   RESPUESTA PARA ACTUALIZACIÓN MANUAL
-========================================================= */
+// RESPUESTA PARA ACTUALIZAR 
 
 echo "<h2>Importación terminada</h2>";
 

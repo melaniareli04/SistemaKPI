@@ -532,7 +532,8 @@
 </head>
 
 <body>
-
+<!-- ENCABEZADO  -->
+ 
 <header class="encabezado">
 
     <div class="encabezado-marca">

@@ -92,13 +92,7 @@ if ($idIngeniero) {
     $totalAtendidos = (int)$stmtAtendidos->fetchColumn();
 }
 
-// ============================================================
-// TIEMPO PROMEDIO DE SOLUCIÓN
-// ============================================================
-// Se calcula directamente desde los seguimientos de estado 1.
-// NO se utiliza tiemposticket.TiempoSolucion porque existen
-// registros históricos que fueron calculados incorrectamente.
-// ============================================================
+// TIEMPO PORMEDIO DE SOLUCION 
 
 $tiempoPromedio = null;
 
@@ -167,9 +161,7 @@ if ($idIngeniero) {
     }
 }
 
-// ============================================================
 // FORMATO DE TIEMPO
-// ============================================================
 
 function formatoTiempo($segundos)
 {
@@ -211,31 +203,16 @@ $tiempoPromedioTexto =
         $tiempoPromedio
     );
 
-// ============================================================
-// CALCULAR TIEMPO DEL TICKET
-// ============================================================
-// Para tickets cerrados se calcula exclusivamente con los
-// seguimientos de estado 1.
-// ============================================================
+// CALCULAR TIEMPO DEL TICKET 
 
 function calcularTiempoTicket($ticket)
 {
     $estado = (int)$ticket["IdEstado"];
 
-    // ========================================================
-    // TICKET CERRADO
-    // ========================================================
+    // TICKET CERRADO 
 
     if ($estado === 2) {
 
-        /*
-         * El valor de TiempoSolucion de tiemposticket NO se
-         * utiliza aquí porque contiene registros históricos
-         * incorrectos.
-         *
-         * El valor correcto se obtiene en la consulta principal
-         * mediante seguimientos de estado 1.
-         */
 
         if (
             isset($ticket["TiempoAtencionReal"]) &&
@@ -248,10 +225,7 @@ function calcularTiempoTicket($ticket)
         return 0;
     }
 
-    // ========================================================
-    // TICKET ATENDIÉNDOSE
-    // ========================================================
-
+    // TICKET ATENDIENDOSE 
     if (
         $estado === 1 &&
         !empty($ticket["IdIngeniero"])
@@ -306,10 +280,7 @@ function calcularTiempoTicket($ticket)
         }
     }
 
-    // ========================================================
-    // TICKET ABIERTO
-    // ========================================================
-
+    // TICKET ABIERTO 
     if ($estado === 3) {
 
         if (!empty($ticket["FechaCreacion"])) {
@@ -334,9 +305,7 @@ function calcularTiempoTicket($ticket)
     return 0;
 }
 
-// ============================================================
-// CONSULTA DE TODOS LOS TICKETS
-// ============================================================
+// CONSULTAR TODOS LOS TICKETS 
 
 $sql = "
     SELECT
@@ -410,9 +379,7 @@ $tickets = $stmt->fetchAll(
     PDO::FETCH_ASSOC
 );
 
-// ============================================================
-// MOSTRAR ESTADO
-// ============================================================
+// MOSTRAR ESTADO 
 
 function mostrarEstado($ticket)
 {
@@ -433,9 +400,7 @@ function mostrarEstado($ticket)
     return "Sin estado definido";
 }
 
-// ============================================================
-// CLASE DEL ESTADO
-// ============================================================
+// CLASE DEL ESTADO 
 
 function claseEstado($ticket)
 {

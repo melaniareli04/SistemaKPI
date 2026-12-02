@@ -6,10 +6,7 @@ ob_start();
 require_once "conexion.php";
 ob_end_clean();
 
-
-/* =========================================================
-   VALIDACIÓN DE SESIÓN
-========================================================= */
+// VALIDAR INICIO DE SESION 
 
 if (
     !isset($_SESSION["idCuenta"]) ||
@@ -29,9 +26,7 @@ if (
 }
 
 
-/* =========================================================
-   FUNCIONES
-========================================================= */
+// FUNCIONES
 
 function formatoTiempo($segundos)
 {
@@ -146,10 +141,7 @@ function calcularDuracionHistorial($inicio, $fin)
     return max(0, $fin - $inicio);
 }
 
-
-/* =========================================================
-   RESUMEN GENERAL
-========================================================= */
+// RESUMEN GENERAL 
 
 $stmt = $conexion->query("
     SELECT COUNT(*) AS total
@@ -177,9 +169,7 @@ $stmt = $conexion->query("
 $ticketsCerrados = (int)$stmt->fetch(PDO::FETCH_ASSOC)["total"];
 
 
-/* =========================================================
-   TIEMPO PROMEDIO DE RESPUESTA
-========================================================= */
+// TIEMPO PROMEDIO DE RESPUETA 
 
 $stmt = $conexion->query("
     SELECT AVG(
@@ -194,9 +184,7 @@ $promedioRespuesta =
     $stmt->fetch(PDO::FETCH_ASSOC)["promedio"];
 
 
-/* =========================================================
-   TIEMPO PROMEDIO DE SOLUCIÓN
-========================================================= */
+// TIEMPO PORMEDIO DE SOLUCION 
 
 $stmt = $conexion->query("
     SELECT AVG(
@@ -211,9 +199,7 @@ $promedioSolucion =
     $stmt->fetch(PDO::FETCH_ASSOC)["promedio"];
 
 
-/* =========================================================
-   TIEMPO PROMEDIO DE ESPERA
-========================================================= */
+// TIEMPO PROMEDIO DE ESPERA 
 
 $stmt = $conexion->query("
     SELECT AVG(
@@ -228,10 +214,7 @@ $promedioEspera =
     $stmt->fetch(PDO::FETCH_ASSOC)["promedio"];
 
 
-/* =========================================================
-   OBTENER AL INGENIERO ENCARGADO DE KPI
-   SEGÚN SUS CREDENCIALES
-========================================================= */
+// OBTENER AL INGENIERO ENCARGADO DE KPI
 
 $stmt = $conexion->query("
     SELECT DISTINCT
@@ -251,11 +234,7 @@ if ($ingenieroKPI) {
     $idIngenieroKPI = (int)$ingenieroKPI["IdIngeniero"];
 }
 
-
-/* =========================================================
-   KPI POR INGENIERO
-   SE EXCLUYE AUTOMÁTICAMENTE AL ENCARGADO DE KPI
-========================================================= */
+// KPI POR INGENIERO 
 
 $stmt = $conexion->prepare("
     SELECT
@@ -303,9 +282,7 @@ $kpisIngenieros =
     $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
-/* =========================================================
-   CONSULTA DE TICKETS
-========================================================= */
+// CONSULTA DE TICKETS
 
 $stmt = $conexion->query("
     SELECT
@@ -349,9 +326,7 @@ $tickets =
     $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
-/* =========================================================
-   HISTORIAL
-========================================================= */
+// HISTORIAL 
 
 $stmt = $conexion->query("
     SELECT
@@ -394,9 +369,7 @@ $historial =
     $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
-/* =========================================================
-   AGRUPAR HISTORIAL
-========================================================= */
+// AGRUPAR HISTORIAL 
 
 $historialIngenieros = [];
 
@@ -427,9 +400,7 @@ foreach ($historial as $registro) {
 }
 
 
-/* =========================================================
-   INGENIEROS
-========================================================= */
+// INGENIEROS
 
 $stmt = $conexion->query("
     SELECT
@@ -441,13 +412,6 @@ $stmt = $conexion->query("
 
 $ingenieros =
     $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-
-/*
-   Los ingenieros que aparecen en el historial
-   son los de Gestión.
-   El encargado de KPI no se muestra.
-*/
 
 $ingenierosHistorial = [];
 
@@ -466,9 +430,7 @@ foreach ($ingenieros as $ingeniero) {
 }
 
 
-/* =========================================================
-   USUARIO DE LA SESIÓN
-========================================================= */
+// USUARIO DE LA SESION 
 
 $nombreUsuario =
     $_SESSION["usuario"] ?? "Usuario";
@@ -493,10 +455,7 @@ $nombreUsuario =
 
 <style>
 
-/* =========================================================
-   GENERAL
-========================================================= */
-
+/* GENERAL  */
 * {
     box-sizing: border-box;
 }
@@ -509,9 +468,7 @@ body {
 }
 
 
-/* =========================================================
-   ENCABEZADO
-========================================================= */
+/* ENCABEZADO  */
 
 .header-kpi {
 
@@ -543,9 +500,7 @@ body {
 }
 
 
-/* =========================================================
-   PARTE IZQUIERDA
-========================================================= */
+/* PARTE IZQUIERDA  */
 
 .header-contenido {
 
@@ -559,9 +514,7 @@ body {
 }
 
 
-/* =========================================================
-   CONTENEDOR DEL ICONO
-========================================================= */
+/* CONTENEDOR DE ICONO  */
 
 .logo-contenedor {
 
@@ -601,9 +554,7 @@ body {
 }
 
 
-/* =========================================================
-   INFORMACIÓN DEL HEADER
-========================================================= */
+/* INFORMACION DE HEADER */
 
 .informacion-header {
 
@@ -683,9 +634,7 @@ body {
 }
 
 
-/* =========================================================
-   BOTÓN CERRAR SESIÓN
-========================================================= */
+/* BOTON CERRAR SESION  */
 
 .btn-salir {
 
@@ -748,9 +697,7 @@ body {
 }
 
 
-/* =========================================================
-   CONTENEDOR
-========================================================= */
+/* CONTENEDOR */
 
 .container-kpi {
 
@@ -762,10 +709,7 @@ body {
 }
 
 
-/* =========================================================
-   PRESENTACIÓN
-========================================================= */
-
+/* PRESENTACION */
 .presentacion {
 
     background: white;
@@ -800,10 +744,7 @@ body {
     line-height: 1.6;
 }
 
-
-/* =========================================================
-   TÍTULOS
-========================================================= */
+/* TITULOS */
 
 .titulo-seccion {
 
@@ -814,10 +755,7 @@ body {
     font-size: 20px;
 }
 
-
-/* =========================================================
-   RESUMEN
-========================================================= */
+/* RESUMEN  */
 
 .resumen-grid {
 
@@ -877,10 +815,7 @@ body {
     font-weight: bold;
 }
 
-
-/* =========================================================
-   MENÚ KPI
-========================================================= */
+/* MENU KPIK */
 
 .menu-kpi {
 
@@ -1024,10 +959,7 @@ body {
     color: #E7F3FE;
 }
 
-
-/* =========================================================
-   PANELES
-========================================================= */
+/* PANELES */
 
 .seccion-panel {
 
@@ -1051,9 +983,7 @@ body {
 }
 
 
-/* =========================================================
-   ENCABEZADO DE LOS PANELES
-========================================================= */
+/* ENCABEZADO DE LOS PANELES  */
 
 .encabezado-panel {
 
@@ -1103,10 +1033,7 @@ body {
     background: #BADDFC;
 }
 
-
-/* =========================================================
-   TARJETAS DE TIEMPO
-========================================================= */
+/* TARJETAS DE TIEMPO */
 
 .grid-tiempos {
 
@@ -1178,9 +1105,7 @@ body {
 }
 
 
-/* =========================================================
-   KPI POR INGENIERO
-========================================================= */
+/* KPI POR INGENIERO */
 
 .grid-ingenieros {
 
@@ -1246,9 +1171,7 @@ body {
 }
 
 
-/* =========================================================
-   HISTORIAL
-========================================================= */
+/* HISTORIAL */
 
 .bloque-ingeniero {
     margin-bottom: 15px;
@@ -1346,9 +1269,7 @@ body {
 }
 
 
-/* =========================================================
-   TIMELINE
-========================================================= */
+/* TIMELINE */
 
 .timeline {
 
@@ -1411,9 +1332,7 @@ body {
 }
 
 
-/* =========================================================
-   ESTADOS
-========================================================= */
+/* ESTADOS */
 
 .estado {
 
@@ -1475,9 +1394,7 @@ body {
 }
 
 
-/* =========================================================
-   BARRA DE BÚSQUEDA DE TICKETS
-========================================================= */
+/* BARRA DE BUSQUEDA DE TICKETS  */
 
 .filtros-tickets {
 
@@ -1613,9 +1530,7 @@ body {
 }
 
 
-/* =========================================================
-   TABLA
-========================================================= */
+/* TABLA  */
 
 .tabla-contenedor {
 
@@ -1673,10 +1588,7 @@ body {
     background: #F7FBFF;
 }
 
-
-/* =========================================================
-   NOMBRE DEL INGENIERO
-========================================================= */
+/* NOMBRE DEL INGENIERO  */
 
 .nombre-ingeniero-tabla {
 
@@ -1706,9 +1618,7 @@ body {
 }
 
 
-/* =========================================================
-   MENSAJE SIN RESULTADOS
-========================================================= */
+/* MENSAJE SIN RESUKTADOS  */
 
 .fila-sin-resultados td {
 
@@ -1723,10 +1633,7 @@ body {
     background: #FAFCFE;
 }
 
-
-/* =========================================================
-   BOTÓN VER
-========================================================= */
+/* BOTON VER */
 
 .btn-ver {
 
@@ -1754,10 +1661,7 @@ body {
     background: #075DA6;
 }
 
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+/* REPONSIVE  */
 
 @media (max-width: 850px) {
 
@@ -1888,9 +1792,7 @@ body {
 <body>
 
 
-<!-- =========================================================
-     ENCABEZADO
-========================================================= -->
+<!-- ENCABEZADO  -->
 
 <header class="header-kpi">
 
@@ -1966,9 +1868,7 @@ body {
 <main class="container-kpi">
 
 
-<!-- =========================================================
-     PRESENTACIÓN
-========================================================= -->
+<!-- PRESENTACION  -->
 
 <section class="presentacion">
 
@@ -1985,9 +1885,7 @@ body {
 </section>
 
 
-<!-- =========================================================
-     RESUMEN
-========================================================= -->
+<!-- RESUMEN  -->
 
 <h2 class="titulo-seccion">
     Resumen general
@@ -2039,9 +1937,7 @@ body {
 </section>
 
 
-<!-- =========================================================
-     INFORMACIÓN KPI
-========================================================= -->
+<!-- INFORMACION KPI -->
 
 <h2 class="titulo-seccion">
     Información de KPI
@@ -2135,10 +2031,7 @@ body {
 </div>
 
 
-<!-- =========================================================
-     TIEMPOS
-========================================================= -->
-
+<!-- TIEMPOS -->
 <section
     id="seccionTiempos"
     class="seccion-panel"
@@ -2243,9 +2136,7 @@ body {
 </section>
 
 
-<!-- =========================================================
-     KPI POR INGENIERO
-========================================================= -->
+<!-- KPI POR INGENIERO  -->
 
 <section
     id="seccionKPI"
@@ -2343,9 +2234,7 @@ body {
 </section>
 
 
-<!-- =========================================================
-     HISTORIAL
-========================================================= -->
+<!-- HISTORIAL -->
 
 <section
     id="seccionHistorial"
@@ -2682,9 +2571,7 @@ body {
 </section>
 
 
-<!-- =========================================================
-     CONSULTA DE TICKETS
-========================================================= -->
+<!-- CONSULTA DE TICKETS -->
 
 <h2 class="titulo-seccion">
     Consulta de tickets
@@ -2693,10 +2580,7 @@ body {
 
 <section class="tabla-contenedor">
 
-
-    <!-- =====================================================
-         BÚSQUEDA Y FILTRO
-    ====================================================== -->
+<!-- BUSQUEDA Y FILTRO  -->
 
     <div class="filtros-tickets">
 
@@ -3114,9 +2998,7 @@ body {
 
 <script>
 
-/* =========================================================
-   MOSTRAR SECCIÓN
-========================================================= */
+// MOSTRAR SECCION 
 
 function mostrarSeccion(seccion, boton)
 {
@@ -3214,9 +3096,7 @@ function mostrarSeccion(seccion, boton)
 }
 
 
-/* =========================================================
-   CERRAR SECCIÓN
-========================================================= */
+// CERRA SECCION 
 
 function cerrarSeccion()
 {
@@ -3250,10 +3130,7 @@ function cerrarSeccion()
     });
 }
 
-
-/* =========================================================
-   HISTORIAL POR INGENIERO
-========================================================= */
+// HISTORIAL POR INGENIERO 
 
 function mostrarHistorial(id, boton)
 {
@@ -3289,9 +3166,7 @@ function mostrarHistorial(id, boton)
 }
 
 
-/* =========================================================
-   TICKET DEL HISTORIAL
-========================================================= */
+// TICKET DEL HISTORIAL
 
 function mostrarTicketHistorial(id, boton)
 {
@@ -3327,9 +3202,7 @@ function mostrarTicketHistorial(id, boton)
 }
 
 
-/* =========================================================
-   BÚSQUEDA Y FILTRO DE TICKETS
-========================================================= */
+// BUSQUEDA Y FILTRO
 
 const inputBusqueda =
     document.getElementById(
@@ -3400,13 +3273,7 @@ function filtrarTickets()
         const estado =
             fila.dataset.estado;
 
-
-        /*
-         * Búsqueda por similitud:
-         * si el texto escrito aparece
-         * dentro de cualquiera de los
-         * datos de la fila, se muestra.
-         */
+// BUQUEDA POR SIMILITUD 
 
         const coincideBusqueda =
             texto === ""
@@ -3496,9 +3363,7 @@ function filtrarTickets()
 }
 
 
-/* =========================================================
-   EVENTOS DEL FILTRO
-========================================================= */
+// EVENTOS DEL FILTRO
 
 inputBusqueda.addEventListener(
     "input",
@@ -3512,9 +3377,7 @@ filtroEstado.addEventListener(
 );
 
 
-/* =========================================================
-   ENTER EN LA BÚSQUEDA
-========================================================= */
+// ENTER EN LA BUSQUEDA 
 
 inputBusqueda.addEventListener(
     "keydown",

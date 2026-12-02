@@ -2,10 +2,7 @@
 
 session_start();
 
-/* =========================================================
-   VALIDAR SESIÓN
-   ========================================================= */
-
+// VALIDAR SESION
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -17,9 +14,7 @@ if (
 }
 
 
-/* =========================================================
-   VALIDAR QUE SEA INGENIERO DE GESTIÓN
-   ========================================================= */
+// /VALIDAR QUE SEA INGENIERO DE GESTION
 
 if (
     $_SESSION["rol"] !== "Ingeniero" ||
@@ -32,18 +27,12 @@ if (
 
 require_once "conexion.php";
 
-
-/* =========================================================
-   DATOS RECIBIDOS
-   ========================================================= */
+// DATOS RECIBIDOS 
 
 $idTicket = $_POST["idTicket"] ?? null;
 $idIngeniero = $_SESSION["idIngeniero"];
 
-
-/* =========================================================
-   VALIDAR ID DEL TICKET
-   ========================================================= */
+// VALIDAR ID DEL TICKET 
 
 if (!$idTicket || !is_numeric($idTicket)) {
     header("Location: ingeniero.php");
@@ -53,16 +42,11 @@ if (!$idTicket || !is_numeric($idTicket)) {
 
 try {
 
-    /* =====================================================
-       INICIAR TRANSACCIÓN
-       ===================================================== */
+//    INICIAR TRANSACCION 
 
     $conexion->beginTransaction();
 
-
-    /* =====================================================
-       BUSCAR TICKET
-       ===================================================== */
+    // BUSCAR TICKET
 
     $sql = "SELECT
                 IdTicket,
@@ -81,10 +65,7 @@ try {
 
     $ticket = $stmt->fetch(PDO::FETCH_ASSOC);
 
-
-    /* =====================================================
-       VALIDAR QUE EXISTA
-       ===================================================== */
+    // VALIDAR QUE EXISTA
 
     if (!$ticket) {
 
@@ -95,13 +76,7 @@ try {
         exit;
     }
 
-
-    /* =====================================================
-       VALIDAR ESTADO DEL TICKET
-       
-       1 = On Hold
-       3 = Abierto
-       ===================================================== */
+//    VALIDAR ESTADO DEL TICKET 
 
     if (
         (int)$ticket["IdEstado"] !== 1 &&
@@ -119,11 +94,7 @@ try {
         exit;
     }
 
-
-    /* =====================================================
-       VALIDAR QUE NO TENGA INGENIERO
-       ===================================================== */
-
+    // VALIDAR QUE NO TENGA INGENIERO
     if (
         $ticket["IdIngeniero"] !== null &&
         $ticket["IdIngeniero"] !== ""
@@ -140,10 +111,7 @@ try {
         exit;
     }
 
-
-    /* =====================================================
-       ASIGNAR TICKET
-       ===================================================== */
+    // ASIGNAR TICKET
 
     $sqlActualizar = "UPDATE tickets
                       SET IdIngeniero = :idIngeniero
@@ -158,11 +126,7 @@ try {
         ":idTicket" => $idTicket
     ]);
 
-
-    /* =====================================================
-       VERIFICAR QUE SE HAYA ASIGNADO
-       ===================================================== */
-
+    // VERFICAR QUE SE ASIGNE
     if ($stmtActualizar->rowCount() !== 1) {
 
         $conexion->rollBack();
@@ -176,11 +140,7 @@ try {
         exit;
     }
 
-
-    /* =====================================================
-       REGISTRAR SEGUIMIENTO
-       ===================================================== */
-
+//    REGITRAR SEGUIMIENTO 
     $sqlSeguimiento = "INSERT INTO seguimientoticket
                        (
                            IdTicket,
@@ -208,18 +168,11 @@ try {
         ":comentario" => "Ticket tomado por un ingeniero"
     ]);
 
-
-    /* =====================================================
-       CONFIRMAR CAMBIOS
-       ===================================================== */
+//    CONFIRMAR CAMBIO 
 
     $conexion->commit();
 
-
-    /* =====================================================
-       REGRESAR AL DETALLE
-       ===================================================== */
-
+    // REGERESAR A DETALLE
     header(
         "Location: detalle_ticket.php?id="
         . $idTicket
@@ -231,9 +184,7 @@ try {
 
 } catch (PDOException $e) {
 
-    /* =====================================================
-       CANCELAR CAMBIOS SI OCURRE UN ERROR
-       ===================================================== */
+//    CANCELAR CAMBIOS SI HAY UN ERROR
 
     if ($conexion->inTransaction()) {
         $conexion->rollBack();
@@ -248,4 +199,3 @@ try {
 }
 
 ?>
-```

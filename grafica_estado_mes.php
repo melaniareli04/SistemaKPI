@@ -198,7 +198,6 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-
 <style>
 
 :root {
@@ -216,14 +215,11 @@ try {
 
     --verde: #36A879;
     --naranja: #F2A541;
-
 }
-
 
 * {
     box-sizing: border-box;
 }
-
 
 body {
 
@@ -234,7 +230,6 @@ body {
     background: var(--fondo);
 
     color: var(--texto);
-
 }
 
 
@@ -267,7 +262,79 @@ body {
 
     box-shadow:
         0 4px 14px rgba(3, 38, 69, .16);
+}
 
+
+/* =========================
+   TITULO + ICONO ENCABEZADO
+========================= */
+
+.titulo-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+}
+
+
+.icono-encabezado {
+
+    width: 58px;
+
+    height: 58px;
+
+    min-width: 58px;
+
+    min-height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255, 255, 255, .16);
+
+    border: 2px solid rgba(255, 255, 255, .35);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 13px rgba(3, 38, 69, .16);
+
+    overflow: hidden;
+}
+
+
+.icono-encabezado img {
+
+    width: 36px;
+
+    height: 36px;
+
+    max-width: 36px;
+
+    max-height: 36px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+.texto-header {
+
+    min-width: 0;
 }
 
 
@@ -278,7 +345,6 @@ body {
     font-size: 24px;
 
     font-weight: 700;
-
 }
 
 
@@ -289,7 +355,6 @@ body {
     font-size: 14px;
 
     opacity: .95;
-
 }
 
 
@@ -300,7 +365,6 @@ body {
     font-size: 13px;
 
     line-height: 1.5;
-
 }
 
 
@@ -311,7 +375,6 @@ body {
     font-size: 14px;
 
     color: #FFFFFF;
-
 }
 
 
@@ -326,7 +389,6 @@ body {
     max-width: 1200px;
 
     margin: 35px auto 50px;
-
 }
 
 
@@ -346,7 +408,6 @@ body {
 
     box-shadow:
         0 4px 14px rgba(3, 38, 69, .08);
-
 }
 
 
@@ -363,7 +424,6 @@ body {
     margin-bottom: 24px;
 
     border-bottom: 1px solid #E1EEF8;
-
 }
 
 
@@ -392,7 +452,6 @@ body {
 
     box-shadow:
         0 4px 10px rgba(7, 93, 166, .18);
-
 }
 
 
@@ -405,7 +464,6 @@ body {
     object-fit: contain;
 
     display: block;
-
 }
 
 
@@ -414,7 +472,6 @@ body {
     flex: 1;
 
     min-width: 0;
-
 }
 
 
@@ -429,7 +486,6 @@ body {
     font-weight: 700;
 
     line-height: 1.3;
-
 }
 
 
@@ -442,7 +498,6 @@ body {
     font-size: 14px;
 
     line-height: 1.6;
-
 }
 
 
@@ -459,7 +514,6 @@ body {
     gap: 18px;
 
     margin-bottom: 25px;
-
 }
 
 
@@ -491,7 +545,6 @@ body {
     transition:
         transform .2s ease,
         box-shadow .2s ease;
-
 }
 
 
@@ -501,7 +554,6 @@ body {
 
     box-shadow:
         0 8px 20px rgba(3, 38, 69, .13);
-
 }
 
 
@@ -514,7 +566,6 @@ body {
     font-size: 14px;
 
     font-weight: 600;
-
 }
 
 
@@ -525,28 +576,24 @@ body {
     font-weight: bold;
 
     color: var(--azul-oscuro);
-
 }
 
 
 .valor.abierto {
 
     color: var(--azul);
-
 }
 
 
 .valor.atencion {
 
     color: var(--naranja);
-
 }
 
 
 .valor.cerrado {
 
     color: var(--verde);
-
 }
 
 
@@ -570,14 +617,12 @@ body {
 
     box-shadow:
         0 4px 14px rgba(3, 38, 69, .08);
-
 }
 
 
 .titulo-grafica-interior {
 
     margin-bottom: 20px;
-
 }
 
 
@@ -588,7 +633,6 @@ body {
     color: var(--azul-profundo);
 
     font-size: 20px;
-
 }
 
 
@@ -601,7 +645,6 @@ body {
     font-size: 14px;
 
     line-height: 1.5;
-
 }
 
 
@@ -616,7 +659,6 @@ body {
     width: 100%;
 
     height: 430px;
-
 }
 
 
@@ -633,7 +675,6 @@ body {
     gap: 12px;
 
     flex-wrap: wrap;
-
 }
 
 
@@ -670,7 +711,6 @@ body {
     transition:
         transform .2s ease,
         box-shadow .2s ease;
-
 }
 
 
@@ -680,7 +720,6 @@ body {
 
     box-shadow:
         0 7px 15px rgba(7, 93, 166, .25);
-
 }
 
 
@@ -693,9 +732,7 @@ body {
     .indicadores {
 
         grid-template-columns: repeat(2, 1fr);
-
     }
-
 }
 
 
@@ -710,14 +747,12 @@ body {
         gap: 12px;
 
         padding: 20px;
-
     }
 
 
     .usuario-header {
 
         text-align: left;
-
     }
 
 
@@ -726,21 +761,18 @@ body {
         width: 94%;
 
         margin-top: 25px;
-
     }
 
 
     .tarjeta-principal {
 
         padding: 20px;
-
     }
 
 
     .titulo-grafica {
 
         align-items: flex-start;
-
     }
 
 
@@ -751,7 +783,6 @@ body {
         height: 46px;
 
         min-width: 46px;
-
     }
 
 
@@ -760,72 +791,116 @@ body {
         width: 25px;
 
         height: 25px;
-
     }
 
 
     .texto-titulo h2 {
 
         font-size: 20px;
-
     }
 
 
     .indicadores {
 
         grid-template-columns: 1fr;
-
     }
 
 
     .contenedor-grafica {
 
         padding: 20px;
-
     }
 
 
     .area-grafica {
 
         height: 350px;
-
     }
 
 
     .botones {
 
         justify-content: stretch;
-
     }
 
 
     .regresar {
 
         width: 100%;
+    }
+}
 
+
+@media (max-width: 450px) {
+
+    .icono-encabezado {
+
+        width: 50px;
+
+        height: 50px;
+
+        min-width: 50px;
+
+        min-height: 50px;
+
+        border-radius: 12px;
     }
 
+
+    .icono-encabezado img {
+
+        width: 31px;
+
+        height: 31px;
+
+        max-width: 31px;
+
+        max-height: 31px;
+    }
+
+
+    .titulo-header h1 {
+
+        font-size: 21px;
+    }
+
+
+    .titulo-header p {
+
+        font-size: 13px;
+    }
 }
 
 </style>
 
 </head>
 
-
 <body>
-
 
 <header class="encabezado-principal">
 
     <div class="titulo-header">
 
-        <h1>
-            Sistema de Gestión
-        </h1>
+        <div class="icono-encabezado">
 
-        <p>
-            Solicitudes de Atención y Obtención de KPI’s
-        </p>
+            <img
+                src="img/mes.png"
+                alt="Administrador"
+            >
+
+        </div>
+
+        <div class="texto-header">
+
+            <h1>
+                Sistema de Gestión
+            </h1>
+
+            <p>
+                Solicitudes de Atención y Obtención de KPI’s
+            </p>
+
+        </div>
 
     </div>
 
@@ -846,7 +921,6 @@ body {
 
 
 <div class="contenedor">
-
 
     <div class="tarjeta-principal">
 
@@ -950,14 +1024,12 @@ body {
 
             </div>
 
-
         </div>
 
 
         <!-- GRAFICA -->
 
         <div class="contenedor-grafica">
-
 
             <div class="titulo-grafica-interior">
 
@@ -980,7 +1052,6 @@ body {
                 <canvas id="graficaEstadoMes"></canvas>
 
             </div>
-
 
         </div>
 
@@ -1141,6 +1212,7 @@ new Chart(contexto, {
 
         },
 
+
         scales: {
 
             x: {
@@ -1227,7 +1299,6 @@ new Chart(contexto, {
 });
 
 </script>
-
 
 </body>
 

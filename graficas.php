@@ -2,9 +2,8 @@
 
 session_start();
 
-/* =========================================================
-   VALIDACIÓN DE ACCESO
-========================================================= */
+// VALIDACION DE ACCESO 
+
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -17,10 +16,8 @@ if (
 }
 
 require_once "conexion.php";
+// OBTENER INDICADORES 
 
-/* =========================================================
-   FUNCIÓN PARA OBTENER INDICADORES
-========================================================= */
 function obtenerIndicadores($conexion)
 {
     try {
@@ -105,9 +102,8 @@ function obtenerIndicadores($conexion)
     }
 }
 
-/* =========================================================
-   ACTUALIZACIÓN AJAX
-========================================================= */
+// ACTUALIZACION AJAX
+
 if (isset($_GET["actualizar"]) && $_GET["actualizar"] == "1") {
 
     header("Content-Type: application/json; charset=utf-8");
@@ -120,9 +116,8 @@ if (isset($_GET["actualizar"]) && $_GET["actualizar"] == "1") {
     exit;
 }
 
-/* =========================================================
-   CARGA INICIAL
-========================================================= */
+// CARGA INICIAL
+
 $indicadores = obtenerIndicadores($conexion);
 
 $totalTickets = $indicadores["total"] ?? 0;
@@ -145,9 +140,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
     <style>
 
-        /* =====================================================
-           VARIABLES
-        ===================================================== */
+        /* VARIABLES  */
 
         :root {
             --azul: #369DF7;
@@ -172,9 +165,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             color: var(--azul-oscuro);
         }
 
-        /* =====================================================
-           ENCABEZADO
-        ===================================================== */
+        /* ENCABEZADO  */
 
         .encabezado {
             width: 100%;
@@ -288,9 +279,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 0 4px 10px rgba(3, 38, 69, .18);
         }
 
-        /* =====================================================
-           CONTENEDOR PRINCIPAL
-        ===================================================== */
+        /* CONTENEDOR PRINCIPAL */
 
         .contenedor {
             width: 100%;
@@ -302,9 +291,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             padding: 25px 35px 40px;
         }
 
-        /* =====================================================
-           INDICADORES
-        ===================================================== */
+        /* INDICADORES  */
 
         .titulo-seccion {
             margin-bottom: 18px;
@@ -419,9 +406,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             z-index: 0;
         }
 
-        /* =====================================================
-           SECCIÓN DE GRÁFICAS
-        ===================================================== */
+       /* SECCION DE GRAFICAS  */
 
         .cabecera-graficas {
             display: flex;
@@ -549,9 +534,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 0 7px 18px rgba(3, 38, 69, 0.15);
         }
 
-        /* =====================================================
-           TÍTULO DE TARJETA
-        ===================================================== */
+       /* TITULO DE TRAJETA  */
 
         .tarjeta-grafica h3 {
 
@@ -568,9 +551,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             padding-right: 5px;
         }
 
-        /* =====================================================
-           DESCRIPCIÓN
-        ===================================================== */
+        /* DESCRIPCION  */
 
         .tarjeta-grafica p {
 
@@ -583,9 +564,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             line-height: 1.55;
         }
 
-        /* =====================================================
-           BOTÓN DE GRÁFICA
-        ===================================================== */
+        /* BOTON GRAFICA  */
 
         .tarjeta-grafica .boton-grafica {
 
@@ -643,9 +622,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 0 5px 12px rgba(7, 93, 166, 0.28);
         }
 
-        /* =====================================================
-           ICONOS DE LOS BOTONES
-        ===================================================== */
+       /* ICONO DE LOS BOTONES  */
 
         .tarjeta-grafica .boton-grafica img {
 
@@ -660,9 +637,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             display: block;
         }
 
-        /* =====================================================
-           RESPONSIVE
-        ===================================================== */
+        /* RESPPONSIVE  */
 
         @media (max-width: 1150px) {
 
@@ -735,9 +710,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
 <body>
 
-    <!-- =====================================================
-         ENCABEZADO
-    ====================================================== -->
+   <!-- ENCABEZADO  -->
 
     <header class="encabezado">
 
@@ -776,16 +749,12 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
     </header>
 
 
-    <!-- =====================================================
-         CONTENIDO
-    ====================================================== -->
+    <!-- CONTENIDO  -->
 
     <main class="contenedor">
 
 
-        <!-- =================================================
-             INDICADORES
-        ================================================== -->
+        <!-- INDICADORES  -->
 
         <section>
 
@@ -915,9 +884,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
         </section>
 
 
-        <!-- =================================================
-             CABECERA DE ESTADÍSTICAS
-        ================================================== -->
+        <!-- CABECERA DE ESTADISTICAS  -->
 
         <section>
 
@@ -945,9 +912,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             </div>
 
 
-            <!-- =============================================
-                 TARJETAS
-            ============================================== -->
+            <!-- TARJETAS  -->
 
             <div class="contenedor-graficas">
 
@@ -1215,9 +1180,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
     </main>
 
 
-    <!-- =====================================================
-         ACTUALIZACIÓN AUTOMÁTICA DE INDICADORES
-    ====================================================== -->
+    <!-- ACTUALIZACION AUTOMATICA  -->
 
     <script>
 
