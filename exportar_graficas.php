@@ -1880,6 +1880,623 @@ $chart->setBottomRightPosition(
 );
 
 $hoja->addChart($chart);
+/*
+|--------------------------------------------------------------------------
+| 8. SATISFACCIÓN POR ÁREA
+|--------------------------------------------------------------------------
+*/
+
+$hoja = $spreadsheet->createSheet();
+
+$hoja->setTitle("Satisfacción por Área");
+
+configurarHoja($hoja);
+
+
+/*
+|--------------------------------------------------------------------------
+| OBTENER DATOS DE SATISFACCIÓN
+|--------------------------------------------------------------------------
+| Se utiliza la misma consulta de
+| exportar_grafica_satisfaccion.php
+|--------------------------------------------------------------------------
+*/
+
+$sql = "
+    SELECT
+        u.Area AS Area,
+        COUNT(t.IdTicket) AS TotalTickets,
+        SUM(
+            CASE
+                WHEN t.IdEstado = 2 THEN 1
+                ELSE 0
+            END
+        ) AS TicketsCerrados
+
+    FROM tickets t
+
+    INNER JOIN usuarios u
+        ON u.IdUsuario = t.IdUsuario
+
+    WHERE
+        u.Area IS NOT NULL
+        AND u.Area <> ''
+
+    GROUP BY
+        u.Area
+
+    ORDER BY
+        TotalTickets DESC
+";
+
+$stmt = $conexion->query($sql);
+
+$datosSatisfaccion =
+    $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+/*
+|--------------------------------------------------------------------------
+| TOTALES GENERALES
+|--------------------------------------------------------------------------
+*/
+
+$totalSolicitudes = 0;
+$totalCerrados = 0;
+
+foreach ($datosSatisfaccion as $dato) {
+
+    $totalSolicitudes +=
+        (int) $dato["TotalTickets"];
+
+    $totalCerrados +=
+        (int) $dato["TicketsCerrados"];
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| TÍTULO
+|--------------------------------------------------------------------------
+*/
+
+colocarTitulo(
+    $hoja,
+    "A1:E1",
+    "Satisfacción por Área"
+);
+
+colocarSubtitulo(
+    $hoja,
+    "A2:E2",
+    "Porcentaje de tickets cerrados respecto al total de solicitudes realizadas por cada área."
+);
+
+
+/*
+|--------------------------------------------------------------------------
+| ENCABEZADOS
+|--------------------------------------------------------------------------
+*/
+
+$hoja->fromArray(
+    [
+        [
+            "Área",
+            "Cantidad de Tickets",
+            "Tickets Cerrados",
+            "Porcentaje",
+            "Resultado"
+        ]
+    ],
+    null,
+    "A4"
+);
+
+estiloEncabezado(
+    $hoja,
+    "A4:E4"
+);
+
+
+/*
+|--------------------------------------------------------------------------
+| INSERTAR DATOS
+|--------------------------------------------------------------------------
+*/
+
+$filaExcel = 5;
+
+foreach ($datosSatisfaccion as $dato) {
+
+    $total =
+        (int) $dato["TotalTickets"];
+
+    $cerrados =
+        (int) $dato["TicketsCerrados"];
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PORCENTAJE
+    |--------------------------------------------------------------------------
+    */
+
+    if ($total > 0) {
+
+        $porcentaje =
+            ($cerrados / $total) * 100;
+
+    } else {
+
+        $porcentaje = 0;
+    }
+
+    $porcentaje =
+        round($porcentaje, 1);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | CLASIFICACIÓN
+    |--------------------------------------------------------------------------
+    */
+
+    if ($porcentaje > 80) {
+
+        $resultado = "Excelente";
+
+    } elseif ($porcentaje > 60) {
+
+        $resultado = "Bueno";
+
+    } else {
+
+        $resultado = "Malo";
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATOS
+    |--------------------------------------------------------------------------
+    */
+
+    $hoja->setCellValue(
+        "A" . $filaExcel,
+        $dato["Area"]
+    );
+
+    $hoja->setCellValue(
+        "B" . $filaExcel,
+        $total
+    );
+
+    $hoja->setCellValue(
+        "C" . $filaExcel,
+        $cerrados
+    );
+
+    $hoja->setCellValue(
+        "D" . $filaExcel,
+        $porcentaje / 100
+    );
+
+    $hoja->setCellValue(
+        "E" . $filaExcel,
+        $resultado
+    );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ESTILO DE FILA
+    |--------------------------------------------------------------------------
+    */
+
+    estiloTabla(
+        $hoja,
+        "A{$filaExcel}:E{$filaExcel}"
+    );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | CENTRAR DATOS
+    |--------------------------------------------------------------------------
+    */
+
+    $hoja
+        ->getStyle("B{$filaExcel}:E{$filaExcel}")
+        ->getAlignment()
+        ->setHorizontal(
+            Alignment::HORIZONTAL_CENTER
+        );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | FORMATO DE PORCENTAJE
+    |--------------------------------------------------------------------------
+    */
+
+    $hoja
+        ->getStyle("D{$filaExcel}")
+        ->getNumberFormat()
+        ->setFormatCode("0.0%");
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | COLOR DEL RESULTADO
+    |--------------------------------------------------------------------------
+    */
+
+    if ($resultado === "Excelente") {
+
+        $hoja
+            ->getStyle("E{$filaExcel}")
+            ->applyFromArray([
+                "font" => [
+                    "bold" => true,
+                    "color" => [
+                        "rgb" => "16743B"
+                    ]
+                ],
+                "fill" => [
+                    "fillType" =>
+                        Fill::FILL_SOLID,
+                    "startColor" => [
+                        "rgb" => "DDF6E8"
+                    ]
+                ]
+            ]);
+
+    } elseif ($resultado === "Bueno") {
+
+        $hoja
+            ->getStyle("E{$filaExcel}")
+            ->applyFromArray([
+                "font" => [
+                    "bold" => true,
+                    "color" => [
+                        "rgb" => $azulOscuro
+                    ]
+                ],
+                "fill" => [
+                    "fillType" =>
+                        Fill::FILL_SOLID,
+                    "startColor" => [
+                        "rgb" => $azulClaro
+                    ]
+                ]
+            ]);
+
+    } else {
+
+        $hoja
+            ->getStyle("E{$filaExcel}")
+            ->applyFromArray([
+                "font" => [
+                    "bold" => true,
+                    "color" => [
+                        "rgb" => "B42318"
+                    ]
+                ],
+                "fill" => [
+                    "fillType" =>
+                        Fill::FILL_SOLID,
+                    "startColor" => [
+                        "rgb" => "FDE8E8"
+                    ]
+                ]
+            ]);
+    }
+
+    $filaExcel++;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| ÚLTIMA FILA
+|--------------------------------------------------------------------------
+*/
+
+$ultimaFilaSatisfaccion =
+    max(5, $filaExcel - 1);
+
+
+/*
+|--------------------------------------------------------------------------
+| SATISFACCIÓN GENERAL
+|--------------------------------------------------------------------------
+*/
+
+if ($totalSolicitudes > 0) {
+
+    $porcentajeGeneral =
+        ($totalCerrados / $totalSolicitudes);
+
+} else {
+
+    $porcentajeGeneral = 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| RESULTADO GENERAL
+|--------------------------------------------------------------------------
+*/
+
+if ($porcentajeGeneral > 0.80) {
+
+    $resultadoGeneral = "Excelente";
+
+} elseif ($porcentajeGeneral > 0.60) {
+
+    $resultadoGeneral = "Bueno";
+
+} else {
+
+    $resultadoGeneral = "Malo";
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| RESUMEN
+|--------------------------------------------------------------------------
+*/
+
+$hoja->fromArray(
+    [
+        ["Resumen", "Valor"],
+
+        [
+            "Total de solicitudes",
+            $totalSolicitudes
+        ],
+
+        [
+            "Tickets cerrados",
+            $totalCerrados
+        ],
+
+        [
+            "Satisfacción general",
+            $porcentajeGeneral
+        ],
+
+        [
+            "Resultado",
+            $resultadoGeneral
+        ]
+    ],
+    null,
+    "G4"
+);
+
+estiloResumenEncabezado(
+    $hoja,
+    "G4:H4"
+);
+
+estiloResumen(
+    $hoja,
+    "G5:H8"
+);
+
+$hoja
+    ->getStyle("H7")
+    ->getNumberFormat()
+    ->setFormatCode("0.0%");
+
+$hoja
+    ->getStyle("H5:H8")
+    ->getAlignment()
+    ->setHorizontal(
+        Alignment::HORIZONTAL_CENTER
+    );
+
+
+/*
+|--------------------------------------------------------------------------
+| COLOR DEL RESULTADO GENERAL
+|--------------------------------------------------------------------------
+*/
+
+if ($resultadoGeneral === "Excelente") {
+
+    $hoja
+        ->getStyle("H8")
+        ->applyFromArray([
+            "font" => [
+                "bold" => true,
+                "color" => [
+                    "rgb" => "16743B"
+                ]
+            ],
+            "fill" => [
+                "fillType" =>
+                    Fill::FILL_SOLID,
+                "startColor" => [
+                    "rgb" => "DDF6E8"
+                ]
+            ]
+        ]);
+
+} elseif ($resultadoGeneral === "Bueno") {
+
+    $hoja
+        ->getStyle("H8")
+        ->applyFromArray([
+            "font" => [
+                "bold" => true,
+                "color" => [
+                    "rgb" => $azulOscuro
+                ]
+            ],
+            "fill" => [
+                "fillType" =>
+                    Fill::FILL_SOLID,
+                "startColor" => [
+                    "rgb" => $azulClaro
+                ]
+            ]
+        ]);
+
+} else {
+
+    $hoja
+        ->getStyle("H8")
+        ->applyFromArray([
+            "font" => [
+                "bold" => true,
+                "color" => [
+                    "rgb" => "B42318"
+                ]
+            ],
+            "fill" => [
+                "fillType" =>
+                    Fill::FILL_SOLID,
+                "startColor" => [
+                    "rgb" => "FDE8E8"
+                ]
+            ]
+        ]);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| ANCHOS DE COLUMNAS
+|--------------------------------------------------------------------------
+*/
+
+$hoja
+    ->getColumnDimension("A")
+    ->setWidth(25);
+
+$hoja
+    ->getColumnDimension("B")
+    ->setWidth(20);
+
+$hoja
+    ->getColumnDimension("C")
+    ->setWidth(18);
+
+$hoja
+    ->getColumnDimension("D")
+    ->setWidth(15);
+
+$hoja
+    ->getColumnDimension("E")
+    ->setWidth(16);
+
+$hoja
+    ->getColumnDimension("F")
+    ->setWidth(4);
+
+$hoja
+    ->getColumnDimension("G")
+    ->setWidth(23);
+
+$hoja
+    ->getColumnDimension("H")
+    ->setWidth(18);
+
+
+/*
+|--------------------------------------------------------------------------
+| GRÁFICA DE SATISFACCIÓN POR ÁREA
+|--------------------------------------------------------------------------
+*/
+
+$categoriasSatisfaccion = [
+    new DataSeriesValues(
+        "String",
+        "'Satisfacción por Área'!" .
+        '$A$5:$A$' .
+        $ultimaFilaSatisfaccion,
+        null,
+        count($datosSatisfaccion)
+    )
+];
+
+$valoresSatisfaccion = [
+    new DataSeriesValues(
+        "Number",
+        "'Satisfacción por Área'!" .
+        '$D$5:$D$' .
+        $ultimaFilaSatisfaccion,
+        null,
+        count($datosSatisfaccion)
+    )
+];
+
+
+$dataSeriesSatisfaccion = new DataSeries(
+
+    DataSeries::TYPE_BARCHART,
+
+    DataSeries::GROUPING_CLUSTERED,
+
+    [0],
+
+    [],
+
+    $categoriasSatisfaccion,
+
+    $valoresSatisfaccion
+
+);
+
+$dataSeriesSatisfaccion
+    ->setPlotDirection(
+        DataSeries::DIRECTION_COL
+    );
+
+
+$plotAreaSatisfaccion =
+    new PlotArea(
+        null,
+        [
+            $dataSeriesSatisfaccion
+        ]
+    );
+
+
+$legendSatisfaccion =
+    new Legend(
+        Legend::POSITION_BOTTOM,
+        null,
+        false
+    );
+
+
+$chartSatisfaccion =
+    new Chart(
+        "graficaSatisfaccion",
+        new Title(
+            "Satisfacción por Área"
+        ),
+        $legendSatisfaccion,
+        $plotAreaSatisfaccion
+    );
+
+
+$chartSatisfaccion
+    ->setTopLeftPosition("J3");
+
+$chartSatisfaccion
+    ->setBottomRightPosition("Q20");
+
+
+$hoja->addChart(
+    $chartSatisfaccion
+);
 
 
 /*
