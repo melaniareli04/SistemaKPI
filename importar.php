@@ -1,6 +1,8 @@
 <?php
 
-// SINCRONIZACION AUTOMATICA
+// =========================================================
+// SINCRONIZACIÓN AUTOMÁTICA
+// =========================================================
 
 $esAutomatico =
     isset($_GET["automatico"]) &&
@@ -13,7 +15,9 @@ if ($esAutomatico) {
 }
 
 
-// CAPTURARA CUALQUIER SALIDA 
+// =========================================================
+// CAPTURAR CUALQUIER SALIDA DE conexion.php
+// =========================================================
 
 ob_start();
 
@@ -21,7 +25,10 @@ require_once "conexion.php";
 
 ob_end_clean();
 
-// RESPONDER EN AUTOMATICO 
+
+// =========================================================
+// RESPONDER EN AUTOMÁTICO
+// =========================================================
 
 function responderAutomatico(
     $ok,
@@ -53,10 +60,18 @@ function responderAutomatico(
     exit;
 }
 
+
+// =========================================================
+// URL DE GOOGLE SHEETS
+// =========================================================
+
 $url =
     "https://script.google.com/macros/s/AKfycbxVT4yvdu1Z3Ng8zmSIP_mQ6eqFu8jKE-MkYFgxPzqmedFlZWcC0McufWxZ5KWwxCGe/exec";
 
-$ch = curl_init($url);
+
+$ch =
+    curl_init($url);
+
 
 curl_setopt(
     $ch,
@@ -64,17 +79,20 @@ curl_setopt(
     true
 );
 
+
 curl_setopt(
     $ch,
     CURLOPT_FOLLOWLOCATION,
     true
 );
 
+
 curl_setopt(
     $ch,
     CURLOPT_TIMEOUT,
     60
 );
+
 
 curl_setopt(
     $ch,
@@ -101,10 +119,15 @@ $errorCurl =
 curl_close($ch);
 
 
+// =========================================================
+// VALIDAR RESPUESTA DE GOOGLE SHEETS
+// =========================================================
+
 if ($respuesta === false) {
 
     $mensaje =
         "No fue posible consultar Google Sheets.";
+
 
     if ($errorCurl != "") {
 
@@ -112,6 +135,7 @@ if ($respuesta === false) {
             " Detalle: "
             .
             $errorCurl;
+
     }
 
 
@@ -128,7 +152,10 @@ if ($respuesta === false) {
     die($mensaje);
 }
 
-// VALIDAR CODIGO
+
+// =========================================================
+// VALIDAR CÓDIGO HTTP
+// =========================================================
 
 if ($codigoHTTP != 200) {
 
@@ -151,7 +178,10 @@ if ($codigoHTTP != 200) {
     die($mensaje);
 }
 
-// CONVERTIR REPUESTA A JSON
+
+// =========================================================
+// CONVERTIR RESPUESTA A JSON
+// =========================================================
 
 $datos =
     json_decode(
@@ -160,7 +190,9 @@ $datos =
     );
 
 
-// VALIDAR JSON 
+// =========================================================
+// VALIDAR JSON
+// =========================================================
 
 if (
     $datos === null &&
@@ -184,7 +216,10 @@ if (
     die($mensaje);
 }
 
-// VALIDAR ARREGLO DE DATOS 
+
+// =========================================================
+// VALIDAR ARREGLO DE DATOS
+// =========================================================
 
 if (!isset($datos["datos"])) {
 
@@ -210,7 +245,9 @@ $registros =
     $datos["datos"];
 
 
+// =========================================================
 // CONTADORES
+// =========================================================
 
 $insertados = 0;
 
@@ -220,11 +257,17 @@ $omitidos = 0;
 
 $errores = 0;
 
-// GUARADAR ERROR
+
+// =========================================================
+// GUARDAR ERRORES
+// =========================================================
 
 $listaErrores = [];
 
-// CONVERTIR FECHA DEL SHEET 
+
+// =========================================================
+// CONVERTIR FECHA DEL SHEET
+// =========================================================
 
 function convertirFechaSheet($fecha)
 {
@@ -236,6 +279,7 @@ function convertirFechaSheet($fecha)
     if ($fecha == "") {
 
         return null;
+
     }
 
 
@@ -262,7 +306,9 @@ function convertirFechaSheet($fecha)
             return $fechaObjeto->format(
                 "Y-m-d H:i:s"
             );
+
         }
+
     }
 
 
@@ -270,7 +316,9 @@ function convertirFechaSheet($fecha)
 }
 
 
-// OBTENER FECHAS DE CORREO 
+// =========================================================
+// OBTENER FECHAS DE CORREO
+// =========================================================
 
 function obtenerFechaCorreo($texto)
 {
@@ -282,6 +330,7 @@ function obtenerFechaCorreo($texto)
     if ($texto == "") {
 
         return null;
+
     }
 
 
@@ -317,14 +366,19 @@ function obtenerFechaCorreo($texto)
             return $fechaObjeto->format(
                 "Y-m-d H:i:s"
             );
+
         }
+
     }
 
 
     return null;
 }
 
-// CALCULAR TIEMPO 
+
+// =========================================================
+// CALCULAR TIEMPO
+// =========================================================
 
 function calcularTiempo(
     $fechaInicio,
@@ -364,6 +418,7 @@ function calcularTiempo(
         if ($segundos < 0) {
 
             return null;
+
         }
 
 
@@ -393,11 +448,15 @@ function calcularTiempo(
     } catch (Exception $e) {
 
         return null;
+
     }
+
 }
 
 
-// OBTENER ID DEL ESTADO 
+// =========================================================
+// OBTENER ID DEL ESTADO
+// =========================================================
 
 function obtenerIdEstado($status)
 {
@@ -409,6 +468,7 @@ function obtenerIdEstado($status)
     if ($status == "") {
 
         return null;
+
     }
 
 
@@ -428,23 +488,30 @@ function obtenerIdEstado($status)
         trim($status);
 
 
+    // ON HOLD
     if ($status === "on hold") {
 
         return 1;
+
     }
 
 
+    // CLOSED
     if ($status === "closed") {
 
         return 2;
+
     }
 
 
+    // Cualquier otro estado
     return null;
 }
 
 
-// RECORRER REGISTROS 
+// =========================================================
+// RECORRER REGISTROS
+// =========================================================
 
 foreach ($registros as $fila) {
 
@@ -453,7 +520,9 @@ foreach ($registros as $fila) {
 
     try {
 
-    //    OBTENER DATOS DEL SHEET 
+        // =================================================
+        // OBTENER DATOS DEL SHEET
+        // =================================================
 
         $nombre =
             trim(
@@ -536,16 +605,23 @@ foreach ($registros as $fila) {
                 $fila["Status Confirmation - Send Status"] ?? ""
             );
 
-// VALIDAR CASE NO 
+
+        // =================================================
+        // VALIDAR CASE NO
+        // =================================================
+
         if ($numeroTicket == "") {
 
             throw new Exception(
                 "El registro no tiene Case No."
             );
+
         }
 
 
-    // FECHAS 
+        // =================================================
+        // FECHAS
+        // =================================================
 
         $fechaTicket =
             convertirFechaSheet(
@@ -570,7 +646,10 @@ foreach ($registros as $fila) {
                 $confirmationStatus
             );
 
-// TIEMPOS KPI
+
+        // =================================================
+        // TIEMPOS KPI
+        // =================================================
 
         $tiempoRespuesta =
             calcularTiempo(
@@ -593,15 +672,30 @@ foreach ($registros as $fila) {
             );
 
 
+        // =================================================
+        // OBTENER ESTADO DESDE GOOGLE SHEETS
+        // =================================================
+
         $idEstadoSheet =
             obtenerIdEstado(
                 $status
             );
 
 
-        /* =================================================
-           BUSCAR TICKET EXISTENTE
-        ================================================= */
+        // =================================================
+        // CORRECCIÓN T-02
+        //
+        // Usar el estado obtenido de Google Sheets.
+        // Si no existe o no es reconocido, usar estado 3.
+        // =================================================
+
+        $idEstado =
+            $idEstadoSheet ?? 3;
+
+
+        // =================================================
+        // BUSCAR TICKET EXISTENTE
+        // =================================================
 
         $sql = "
             SELECT
@@ -633,7 +727,9 @@ foreach ($registros as $fila) {
             );
 
 
-        
+        // =================================================
+        // TICKET EXISTENTE
+        // =================================================
 
         if ($ticketExistente) {
 
@@ -641,6 +737,9 @@ foreach ($registros as $fila) {
                 $ticketExistente["IdTicket"];
 
 
+            // ---------------------------------------------
+            // ACTUALIZAR DESCRIPCIÓN
+            // ---------------------------------------------
 
             $sql = "
                 UPDATE tickets
@@ -666,7 +765,17 @@ foreach ($registros as $fila) {
             ]);
 
 
-           
+            // ---------------------------------------------
+            // ACTUALIZAR TIEMPOS
+            //
+            // IMPORTANTE:
+            // Solo se actualizan si el valor actual está
+            // vacío o es NULL.
+            //
+            // Esto evita sobrescribir los tiempos calculados
+            // por el sistema.
+            // ---------------------------------------------
+
             $camposTiempo = [];
 
             $parametrosTiempo = [
@@ -677,35 +786,69 @@ foreach ($registros as $fila) {
             ];
 
 
+            // TIEMPO DE RESPUESTA
+
             if ($tiempoRespuesta !== null) {
 
                 $camposTiempo[] =
-                    "TiempoRespuesta = :respuesta";
+                    "TiempoRespuesta =
+                        CASE
+                            WHEN TiempoRespuesta IS NULL
+                                 OR TRIM(TiempoRespuesta) = ''
+                            THEN :respuesta
+                            ELSE TiempoRespuesta
+                        END";
+
 
                 $parametrosTiempo[":respuesta"] =
                     $tiempoRespuesta;
+
             }
 
+
+            // TIEMPO DE SOLUCIÓN
 
             if ($tiempoSolucion !== null) {
 
                 $camposTiempo[] =
-                    "TiempoSolucion = :solucion";
+                    "TiempoSolucion =
+                        CASE
+                            WHEN TiempoSolucion IS NULL
+                                 OR TRIM(TiempoSolucion) = ''
+                            THEN :solucion
+                            ELSE TiempoSolucion
+                        END";
+
 
                 $parametrosTiempo[":solucion"] =
                     $tiempoSolucion;
+
             }
 
+
+            // TIEMPO DE ESPERA
 
             if ($tiempoEspera !== null) {
 
                 $camposTiempo[] =
-                    "TiempoEspera = :espera";
+                    "TiempoEspera =
+                        CASE
+                            WHEN TiempoEspera IS NULL
+                                 OR TRIM(TiempoEspera) = ''
+                            THEN :espera
+                            ELSE TiempoEspera
+                        END";
+
 
                 $parametrosTiempo[":espera"] =
                     $tiempoEspera;
+
             }
 
+
+            // ---------------------------------------------
+            // EJECUTAR ACTUALIZACIÓN DE TIEMPOS
+            // ---------------------------------------------
 
             if (!empty($camposTiempo)) {
 
@@ -733,18 +876,18 @@ foreach ($registros as $fila) {
             }
 
 
-
             $actualizados++;
 
             $omitidos++;
 
             continue;
+
         }
 
 
-        /* =================================================
-           BUSCAR / CREAR USUARIO
-        ================================================= */
+        // =================================================
+        // BUSCAR / CREAR USUARIO
+        // =================================================
 
         $sql = "
             SELECT IdUsuario
@@ -818,6 +961,10 @@ foreach ($registros as $fila) {
 
         } else {
 
+            // ---------------------------------------------
+            // CREAR USUARIO
+            // ---------------------------------------------
+
             $sql = "
                 INSERT INTO usuarios
                 (
@@ -864,7 +1011,10 @@ foreach ($registros as $fila) {
 
         }
 
-// CREAR PROBLEMA
+
+        // =================================================
+        // CREAR / BUSCAR PROBLEMA
+        // =================================================
 
         $sql = "
             SELECT IdProblema
@@ -933,18 +1083,9 @@ foreach ($registros as $fila) {
         }
 
 
-    
-            $idEstadoSheet;
-
-
-        if ($idEstado === null) {
-
-            $idEstado = 3;
-
-        }
-
-
-        // INSERTAR TICKET NUEVO 
+        // =================================================
+        // INSERTAR TICKET NUEVO
+        // =================================================
 
         $sql = "
             INSERT INTO tickets
@@ -1001,7 +1142,9 @@ foreach ($registros as $fila) {
             $conexion->lastInsertId();
 
 
-        // CREAR COMENTARIO 
+        // =================================================
+        // CREAR COMENTARIO
+        // =================================================
 
         $comentario = "";
 
@@ -1033,7 +1176,9 @@ foreach ($registros as $fila) {
         }
 
 
-        // FECHAS DE SEGUIMIENTO 
+        // =================================================
+        // FECHAS DE SEGUIMIENTO
+        // =================================================
 
         $fechaInicio =
             $fechaRequester;
@@ -1051,7 +1196,10 @@ foreach ($registros as $fila) {
             $fechaConfirmation;
 
 
-    //    INSERTAR SEGUIMIENTO 
+        // =================================================
+        // INSERTAR SEGUIMIENTO
+        // =================================================
+
         $sql = "
             INSERT INTO seguimientoticket
             (
@@ -1103,7 +1251,9 @@ foreach ($registros as $fila) {
         ]);
 
 
+        // =================================================
         // INSERTAR TIEMPOS DEL TICKET
+        // =================================================
 
         $tiempoReapertura =
             null;
@@ -1185,9 +1335,11 @@ foreach ($registros as $fila) {
 
             echo "<p style='color:red'>";
 
+
             echo htmlspecialchars(
                 $mensajeError
             );
+
 
             echo "</p>";
 
@@ -1198,7 +1350,9 @@ foreach ($registros as $fila) {
 }
 
 
-// MENSAJE FINAL 
+// =========================================================
+// MENSAJE FINAL
+// =========================================================
 
 $mensajeFinal =
     "Sincronización completada. "
@@ -1222,7 +1376,9 @@ $mensajeFinal =
     ".";
 
 
-// RESPUESTA PARA SINCRONIZAR 
+// =========================================================
+// RESPUESTA PARA SINCRONIZACIÓN AUTOMÁTICA
+// =========================================================
 
 if ($esAutomatico) {
 
@@ -1259,33 +1415,55 @@ if ($esAutomatico) {
 }
 
 
-// RESPUESTA PARA ACTUALIZAR 
+// =========================================================
+// RESPUESTA PARA ACTUALIZACIÓN MANUAL
+// =========================================================
 
 echo "<h2>Importación terminada</h2>";
 
+
 echo "<p>";
+
 echo "<strong>Registros recibidos:</strong> ";
+
 echo count($registros);
+
 echo "</p>";
 
+
 echo "<p>";
+
 echo "<strong>Registros nuevos:</strong> ";
+
 echo $insertados;
+
 echo "</p>";
 
+
 echo "<p>";
+
 echo "<strong>Registros actualizados:</strong> ";
+
 echo $actualizados;
+
 echo "</p>";
 
+
 echo "<p>";
+
 echo "<strong>Registros existentes:</strong> ";
+
 echo $omitidos;
+
 echo "</p>";
 
+
 echo "<p>";
+
 echo "<strong>Registros con error:</strong> ";
+
 echo $errores;
+
 echo "</p>";
 
 ?>
