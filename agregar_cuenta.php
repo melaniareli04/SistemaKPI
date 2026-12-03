@@ -2,6 +2,12 @@
 
 session_start();
 
+
+/* =========================================
+   VALIDACIÓN DE ACCESO
+   SOLO ADMINISTRADOR
+========================================= */
+
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -11,32 +17,39 @@ if (
     exit;
 }
 
+
 $esAdministrador =
     $_SESSION["rol"] === "Administrador" &&
     $_SESSION["tipoAcceso"] === "Administrador";
 
-$esIngenieroGestion =
-    $_SESSION["rol"] === "Ingeniero" &&
-    $_SESSION["tipoAcceso"] === "Gestion";
 
-if (!$esAdministrador && !$esIngenieroGestion) {
+if (!$esAdministrador) {
     header("Location: index.php");
     exit;
 }
 
+
 require_once "conexion.php";
+
 
 $mensaje = "";
 $tipoMensaje = "";
 
+
+/* =========================================
+   CONSULTAR INGENIEROS
+========================================= */
+
 try {
 
-    $sqlIngenieros = "SELECT
-                          IdIngeniero,
-                          Nombre,
-                          Correo
-                      FROM ingenieros
-                      ORDER BY Nombre ASC";
+    $sqlIngenieros = "
+        SELECT
+            IdIngeniero,
+            Nombre,
+            Correo
+        FROM ingenieros
+        ORDER BY Nombre ASC
+    ";
 
     $stmtIngenieros = $conexion->query($sqlIngenieros);
 
@@ -45,17 +58,35 @@ try {
 } catch (PDOException $e) {
 
     $ingenieros = [];
+
     $mensaje = "No fue posible obtener los ingenieros.";
+
     $tipoMensaje = "error";
 }
 
+
+/* =========================================
+   REGISTRAR CUENTA
+========================================= */
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $usuario = trim($_POST["usuario"] ?? "");
+    $usuario = trim(
+        $_POST["usuario"] ?? ""
+    );
+
     $contrasena = $_POST["contrasena"] ?? "";
+
     $rol = $_POST["rol"] ?? "";
+
     $tipoAcceso = $_POST["tipoAcceso"] ?? "";
+
     $idIngeniero = $_POST["idIngeniero"] ?? null;
+
+
+    /* =========================================
+       VALIDAR CAMPOS
+    ========================================= */
 
     if (
         $usuario === "" ||
@@ -63,8 +94,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $rol === ""
     ) {
 
-        $mensaje = "Todos los campos son obligatorios.";
+        $mensaje =
+            "Todos los campos son obligatorios.";
+
         $tipoMensaje = "error";
+
 
     } elseif (
         !in_array(
@@ -74,10 +108,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         )
     ) {
 
-        $mensaje = "El rol seleccionado no es válido.";
+        $mensaje =
+            "El rol seleccionado no es válido.";
+
         $tipoMensaje = "error";
 
+
     } elseif ($rol === "Ingeniero") {
+
+
+        /* =========================================
+           VALIDAR CUENTA DE INGENIERO
+        ========================================= */
 
         if (
             !in_array(
@@ -87,60 +129,100 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             )
         ) {
 
-            $mensaje = "Selecciona un tipo de acceso válido.";
+            $mensaje =
+                "Selecciona un tipo de acceso válido.";
+
             $tipoMensaje = "error";
+
 
         } elseif (
             !$idIngeniero ||
             !is_numeric($idIngeniero)
         ) {
 
-            $mensaje = "Debes seleccionar un ingeniero.";
+            $mensaje =
+                "Debes seleccionar un ingeniero.";
+
             $tipoMensaje = "error";
         }
 
+
     } elseif ($rol === "Administrador") {
 
+
+        /* =========================================
+           CUENTA ADMINISTRADOR
+        ========================================= */
+
         $tipoAcceso = "Administrador";
+
         $idIngeniero = null;
     }
+
+
+    /* =========================================
+       CREAR CUENTA
+    ========================================= */
 
     if ($mensaje === "") {
 
         try {
-            $sqlExiste = "SELECT
-                              IdCuenta
-                          FROM cuentas_acceso
-                          WHERE Usuario = :usuario
-                          LIMIT 1";
 
-            $stmtExiste = $conexion->prepare($sqlExiste);
+
+            /* =====================================
+               VERIFICAR USUARIO EXISTENTE
+            ===================================== */
+
+            $sqlExiste = "
+                SELECT
+                    IdCuenta
+                FROM cuentas_acceso
+                WHERE Usuario = :usuario
+                LIMIT 1
+            ";
+
+            $stmtExiste =
+                $conexion->prepare($sqlExiste);
 
             $stmtExiste->execute([
                 ":usuario" => $usuario
             ]);
 
+
             if ($stmtExiste->fetch()) {
 
-                $mensaje = "Ese nombre de usuario ya existe.";
+                $mensaje =
+                    "Ese nombre de usuario ya existe.";
+
                 $tipoMensaje = "error";
+
 
             } else {
 
+
+                /* =================================
+                   VALIDAR INGENIERO
+                ================================= */
+
                 if ($rol === "Ingeniero") {
 
-                    $sqlIngeniero = "SELECT
-                                         IdIngeniero
-                                     FROM ingenieros
-                                     WHERE IdIngeniero = :idIngeniero
-                                     LIMIT 1";
+                    $sqlIngeniero = "
+                        SELECT
+                            IdIngeniero
+                        FROM ingenieros
+                        WHERE IdIngeniero = :idIngeniero
+                        LIMIT 1
+                    ";
 
                     $stmtIngeniero =
-                        $conexion->prepare($sqlIngeniero);
+                        $conexion->prepare(
+                            $sqlIngeniero
+                        );
 
                     $stmtIngeniero->execute([
                         ":idIngeniero" => $idIngeniero
                     ]);
+
 
                     if (!$stmtIngeniero->fetch()) {
 
@@ -151,30 +233,43 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     }
                 }
 
+
+                /* =================================
+                   INSERTAR CUENTA
+                ================================= */
+
                 if ($mensaje === "") {
-                    $contrasenaHash = password_hash(
-                        $contrasena,
-                        PASSWORD_DEFAULT
-                    );
 
-                    $sql = "INSERT INTO cuentas_acceso
-                            (
-                                Usuario,
-                                Contrasena,
-                                Rol,
-                                TipoAcceso,
-                                IdIngeniero
-                            )
-                            VALUES
-                            (
-                                :usuario,
-                                :contrasena,
-                                :rol,
-                                :tipoAcceso,
-                                :idIngeniero
-                            )";
+                    $contrasenaHash =
+                        password_hash(
+                            $contrasena,
+                            PASSWORD_DEFAULT
+                        );
 
-                    $stmt = $conexion->prepare($sql);
+
+                    $sql = "
+                        INSERT INTO cuentas_acceso
+                        (
+                            Usuario,
+                            Contrasena,
+                            Rol,
+                            TipoAcceso,
+                            IdIngeniero
+                        )
+                        VALUES
+                        (
+                            :usuario,
+                            :contrasena,
+                            :rol,
+                            :tipoAcceso,
+                            :idIngeniero
+                        )
+                    ";
+
+
+                    $stmt =
+                        $conexion->prepare($sql);
+
 
                     $stmt->execute([
                         ":usuario" => $usuario,
@@ -184,6 +279,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         ":idIngeniero" => $idIngeniero
                     ]);
 
+
                     header(
                         "Location: gestion_cuentas.php?agregada=1"
                     );
@@ -191,6 +287,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     exit;
                 }
             }
+
 
         } catch (PDOException $e) {
 
@@ -202,16 +299,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-if ($esAdministrador) {
 
-    $tipoUsuario = "Administrador";
-    $paginaRegresar = "admin.php";
+/* =========================================
+   CONFIGURACIÓN DE SESIÓN
+========================================= */
 
-} else {
+$tipoUsuario = "Administrador";
 
-    $tipoUsuario = "Ingeniero";
-    $paginaRegresar = "ingeniero.php";
-}
+$paginaRegresar = "admin.php";
 
 ?>
 
@@ -221,6 +316,7 @@ if ($esAdministrador) {
 <head>
 
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
@@ -399,6 +495,7 @@ if ($esAdministrador) {
 
 <body>
 
+
 <header>
 
     <div>
@@ -410,6 +507,7 @@ if ($esAdministrador) {
         </p>
 
     </div>
+
 
     <div class="sesion">
 
@@ -431,7 +529,10 @@ if ($esAdministrador) {
 
         <br>
 
-        <a class="salir" href="logout.php">
+        <a
+            class="salir"
+            href="logout.php"
+        >
             Cerrar sesión
         </a>
 
@@ -439,25 +540,41 @@ if ($esAdministrador) {
 
 </header>
 
+
 <main>
 
     <section class="panel">
 
-        <h2>Agregar cuenta de acceso</h2>
+        <h2>
+            Agregar cuenta de acceso
+        </h2>
 
         <p>
             Registra una nueva cuenta para ingresar al sistema.
         </p>
 
+
         <?php if ($mensaje !== ""): ?>
 
-            <div class="mensaje <?= $tipoMensaje ?>">
-                <?= htmlspecialchars($mensaje) ?>
+            <div class="mensaje <?= htmlspecialchars(
+                $tipoMensaje,
+                ENT_QUOTES,
+                "UTF-8"
+            ) ?>">
+
+                <?= htmlspecialchars(
+                    $mensaje,
+                    ENT_QUOTES,
+                    "UTF-8"
+                ) ?>
+
             </div>
 
         <?php endif; ?>
 
+
         <form method="POST">
+
 
             <div class="campo">
 
@@ -475,6 +592,7 @@ if ($esAdministrador) {
 
             </div>
 
+
             <div class="campo">
 
                 <label for="contrasena">
@@ -491,13 +609,18 @@ if ($esAdministrador) {
 
             </div>
 
+
             <div class="campo">
 
                 <label for="rol">
                     Rol
                 </label>
 
-                <select id="rol" name="rol" required>
+                <select
+                    id="rol"
+                    name="rol"
+                    required
+                >
 
                     <option value="">
                         Selecciona un rol
@@ -515,13 +638,20 @@ if ($esAdministrador) {
 
             </div>
 
-            <div class="campo oculto" id="campoTipoAcceso">
+
+            <div
+                class="campo oculto"
+                id="campoTipoAcceso"
+            >
 
                 <label for="tipoAcceso">
                     Tipo de acceso
                 </label>
 
-                <select id="tipoAcceso" name="tipoAcceso">
+                <select
+                    id="tipoAcceso"
+                    name="tipoAcceso"
+                >
 
                     <option value="">
                         Selecciona un tipo de acceso
@@ -539,13 +669,20 @@ if ($esAdministrador) {
 
             </div>
 
-            <div class="campo oculto" id="campoIngeniero">
+
+            <div
+                class="campo oculto"
+                id="campoIngeniero"
+            >
 
                 <label for="idIngeniero">
                     Ingeniero
                 </label>
 
-                <select id="idIngeniero" name="idIngeniero">
+                <select
+                    id="idIngeniero"
+                    name="idIngeniero"
+                >
 
                     <option value="">
                         Selecciona un ingeniero
@@ -555,12 +692,18 @@ if ($esAdministrador) {
 
                         <option
                             value="<?= htmlspecialchars(
-                                $ingeniero["IdIngeniero"]
+                                $ingeniero["IdIngeniero"],
+                                ENT_QUOTES,
+                                "UTF-8"
                             ) ?>"
                         >
+
                             <?= htmlspecialchars(
-                                $ingeniero["Nombre"]
+                                $ingeniero["Nombre"],
+                                ENT_QUOTES,
+                                "UTF-8"
                             ) ?>
+
                         </option>
 
                     <?php endforeach; ?>
@@ -569,14 +712,23 @@ if ($esAdministrador) {
 
             </div>
 
+
             <div class="botones">
 
-                <button type="submit" class="boton">
+                <button
+                    type="submit"
+                    class="boton"
+                >
                     Guardar cuenta
                 </button>
 
+
                 <a
-                    href="<?= htmlspecialchars($paginaRegresar) ?>"
+                    href="<?= htmlspecialchars(
+                        $paginaRegresar,
+                        ENT_QUOTES,
+                        "UTF-8"
+                    ) ?>"
                     class="cancelar"
                 >
                     Cancelar
@@ -584,15 +736,19 @@ if ($esAdministrador) {
 
             </div>
 
+
         </form>
 
     </section>
 
 </main>
 
+
 <script>
 
-const rol = document.getElementById("rol");
+const rol =
+    document.getElementById("rol");
+
 const campoTipoAcceso =
     document.getElementById("campoTipoAcceso");
 
@@ -611,43 +767,54 @@ function actualizarFormulario() {
     if (rol.value === "Ingeniero") {
 
         campoTipoAcceso.classList.remove("oculto");
+
         campoIngeniero.classList.remove("oculto");
 
         tipoAcceso.required = true;
+
         idIngeniero.required = true;
 
     } else if (rol.value === "Administrador") {
 
         campoTipoAcceso.classList.add("oculto");
+
         campoIngeniero.classList.add("oculto");
 
         tipoAcceso.required = false;
+
         idIngeniero.required = false;
 
         tipoAcceso.value = "";
+
         idIngeniero.value = "";
 
     } else {
 
         campoTipoAcceso.classList.add("oculto");
+
         campoIngeniero.classList.add("oculto");
 
         tipoAcceso.required = false;
+
         idIngeniero.required = false;
 
         tipoAcceso.value = "";
+
         idIngeniero.value = "";
     }
 }
+
 
 rol.addEventListener(
     "change",
     actualizarFormulario
 );
 
+
 actualizarFormulario();
 
 </script>
+
 
 </body>
 

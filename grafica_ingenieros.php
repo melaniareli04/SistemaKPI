@@ -705,7 +705,7 @@ if (
 
 
         <a
-            href="exportar_grafica_cerrados_ingeniero.php"
+            href="exportar_grafica_ingenieros.php"
             class="boton-exportar"
         >
             📊 Exportar gráfica

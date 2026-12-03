@@ -1111,6 +1111,10 @@ body {
             Descargar gráfica en Excel
         </a>
 
+        <a href="grafica.php" class="boton-exportar">
+    ← Regresar a gráficas
+</a>
+
 
         <!-- =================================================
              ACTUALIZACIÓN

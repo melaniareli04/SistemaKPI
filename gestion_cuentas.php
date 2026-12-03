@@ -2,6 +2,12 @@
 
 session_start();
 
+
+/* =========================================
+   VALIDACIÓN DE ACCESO
+   SOLO ADMINISTRADOR
+========================================= */
+
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -11,18 +17,17 @@ if (
     exit;
 }
 
+
 $esAdministrador =
     $_SESSION["rol"] === "Administrador" &&
     $_SESSION["tipoAcceso"] === "Administrador";
 
-$esIngenieroGestion =
-    $_SESSION["rol"] === "Ingeniero" &&
-    $_SESSION["tipoAcceso"] === "Gestion";
 
-if (!$esAdministrador && !$esIngenieroGestion) {
+if (!$esAdministrador) {
     header("Location: index.php");
     exit;
 }
+
 
 require_once "conexion.php";
 
@@ -33,16 +38,18 @@ require_once "conexion.php";
 
 try {
 
-    $sql = "SELECT
-                c.IdCuenta,
-                c.Usuario,
-                c.Rol,
-                c.TipoAcceso,
-                i.Nombre AS Ingeniero
-            FROM cuentas_acceso c
-            LEFT JOIN ingenieros i
-                ON c.IdIngeniero = i.IdIngeniero
-            ORDER BY c.IdCuenta ASC";
+    $sql = "
+        SELECT
+            c.IdCuenta,
+            c.Usuario,
+            c.Rol,
+            c.TipoAcceso,
+            i.Nombre AS Ingeniero
+        FROM cuentas_acceso c
+        LEFT JOIN ingenieros i
+            ON c.IdIngeniero = i.IdIngeniero
+        ORDER BY c.IdCuenta ASC
+    ";
 
     $stmt = $conexion->query($sql);
 
@@ -61,23 +68,11 @@ try {
    CONFIGURACIÓN DE SESIÓN
 ========================================= */
 
-if ($esAdministrador) {
+$paginaRegresar = "admin.php";
 
-    $paginaRegresar = "admin.php";
+$textoRegresar = "← Regresar al panel de administrador";
 
-    $textoRegresar = "← Regresar al panel de administrador";
-
-    $tipoUsuario = "Administrador";
-
-} else {
-
-    $paginaRegresar = "ingeniero.php";
-
-    $textoRegresar = "← Regresar al panel de ingeniero";
-
-    $tipoUsuario = "Ingeniero";
-
-}
+$tipoUsuario = "Administrador";
 
 ?>
 
@@ -1049,13 +1044,11 @@ if ($esAdministrador) {
         <div class="usuario-info">
 
             <strong>
-
                 <?= htmlspecialchars(
                     $tipoUsuario,
                     ENT_QUOTES,
                     "UTF-8"
                 ) ?>
-
             </strong>
 
             <?= htmlspecialchars(
@@ -1077,7 +1070,7 @@ if ($esAdministrador) {
                 alt="Cerrar sesión"
             >
 
-            Cerrar Sesion 
+            Cerrar Sesion
 
         </a>
 
@@ -1319,35 +1312,6 @@ if ($esAdministrador) {
                                     <td>
 
                                         <div class="acciones">
-
-
-                                            <!-- ACTUALIZAR -->
-
-                                            <a
-                                                href="editar_cuenta.php?id=<?= urlencode(
-                                                    $cuenta["IdCuenta"]
-                                                ) ?>"
-                                                class="boton-accion boton-actualizar"
-                                            >
-
-                                                ✏️ Actualizar
-
-                                            </a>
-
-
-                                            <!-- BORRAR -->
-
-                                            <a
-                                                href="eliminar_cuenta.php?id=<?= urlencode(
-                                                    $cuenta["IdCuenta"]
-                                                ) ?>"
-                                                class="boton-accion boton-eliminar"
-                                                onclick="return confirmarEliminar();"
-                                            >
-
-                                                🗑️ Borrar
-
-                                            </a>
 
 
                                         </div>

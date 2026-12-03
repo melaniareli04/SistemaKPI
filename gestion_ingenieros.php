@@ -2,6 +2,11 @@
 
 session_start();
 
+
+/* =========================================
+   VALIDACIÓN DE ACCESO
+========================================= */
+
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -11,18 +16,21 @@ if (
     exit;
 }
 
+
+/*
+    SOLO EL ADMINISTRADOR PUEDE GESTIONAR INGENIEROS
+*/
+
 $esAdministrador =
     $_SESSION["rol"] === "Administrador" &&
     $_SESSION["tipoAcceso"] === "Administrador";
 
-$esIngenieroGestion =
-    $_SESSION["rol"] === "Ingeniero" &&
-    $_SESSION["tipoAcceso"] === "Gestion";
 
-if (!$esAdministrador && !$esIngenieroGestion) {
+if (!$esAdministrador) {
     header("Location: index.php");
     exit;
 }
+
 
 require_once "conexion.php";
 
@@ -31,15 +39,7 @@ require_once "conexion.php";
    PÁGINA DE REGRESO
 ========================================= */
 
-if ($esAdministrador) {
-
-    $paginaRegresar = "admin.php";
-
-} else {
-
-    $paginaRegresar = "ingeniero.php";
-
-}
+$paginaRegresar = "admin.php";
 
 
 /* =========================================
@@ -59,19 +59,22 @@ try {
 
     $stmt = $conexion->query($sql);
 
-    $ingenieros = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $ingenieros =
+        $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
 
     $ingenieros = [];
 
-    $error = "No fue posible obtener los ingenieros.";
+    $error =
+        "No fue posible obtener los ingenieros.";
 
 }
 
 ?>
 
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
@@ -83,7 +86,9 @@ try {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Gestión de Ingenieros | Sistema KPI</title>
+    <title>
+        Gestión de Ingenieros | Sistema KPI
+    </title>
 
 
     <style>
@@ -408,7 +413,7 @@ try {
 
 
         /* =========================================
-           BOTÓN REGRESAR EN ENCABEZADO DEL PANEL
+           BOTÓN REGRESAR
         ========================================= */
 
         .boton-regresar {
@@ -433,7 +438,10 @@ try {
 
             text-decoration: none;
 
-            font-family: Arial, Helvetica, sans-serif;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
 
             font-size: 13px;
 
@@ -474,7 +482,7 @@ try {
 
 
         /* =========================================
-           BARRA DE BOTONES
+           BARRA SUPERIOR
         ========================================= */
 
         .barra-superior {
@@ -505,26 +513,11 @@ try {
         }
 
 
-        .grupo-botones {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: flex-end;
-
-            gap: 9px;
-
-            flex-wrap: wrap;
-
-        }
-
-
         /* =========================================
-           BOTONES
+           BOTÓN AGREGAR
         ========================================= */
 
-        .boton {
+        .boton-agregar {
 
             display: inline-flex;
 
@@ -538,13 +531,16 @@ try {
 
             border-radius: 8px;
 
+            background: var(--azul);
+
+            color: var(--blanco);
+
             text-decoration: none;
 
-            border: none;
-
-            cursor: pointer;
-
-            font-family: Arial, Helvetica, sans-serif;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
 
             font-size: 13px;
 
@@ -556,30 +552,6 @@ try {
                 background .2s ease,
                 transform .2s ease,
                 box-shadow .2s ease;
-
-        }
-
-
-        .boton img {
-
-            width: 18px;
-
-            height: 18px;
-
-            object-fit: contain;
-
-        }
-
-
-        /* =========================================
-           AGREGAR
-        ========================================= */
-
-        .boton-agregar {
-
-            background: var(--azul);
-
-            color: var(--blanco);
 
         }
 
@@ -597,58 +569,13 @@ try {
         }
 
 
-        /* =========================================
-           EDITAR
-        ========================================= */
+        .boton-agregar img {
 
-        .boton-editar {
+            width: 18px;
 
-            background: #E7F3FE;
+            height: 18px;
 
-            color: var(--azul-oscuro);
-
-            border: 1px solid var(--azul-suave);
-
-        }
-
-
-        .boton-editar:hover {
-
-            background: #D8EDFC;
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 4px 10px
-                rgba(7, 93, 166, .12);
-
-        }
-
-
-        /* =========================================
-           BORRAR
-        ========================================= */
-
-        .boton-borrar {
-
-            background: #FFF1F1;
-
-            color: #B42318;
-
-            border: 1px solid #F5C2C0;
-
-        }
-
-
-        .boton-borrar:hover {
-
-            background: #FFE1E1;
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 4px 10px
-                rgba(180, 35, 24, .12);
+            object-fit: contain;
 
         }
 
@@ -676,7 +603,7 @@ try {
 
             border-collapse: collapse;
 
-            min-width: 700px;
+            min-width: 600px;
 
         }
 
@@ -744,39 +671,6 @@ try {
             font-weight: 700;
 
             width: 80px;
-
-        }
-
-
-        tbody td:nth-child(3) {
-
-            color: #34495E;
-
-        }
-
-
-        /* =========================================
-           SELECCIÓN
-        ========================================= */
-
-        .seleccion {
-
-            width: 55px;
-
-            text-align: center;
-
-        }
-
-
-        .radio-ingeniero {
-
-            width: 17px;
-
-            height: 17px;
-
-            cursor: pointer;
-
-            accent-color: var(--azul);
 
         }
 
@@ -881,38 +775,7 @@ try {
             }
 
 
-            .grupo-botones {
-
-                width: 100%;
-
-                justify-content: flex-start;
-
-            }
-
-
-            .boton {
-
-                flex: 1;
-
-            }
-
-        }
-
-
-        @media (max-width: 550px) {
-
-            .grupo-botones {
-
-                display: grid;
-
-                grid-template-columns: 1fr 1fr;
-
-                width: 100%;
-
-            }
-
-
-            .boton {
+            .boton-agregar {
 
                 width: 100%;
 
@@ -965,15 +828,7 @@ try {
 
         <div class="etiqueta-usuario">
 
-            <?php if ($esAdministrador): ?>
-
-                Administrador:
-
-            <?php else: ?>
-
-                Ingeniero:
-
-            <?php endif; ?>
+            Administrador:
 
         </div>
 
@@ -981,7 +836,7 @@ try {
         <div class="usuario">
 
             <?= htmlspecialchars(
-                $_SESSION["usuario"],
+                $_SESSION["usuario"] ?? "Administrador",
                 ENT_QUOTES,
                 "UTF-8"
             ) ?>
@@ -1019,14 +874,10 @@ try {
     <section class="panel">
 
 
-        <!-- =================================================
-             ENCABEZADO DEL PANEL
-        ================================================== -->
+        <!-- ENCABEZADO DEL PANEL -->
 
         <div class="encabezado-panel">
 
-
-            <!-- TÍTULO Y DESCRIPCIÓN -->
 
             <div class="titulo-panel">
 
@@ -1051,10 +902,6 @@ try {
             </div>
 
 
-            <!-- BOTÓN REGRESAR
-                 AHORA ESTÁ AFUERA DE titulo-panel
-                 Y SE VA A LA DERECHA -->
-
             <a
                 href="<?= htmlspecialchars(
                     $paginaRegresar,
@@ -1072,9 +919,7 @@ try {
         </div>
 
 
-        <!-- =================================================
-             CONTENIDO DEL PANEL
-        ================================================== -->
+        <!-- CONTENIDO DEL PANEL -->
 
         <div class="contenido-panel">
 
@@ -1086,81 +931,31 @@ try {
 
                 <p class="descripcion">
 
-                    En esta sección puedes consultar los ingenieros registrados,
-                    agregar nuevos integrantes o administrar los existentes.
+                    En esta sección puedes consultar los ingenieros
+                    registrados y agregar nuevos integrantes al sistema.
 
                 </p>
 
 
-                <div class="grupo-botones">
+                <a
+                    href="agregar_ingeniero.php"
+                    class="boton-agregar"
+                >
 
+                    <img
+                        src="img/agregar-usuario.png"
+                        alt=""
+                    >
 
-                    <?php if ($esAdministrador || $esIngenieroGestion): ?>
+                    Agregar ingeniero
 
-
-                        <!-- AGREGAR -->
-
-                        <a
-                            href="agregar_ingeniero.php"
-                            class="boton boton-agregar"
-                        >
-
-                            <img
-                                src="img/agregar-usuario.png"
-                                alt=""
-                            >
-
-                            Agregar ingeniero
-
-                        </a>
-
-
-                        <!-- EDITAR -->
-
-                        <button
-                            type="button"
-                            class="boton boton-editar"
-                            onclick="editarIngeniero()"
-                        >
-
-                            <span style="font-size:16px;">
-                                ✏️
-                            </span>
-
-                            Editar
-
-                        </button>
-
-
-                        <!-- BORRAR -->
-
-                        <button
-                            type="button"
-                            class="boton boton-borrar"
-                            onclick="borrarIngeniero()"
-                        >
-
-                            <span style="font-size:16px;">
-                                🗑️
-                            </span>
-
-                            Borrar
-
-                        </button>
-
-
-                    <?php endif; ?>
-
-
-                </div>
+                </a>
 
 
             </div>
 
 
-            <!-- =================================================
-                 MENSAJE DE ERROR
-            ================================================== -->
+            <!-- MENSAJE DE ERROR -->
 
             <?php if (isset($error)): ?>
 
@@ -1189,9 +984,7 @@ try {
             <?php else: ?>
 
 
-                <!-- =================================================
-                     TABLA
-                ================================================== -->
+                <!-- TABLA -->
 
                 <div class="tabla-contenedor">
 
@@ -1203,28 +996,16 @@ try {
 
                             <tr>
 
-                                <th class="seleccion">
-
-                                    Seleccionar
-
-                                </th>
-
                                 <th>
-
                                     ID
-
                                 </th>
 
                                 <th>
-
                                     Nombre
-
                                 </th>
 
                                 <th>
-
                                     Correo electrónico
-
                                 </th>
 
                             </tr>
@@ -1235,26 +1016,13 @@ try {
                         <tbody>
 
 
-                        <?php foreach ($ingenieros as $ingeniero): ?>
+                        <?php foreach (
+                            $ingenieros
+                            as $ingeniero
+                        ): ?>
 
 
                             <tr>
-
-
-                                <td class="seleccion">
-
-                                    <input
-                                        type="radio"
-                                        name="ingenieroSeleccionado"
-                                        class="radio-ingeniero"
-                                        value="<?= htmlspecialchars(
-                                            $ingeniero["IdIngeniero"],
-                                            ENT_QUOTES,
-                                            "UTF-8"
-                                        ) ?>"
-                                    >
-
-                                </td>
 
 
                                 <td>
@@ -1281,11 +1049,30 @@ try {
 
                                 <td>
 
-                                    <?= htmlspecialchars(
-                                        $ingeniero["Correo"] ?? "",
-                                        ENT_QUOTES,
-                                        "UTF-8"
-                                    ) ?>
+                                    <?php if (
+                                        !empty(
+                                            $ingeniero["Correo"]
+                                        )
+                                    ): ?>
+
+                                        <?= htmlspecialchars(
+                                            $ingeniero["Correo"],
+                                            ENT_QUOTES,
+                                            "UTF-8"
+                                        ) ?>
+
+                                    <?php else: ?>
+
+                                        <span
+                                            style="
+                                                color:#8B95A1;
+                                                font-style:italic;
+                                            "
+                                        >
+                                            Sin correo registrado
+                                        </span>
+
+                                    <?php endif; ?>
 
                                 </td>
 
@@ -1308,9 +1095,7 @@ try {
             <?php endif; ?>
 
 
-            <!-- =================================================
-                 PIE
-            ================================================== -->
+            <!-- PIE -->
 
             <div class="pie-panel">
 
@@ -1319,7 +1104,10 @@ try {
                     font-size: 13px;
                 ">
 
-                    Selecciona un ingeniero para editarlo o eliminarlo.
+                    Total de ingenieros:
+                    <strong>
+                        <?= count($ingenieros) ?>
+                    </strong>
 
                 </span>
 
@@ -1333,97 +1121,6 @@ try {
 
 
 </main>
-
-
-<!-- =====================================================
-     JAVASCRIPT
-====================================================== -->
-
-<script>
-
-
-/* =========================================
-   OBTENER INGENIERO SELECCIONADO
-========================================= */
-
-function obtenerIngenieroSeleccionado() {
-
-    const seleccionado =
-        document.querySelector(
-            'input[name="ingenieroSeleccionado"]:checked'
-        );
-
-    if (!seleccionado) {
-
-        alert(
-            "Selecciona un ingeniero antes de realizar esta acción."
-        );
-
-        return null;
-
-    }
-
-    return seleccionado.value;
-
-}
-
-
-/* =========================================
-   EDITAR INGENIERO
-========================================= */
-
-function editarIngeniero() {
-
-    const id = obtenerIngenieroSeleccionado();
-
-    if (!id) {
-
-        return;
-
-    }
-
-    window.location.href =
-        "editar_ingeniero.php?id=" +
-        encodeURIComponent(id);
-
-}
-
-
-/* =========================================
-   BORRAR INGENIERO
-========================================= */
-
-function borrarIngeniero() {
-
-    const id = obtenerIngenieroSeleccionado();
-
-    if (!id) {
-
-        return;
-
-    }
-
-
-    const confirmar = confirm(
-        "¿Estás segura de que deseas eliminar al ingeniero seleccionado?"
-    );
-
-
-    if (!confirmar) {
-
-        return;
-
-    }
-
-
-    window.location.href =
-        "eliminar_ingeniero.php?id=" +
-        encodeURIComponent(id);
-
-}
-
-
-</script>
 
 
 </body>
