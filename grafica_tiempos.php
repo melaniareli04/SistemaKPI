@@ -55,61 +55,43 @@ function convertirTiempo($segundos)
    OBTENER TIEMPOS
    ========================================================= */
 
-function obtenerTiempos($conexion)
-{
-    $sql = "
-        SELECT
+$sql = "
+    SELECT
 
-            AVG(NULLIF(TiempoRespuesta, 0))
-                AS PromedioRespuesta,
+        AVG(
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN TIME_TO_SEC(TiempoRespuesta)
+            END
+        ) AS PromedioRespuesta,
 
-            AVG(NULLIF(TiempoSolucion, 0))
-                AS PromedioSolucion,
+        AVG(
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN TIME_TO_SEC(TiempoSolucion)
+            END
+        ) AS PromedioSolucion,
 
-            COUNT(
-                NULLIF(TiempoRespuesta, 0)
-            ) AS RegistrosRespuesta,
+        COUNT(
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN 1
+            END
+        ) AS RegistrosRespuesta,
 
-            COUNT(
-                NULLIF(TiempoSolucion, 0)
-            ) AS RegistrosSolucion
+        COUNT(
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN 1
+            END
+        ) AS RegistrosSolucion
 
-        FROM tiemposticket
-    ";
-
-    $consulta = $conexion->query($sql);
-
-    $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
-
-    $respuesta = $resultado["PromedioRespuesta"] !== null
-        ? (float)$resultado["PromedioRespuesta"]
-        : null;
-
-    $solucion = $resultado["PromedioSolucion"] !== null
-        ? (float)$resultado["PromedioSolucion"]
-        : null;
-
-    return [
-
-        "respuesta" => $respuesta,
-
-        "solucion" => $solucion,
-
-        "respuestaFormato" =>
-            convertirTiempo($respuesta),
-
-        "solucionFormato" =>
-            convertirTiempo($solucion),
-
-        "registrosRespuesta" =>
-            (int)$resultado["RegistrosRespuesta"],
-
-        "registrosSolucion" =>
-            (int)$resultado["RegistrosSolucion"]
-
-    ];
-}
-
+    FROM tiemposticket
+";
 
 /* =========================================================
    ACTUALIZACIÓN AJAX

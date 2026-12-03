@@ -133,31 +133,35 @@ $sql = "
     SELECT
 
         AVG(
-            NULLIF(
-                TiempoRespuesta,
-                0
-            )
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN TIME_TO_SEC(TiempoRespuesta)
+            END
         ) AS PromedioRespuesta,
 
         AVG(
-            NULLIF(
-                TiempoSolucion,
-                0
-            )
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN TIME_TO_SEC(TiempoSolucion)
+            END
         ) AS PromedioSolucion,
 
         COUNT(
-            NULLIF(
-                TiempoRespuesta,
-                0
-            )
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN 1
+            END
         ) AS RegistrosRespuesta,
 
         COUNT(
-            NULLIF(
-                TiempoSolucion,
-                0
-            )
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN 1
+            END
         ) AS RegistrosSolucion
 
     FROM tiemposticket

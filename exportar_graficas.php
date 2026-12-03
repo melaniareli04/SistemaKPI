@@ -88,16 +88,12 @@ function configurarHoja($hoja)
 
     $hoja->freezePane("A5");
 
-    // Ocultar cuadrícula
     $hoja->setShowGridlines(false);
 
-    // Celda seleccionada al abrir
     $hoja->setSelectedCell("A1");
 
-    // Fuente general
     $hoja->getDefaultRowDimension()->setRowHeight(20);
 
-    // Anchos generales
     $hoja->getColumnDimension("A")->setWidth(30);
     $hoja->getColumnDimension("B")->setWidth(22);
     $hoja->getColumnDimension("C")->setWidth(18);
@@ -108,16 +104,6 @@ function configurarHoja($hoja)
     for ($col = "G"; $col <= "Q"; $col++) {
         $hoja->getColumnDimension($col)->setWidth(12);
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | COLOR DE TEXTO GENERAL
-    |--------------------------------------------------------------------------
-    |
-    | IMPORTANTE:
-    | setColor() necesita un objeto Color en esta versión.
-    |
-    */
 
     $hoja->getStyle("A1:Q100")
         ->getFont()
@@ -1336,35 +1322,46 @@ $hoja->setTitle("Tiempos promedio");
 
 configurarHoja($hoja);
 
+/*
+|--------------------------------------------------------------------------
+| CORRECCIÓN T-06
+| Convertir los valores TIME a segundos antes de calcular AVG().
+|--------------------------------------------------------------------------
+*/
+
 $sql = "
     SELECT
 
         AVG(
-            NULLIF(
-                TiempoRespuesta,
-                0
-            )
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN TIME_TO_SEC(TiempoRespuesta)
+            END
         ) AS PromedioRespuesta,
 
         AVG(
-            NULLIF(
-                TiempoSolucion,
-                0
-            )
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN TIME_TO_SEC(TiempoSolucion)
+            END
         ) AS PromedioSolucion,
 
         COUNT(
-            NULLIF(
-                TiempoRespuesta,
-                0
-            )
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN 1
+            END
         ) AS RegistrosRespuesta,
 
         COUNT(
-            NULLIF(
-                TiempoSolucion,
-                0
-            )
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN 1
+            END
         ) AS RegistrosSolucion
 
     FROM tiemposticket
@@ -1896,19 +1893,7 @@ foreach (
     as $hoja
 ) {
 
-    /*
-    |--------------------------------------------------------------------------
-    | CELDA SELECCIONADA
-    |--------------------------------------------------------------------------
-    */
-
     $hoja->setSelectedCell("A1");
-
-    /*
-    |--------------------------------------------------------------------------
-    | CENTRAR COLUMNAS NUMÉRICAS
-    |--------------------------------------------------------------------------
-    */
 
     $hoja->getStyle("B4:E100")
         ->getAlignment()
@@ -1916,23 +1901,11 @@ foreach (
             Alignment::HORIZONTAL_CENTER
         );
 
-    /*
-    |--------------------------------------------------------------------------
-    | ALINEACIÓN VERTICAL
-    |--------------------------------------------------------------------------
-    */
-
     $hoja->getStyle("A1:Q100")
         ->getAlignment()
         ->setVertical(
             Alignment::VERTICAL_CENTER
         );
-
-    /*
-    |--------------------------------------------------------------------------
-    | AJUSTAR TEXTO
-    |--------------------------------------------------------------------------
-    */
 
     $hoja->getStyle("A4:G100")
         ->getAlignment()
@@ -2008,7 +1981,6 @@ $writer = new Xlsx(
     $spreadsheet
 );
 
-
 $writer->setIncludeCharts(true);
 
 $writer->save(
@@ -2017,3 +1989,4 @@ $writer->save(
 
 exit;
 ?>
+
