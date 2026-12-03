@@ -1276,7 +1276,5 @@ try {
         "Verifica la configuración de PhpSpreadsheet."
 
     );
-
-}ahora ya solo falta el que es para exportar todas las graficas 
-
+}
 ?>
