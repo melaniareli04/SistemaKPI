@@ -1,5 +1,38 @@
 <?php
+session_start();
 
+/* =========================================================
+   VALIDACIÓN DE ACCESO
+========================================================= */
+
+if (
+    !isset($_SESSION["idCuenta"]) ||
+    !isset($_SESSION["rol"]) ||
+    !isset($_SESSION["tipoAcceso"])
+) {
+    header("Location: index.php");
+    exit;
+}
+
+$accesoValido =
+    (
+        $_SESSION["rol"] === "Administrador" &&
+        $_SESSION["tipoAcceso"] === "Administrador"
+    )
+    ||
+    (
+        $_SESSION["rol"] === "Ingeniero" &&
+        in_array(
+            $_SESSION["tipoAcceso"],
+            ["Gestion", "KPI"],
+            true
+        )
+    );
+
+if (!$accesoValido) {
+    header("Location: index.php");
+    exit;
+}
 require_once "conexion.php";
 
 $sql = "

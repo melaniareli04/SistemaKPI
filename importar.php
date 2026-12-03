@@ -1,19 +1,53 @@
 <?php
 
-// =========================================================
-// SINCRONIZACIÓN AUTOMÁTICA
-// =========================================================
+session_start();
+
+/* =========================================================
+   SINCRONIZACIÓN AUTOMÁTICA
+========================================================= */
 
 $esAutomatico =
     isset($_GET["automatico"]) &&
     $_GET["automatico"] == "1";
 
-if ($esAutomatico) {
 
-    header("Content-Type: application/json; charset=utf-8");
+/* =========================================================
+   VALIDACIÓN DE ACCESO
+========================================================= */
 
+if (
+    !isset($_SESSION["idCuenta"]) ||
+    !isset($_SESSION["rol"]) ||
+    !isset($_SESSION["tipoAcceso"])
+) {
+    header("Location: index.php");
+    exit;
 }
 
+$accesoValido =
+    (
+        $_SESSION["rol"] === "Administrador" &&
+        $_SESSION["tipoAcceso"] === "Administrador"
+    )
+    ||
+    (
+        $_SESSION["rol"] === "Ingeniero" &&
+        in_array(
+            $_SESSION["tipoAcceso"],
+            ["Gestion", "KPI"],
+            true
+        )
+    );
+
+if (!$accesoValido) {
+    header("Location: index.php");
+    exit;
+}
+
+
+// =========================================================
+// SINCRONIZACIÓN AUTOMÁTICA
+// =========================================================
 
 // =========================================================
 // CAPTURAR CUALQUIER SALIDA DE conexion.php
