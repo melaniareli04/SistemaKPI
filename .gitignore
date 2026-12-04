@@ -1,0 +1,19 @@
+# Dependencias de Composer
+/vendor/
+
+# Configuración local
+.env
+
+# Archivos de prueba
+prueba/
+prueba*.php
+codigo 1.php
+crear_cuenta.php
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Archivos generados
+*.xlsx
+*.xls
