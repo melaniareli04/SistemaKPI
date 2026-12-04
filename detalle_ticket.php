@@ -188,22 +188,38 @@ function obtenerIngenieroSesion(
 ========================================================= */
 
 function obtenerUsuarioIngeniero(
+    $conexion,
     $idIngeniero
 ) {
-    switch ((int)$idIngeniero) {
-
-        case 1:
-            return 3;
-
-        case 2:
-            return 4;
-
-        case 3:
-            return 8;
-
-        default:
-            return null;
+    if (!$idIngeniero) {
+        return null;
     }
+
+    $sql = "
+        SELECT
+            u.IdUsuario
+        FROM ingenieros i
+        LEFT JOIN usuarios u
+            ON LOWER(TRIM(i.Nombre)) =
+               LOWER(TRIM(u.Nombre))
+            AND u.Rol = 'Support Team'
+        WHERE i.IdIngeniero = ?
+        LIMIT 1
+    ";
+
+    $stmt =
+        $conexion->prepare($sql);
+
+    $stmt->execute([
+        $idIngeniero
+    ]);
+
+    $resultado =
+        $stmt->fetch(
+            PDO::FETCH_ASSOC
+        );
+
+    return $resultado["IdUsuario"] ?? null;
 }
 
 
@@ -368,6 +384,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $idUsuarioIngeniero =
                     obtenerUsuarioIngeniero(
+                        $conexion,
                         $idIngeniero
                     );
 
@@ -503,22 +520,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     /* =====================================================
        CERRAR TICKET
-       
-       CORRECCIÓN:
-       TiempoSolucion YA NO se calcula como:
-       
-       FechaCierre - FechaCreacion
-       
-       Ahora se calcula sumando únicamente los periodos
-       en los que el ticket estuvo en estado 1:
-       
-       Ticket atendiéndose.
-       
-       Esto evita contar:
-       - Tiempo antes de que un ingeniero lo tome.
-       - Tiempo en espera.
-       - Tiempo abierto sin atención.
-       - Tiempo entre reaperturas.
     ===================================================== */
 
     if ($accion === "cerrar") {
@@ -572,6 +573,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $idUsuarioIngeniero =
                     obtenerUsuarioIngeniero(
+                        $conexion,
                         $idIngeniero
                     );
 
@@ -636,11 +638,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 /* =================================================
                    CERRAR SEGUIMIENTO DE ATENCIÓN
-                   
-                   MUY IMPORTANTE:
-                   Primero cerramos el seguimiento que estaba
-                   en curso para que FFin tenga la hora real
-                   de finalización.
                 ================================================= */
 
                 cerrarSeguimientoAnterior(
@@ -709,23 +706,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 /* =================================================
                    CALCULAR TIEMPO REAL DE SOLUCIÓN
-                   
-                   ANTES:
-                   
-                   FechaCierre - FechaCreacion
-                   
-                   AHORA:
-                   
-                   SUMA DE TODOS LOS PERIODOS EN LOS QUE
-                   EL TICKET ESTUVO EN ESTADO 1.
-                   
-                   Esto permite manejar correctamente:
-                   
-                   Atención 1
-                   + Atención 2
-                   + Atención 3
-                   
-                   si el ticket fue reabierto.
                 ================================================= */
 
                 $sqlTiempoSolucion = "
@@ -768,11 +748,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 /* =================================================
                    CONVERTIR A HH:MM:SS
-                   
-                   Puede superar 24 horas.
-                   Ejemplo:
-                   
-                   183:54:51
                 ================================================= */
 
                 $tiempoSolucionTime =
@@ -894,6 +869,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $idUsuarioIngeniero =
                     obtenerUsuarioIngeniero(
+                        $conexion,
                         $idIngeniero
                     );
 
@@ -910,7 +886,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 /* =================================================
                    OBTENER INICIO DEL ESTADO CERRADO
-                   ANTES DE CREAR EL NUEVO ESTADO ABIERTO
                 ================================================= */
 
                 $sqlInicioCierre = "
@@ -1090,21 +1065,7 @@ $sqlHistorial = "
 
         u.Nombre AS Usuario,
 
-        CASE
-            WHEN s.IdEstado IN (1, 2)
-                 AND s.IdUsuario = 3
-                THEN 'Gerardo Medina'
-
-            WHEN s.IdEstado IN (1, 2)
-                 AND s.IdUsuario = 4
-                THEN 'Julio Lopez'
-
-            WHEN s.IdEstado IN (1, 2)
-                 AND s.IdUsuario = 8
-                THEN 'Elio Guerrero'
-
-            ELSE NULL
-        END AS Ingeniero
+        i.Nombre AS Ingeniero
 
     FROM seguimientoticket s
 
@@ -1113,6 +1074,11 @@ $sqlHistorial = "
 
     LEFT JOIN usuarios u
         ON s.IdUsuario = u.IdUsuario
+
+    LEFT JOIN ingenieros i
+        ON u.Rol = 'Support Team'
+        AND LOWER(TRIM(u.Nombre)) =
+            LOWER(TRIM(i.Nombre))
 
     WHERE s.IdTicket = ?
 
