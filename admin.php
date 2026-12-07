@@ -2,6 +2,14 @@
 
 session_start();
 
+if (!isset($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(
+        random_bytes(32)
+    );
+}
+
+$csrfToken = $_SESSION["csrf_token"];
+
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -16,7 +24,6 @@ if (
 ob_start();
 require_once "conexion.php";
 ob_end_clean();
-
 
 /* =========================================================
    KPI TOTAL DE TICKETS
@@ -2110,6 +2117,12 @@ if ($promedioSegundos !== null) {
             action="importar.php"
             method="POST"
         >
+        <input
+        type="hidden"
+        name="csrf_token"
+        value="<?= htmlspecialchars($csrfToken)
+        ?>"
+>
 
             <button
                 type="submit"
@@ -2133,7 +2146,6 @@ if ($promedioSegundos !== null) {
 
 
 </div>
-
 
 <!-- =========================================================
      SINCRONIZACIÓN AUTOMÁTICA

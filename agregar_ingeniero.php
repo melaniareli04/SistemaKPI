@@ -4,6 +4,22 @@ session_start();
 
 
 /* =========================================
+   TOKEN CSRF
+========================================= */
+
+if (!isset($_SESSION["csrf_token"])) {
+
+    $_SESSION["csrf_token"] =
+        bin2hex(
+            random_bytes(32)
+        );
+}
+
+$csrfToken =
+    $_SESSION["csrf_token"];
+
+
+/* =========================================
    VALIDACIÓN DE ACCESO
    SOLO ADMINISTRADOR
 ========================================= */
@@ -41,6 +57,25 @@ $tipoMensaje = "";
 ========================================= */
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $tokenEnviado =
+        $_POST["csrf_token"] ?? "";
+
+    if (
+        empty($_SESSION["csrf_token"]) ||
+        !hash_equals(
+            $_SESSION["csrf_token"],
+            $tokenEnviado
+        )
+    ) {
+
+        http_response_code(403);
+
+        exit(
+            "La solicitud no es válida o ha expirado."
+        );
+    }
+
 
     $nombre = trim(
         $_POST["nombre"] ?? ""
@@ -572,6 +607,12 @@ $paginaRegresar = "admin.php";
 
 
         <form method="POST">
+
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="<?= htmlspecialchars($csrfToken) ?>"
+    >
 
 
             <div class="campo">

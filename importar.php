@@ -1,6 +1,30 @@
-<?php
+﻿<?php
 
 session_start();
+
+/* =========================================================
+   PROTECCIÓN CSRF
+========================================================= */
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $tokenEnviado =
+        $_POST["csrf_token"] ?? "";
+
+    if (
+        empty($_SESSION["csrf_token"]) ||
+        !hash_equals(
+            $_SESSION["csrf_token"],
+            $tokenEnviado
+        )
+    ) {
+
+        die(
+            "La solicitud no es válida o ha expirado."
+        );
+    }
+}
+
 
 /* =========================================================
    SINCRONIZACIÓN AUTOMÁTICA

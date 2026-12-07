@@ -2,6 +2,25 @@
 
 session_start();
 
+/* =========================================
+   TOKEN CSRF
+========================================= */
+
+if (!isset($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] =
+        bin2hex(
+            random_bytes(32)
+        );
+}
+
+$csrfToken =
+    $_SESSION["csrf_token"];
+
+
+/* =========================================
+   VALIDACIÓN DE ACCESO
+========================================= */
+
 if (
     !isset($_SESSION["idCuenta"]) ||
     !isset($_SESSION["rol"]) ||
@@ -15,11 +34,7 @@ $esAdministrador =
     $_SESSION["rol"] === "Administrador" &&
     $_SESSION["tipoAcceso"] === "Administrador";
 
-$esIngenieroGestion =
-    $_SESSION["rol"] === "Ingeniero" &&
-    $_SESSION["tipoAcceso"] === "Gestion";
-
-if (!$esAdministrador && !$esIngenieroGestion) {
+if (!$esAdministrador) {
     header("Location: index.php");
     exit;
 }
@@ -31,13 +46,28 @@ require_once "conexion.php";
    VALIDAR ID
 ========================================= */
 
-if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
+if (
+    !isset($_GET["id"]) ||
+    !is_numeric($_GET["id"])
+) {
     header("Location: gestion_ingenieros.php");
     exit;
 }
 
 $idIngeniero = (int) $_GET["id"];
 
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+$mensaje = "";
+$puedeEliminar = false;
+
+
+/* =========================================
+   PROCESO
+========================================= */
 
 try {
 
@@ -61,14 +91,17 @@ try {
         $idIngeniero
     ]);
 
-    $ingeniero = $stmt->fetch(PDO::FETCH_ASSOC);
+    $ingeniero =
+        $stmt->fetch(PDO::FETCH_ASSOC);
 
 
     if (!$ingeniero) {
 
-        header("Location: gestion_ingenieros.php");
-        exit;
+        header(
+            "Location: gestion_ingenieros.php"
+        );
 
+        exit;
     }
 
 
@@ -82,7 +115,8 @@ try {
         WHERE IdIngeniero = ?
     ";
 
-    $stmtTickets = $conexion->prepare($sqlTickets);
+    $stmtTickets =
+        $conexion->prepare($sqlTickets);
 
     $stmtTickets->execute([
         $idIngeniero
@@ -118,30 +152,56 @@ try {
        ELIMINAR
     ========================================= */
 
-    if (
-        $_SERVER["REQUEST_METHOD"] === "POST" &&
-        $puedeEliminar
-    ) {
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-        $sqlEliminar = "
-            DELETE FROM ingenieros
-            WHERE IdIngeniero = ?
-        ";
+        /* =========================================
+           VALIDAR CSRF
+        ========================================= */
 
-        $stmtEliminar =
-            $conexion->prepare($sqlEliminar);
+        $tokenEnviado =
+            $_POST["csrf_token"] ?? "";
 
-        $stmtEliminar->execute([
-            $idIngeniero
-        ]);
+        if (
+            empty($_SESSION["csrf_token"]) ||
+            !hash_equals(
+                $_SESSION["csrf_token"],
+                $tokenEnviado
+            )
+        ) {
+
+            http_response_code(403);
+
+            exit(
+                "La solicitud no es válida o ha expirado."
+            );
+        }
 
 
-        header(
-            "Location: gestion_ingenieros.php"
-        );
+        /* =========================================
+           CONFIRMAR QUE PUEDE ELIMINARSE
+        ========================================= */
 
-        exit;
+        if ($puedeEliminar) {
 
+            $sqlEliminar = "
+                DELETE FROM ingenieros
+                WHERE IdIngeniero = ?
+            ";
+
+            $stmtEliminar =
+                $conexion->prepare($sqlEliminar);
+
+            $stmtEliminar->execute([
+                $idIngeniero
+            ]);
+
+
+            header(
+                "Location: gestion_ingenieros.php"
+            );
+
+            exit;
+        }
     }
 
 } catch (PDOException $e) {
@@ -593,15 +653,7 @@ try {
 
         <div class="etiqueta">
 
-            <?php if ($esAdministrador): ?>
-
-                Administrador:
-
-            <?php else: ?>
-
-                Ingeniero:
-
-            <?php endif; ?>
+            Administrador:
 
         </div>
 
@@ -699,6 +751,17 @@ try {
 
 
                     <form method="POST">
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= htmlspecialchars(
+                                $csrfToken,
+                                ENT_QUOTES,
+                                "UTF-8"
+                            ) ?>"
+                        >
+
 
                         <button
                             type="submit"

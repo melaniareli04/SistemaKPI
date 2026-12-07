@@ -2,6 +2,20 @@
 
 session_start();
 
+/* =========================================================
+   PROTECCIÓN CSRF
+========================================================= */
+
+if (!isset($_SESSION["csrf_token"])) {
+
+    $_SESSION["csrf_token"] =
+        bin2hex(random_bytes(32));
+}
+
+$csrfToken =
+    $_SESSION["csrf_token"];
+
+
 ob_start();
 require_once "conexion.php";
 ob_end_clean();
@@ -340,13 +354,32 @@ $error = "";
 
 
 /* =========================================================
-   DETECTAR POST
+   DETECTAR POST Y VALIDAR CSRF
 ========================================================= */
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $accion =
-        $_POST["accion"] ?? "";
+    $tokenEnviado =
+        $_POST["csrf_token"] ?? "";
+
+    if (
+        empty($_SESSION["csrf_token"]) ||
+        !hash_equals(
+            $_SESSION["csrf_token"],
+            $tokenEnviado
+        )
+    ) {
+
+        $error =
+            "La solicitud no es válida o ha expirado.";
+
+        $accion = "";
+
+    } else {
+
+        $accion =
+            $_POST["accion"] ?? "";
+    }
 
 
     /* =====================================================
@@ -2897,6 +2930,16 @@ html {
 
                             <input
                                 type="hidden"
+                                name="csrf_token"
+                                value="<?=
+                                    htmlspecialchars(
+                                        $csrfToken
+                                    )
+                                ?>"
+                            >
+
+                            <input
+                                type="hidden"
                                 name="accion"
                                 value="tomar"
                             >
@@ -2967,6 +3010,16 @@ html {
                 ): ?>
 
                     <form method="POST">
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?=
+                                htmlspecialchars(
+                                    $csrfToken
+                                )
+                            ?>"
+                        >
 
                         <input
                             type="hidden"
@@ -3050,6 +3103,16 @@ html {
                 >
 
                     <form method="POST">
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?=
+                                htmlspecialchars(
+                                    $csrfToken
+                                )
+                            ?>"
+                        >
 
                         <input
                             type="hidden"
