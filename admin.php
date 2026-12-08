@@ -1,6 +1,13 @@
-<?php
+﻿<?php
 
 session_start();
+
+require_once __DIR__ . "/auth.php";
+
+requerirAdministrador();
+ob_start();
+require_once "conexion.php";
+ob_end_clean();
 
 if (!isset($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(
@@ -9,21 +16,6 @@ if (!isset($_SESSION["csrf_token"])) {
 }
 
 $csrfToken = $_SESSION["csrf_token"];
-
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"]) ||
-    $_SESSION["rol"] !== "Administrador" ||
-    $_SESSION["tipoAcceso"] !== "Administrador"
-) {
-    header("Location: index.php");
-    exit;
-}
-
-ob_start();
-require_once "conexion.php";
-ob_end_clean();
 
 /* =========================================================
    KPI TOTAL DE TICKETS

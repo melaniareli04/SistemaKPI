@@ -6,17 +6,9 @@ session_start();
    VALIDAR ACCESO
 ========================================================= */
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"]) ||
-    $_SESSION["rol"] !== "Administrador" ||
-    $_SESSION["tipoAcceso"] !== "Administrador"
-) {
-    header("Location: index.php");
-    exit;
-}
+require_once __DIR__ . "/auth.php";
 
+requerirAdministrador();
 
 /* =========================================================
    EVITAR QUE conexion.php ENVÍE TEXTO AL EXCEL

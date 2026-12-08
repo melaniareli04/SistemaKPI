@@ -24,26 +24,11 @@ $csrfToken =
    SOLO ADMINISTRADOR
 ========================================= */
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
+require_once "auth.php";
 
+requerirAdministrador();
 
-$esAdministrador =
-    $_SESSION["rol"] === "Administrador" &&
-    $_SESSION["tipoAcceso"] === "Administrador";
-
-
-if (!$esAdministrador) {
-    header("Location: index.php");
-    exit;
-}
-
+$esAdministrador = true;
 
 require_once "conexion.php";
 

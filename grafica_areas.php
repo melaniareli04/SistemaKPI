@@ -11,14 +11,9 @@ ob_end_clean();
    VALIDACIÓN DE SESIÓN
 ===================================================== */
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
+require_once __DIR__ . "/auth.php";
+
+requerirAdministrador();
 
 
 /* =====================================================

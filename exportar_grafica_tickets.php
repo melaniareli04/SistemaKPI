@@ -5,19 +5,9 @@ session_start();
 /* =========================================================
    VALIDACIÓN DE ACCESO
 ========================================================= */
+require_once __DIR__ . "/auth.php";
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"]) ||
-    $_SESSION["rol"] !== "Administrador" ||
-    $_SESSION["tipoAcceso"] !== "Administrador"
-) {
-    http_response_code(403);
-    exit("Acceso no autorizado.");
-}
-
-
+requerirAdministrador();
 /* =========================================================
    BÚFER DE SALIDA
 ========================================================= */

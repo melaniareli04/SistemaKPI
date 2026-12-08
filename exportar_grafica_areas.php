@@ -1,17 +1,9 @@
 <?php
 
 session_start();
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"]) ||
-    $_SESSION["rol"] !== "Administrador" ||
-    $_SESSION["tipoAcceso"] !== "Administrador"
-) {
-    http_response_code(403);
-    exit("Acceso no autorizado.");
-}
+require_once __DIR__ . "/auth.php";
 
+requerirAdministrador();
 ob_start();
 
 require_once __DIR__ . "/conexion.php";

@@ -1,10 +1,9 @@
 <?php
-
 session_start();
 
-/* =========================================================
-   PROTECCIÓN CSRF
-========================================================= */
+require_once __DIR__ . "/auth.php";
+
+verificarSesion();
 
 if (!isset($_SESSION["csrf_token"])) {
 
@@ -19,15 +18,6 @@ $csrfToken =
 ob_start();
 require_once "conexion.php";
 ob_end_clean();
-
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
 
 $idCuenta = $_SESSION["idCuenta"];
 $rol = $_SESSION["rol"];

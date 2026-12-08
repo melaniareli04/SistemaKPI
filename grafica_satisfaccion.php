@@ -9,15 +9,9 @@ require_once "conexion.php";
    VALIDACIÓN DE ACCESO
 ========================================================= */
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
+require_once __DIR__ . "/auth.php";
 
+requerirAdministrador();
 
 /* =========================================================
    OBTENER SATISFACCIÓN POR ÁREA

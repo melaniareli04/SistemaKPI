@@ -1,17 +1,9 @@
 <?php
 
 session_start();
+require_once __DIR__ . "/auth.php";
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"]) ||
-    $_SESSION["rol"] !== "Administrador" ||
-    $_SESSION["tipoAcceso"] !== "Administrador"
-) {
-    header("Location: index.php");
-    exit;
-}
+requerirAdministrador();
 
 ob_start();
 require_once "conexion.php";

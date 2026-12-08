@@ -2,28 +2,13 @@
 
 session_start();
 
+require_once __DIR__ . "/auth.php";
+
+requerirKPI();
+
 ob_start();
 require_once "conexion.php";
 ob_end_clean();
-
-// VALIDAR INICIO DE SESION 
-
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
-
-if (
-    $_SESSION["rol"] !== "Ingeniero" ||
-    $_SESSION["tipoAcceso"] !== "KPI"
-) {
-    header("Location: index.php");
-    exit;
-}
 
 
 // FUNCIONES

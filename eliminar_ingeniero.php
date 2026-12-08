@@ -21,23 +21,11 @@ $csrfToken =
    VALIDACIÓN DE ACCESO
 ========================================= */
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
+require_once "auth.php";
 
-$esAdministrador =
-    $_SESSION["rol"] === "Administrador" &&
-    $_SESSION["tipoAcceso"] === "Administrador";
+requerirAdministrador();
 
-if (!$esAdministrador) {
-    header("Location: index.php");
-    exit;
-}
+$esAdministrador = true;
 
 require_once "conexion.php";
 

@@ -15,29 +15,11 @@ if (!isset($_SESSION["csrf_token"])) {
 $csrfToken =
     $_SESSION["csrf_token"];
 
+require_once "auth.php";
 
-// VALIDACION DE ACCESO
+requerirAdministrador();
 
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    !isset($_SESSION["tipoAcceso"])
-) {
-    header("Location: index.php");
-    exit;
-}
-
-
-$esAdministrador =
-    $_SESSION["rol"] === "Administrador" &&
-    $_SESSION["tipoAcceso"] === "Administrador";
-
-
-if (!$esAdministrador) {
-    header("Location: index.php");
-    exit;
-}
-
+$esAdministrador = true;
 
 require_once "conexion.php";
 

@@ -2,20 +2,13 @@
 
 session_start();
 
+require_once __DIR__ . "/auth.php";
+
+requerirGestion();
+
 ob_start();
 require_once "conexion.php";
 ob_end_clean();
-
-if (
-    !isset($_SESSION["idCuenta"]) ||
-    !isset($_SESSION["rol"]) ||
-    $_SESSION["rol"] !== "Ingeniero" ||
-    !isset($_SESSION["tipoAcceso"]) ||
-    $_SESSION["tipoAcceso"] !== "Gestion"
-) {
-    header("Location: index.php");
-    exit;
-}
 
 // DATOS DEL INGENIERO
 
