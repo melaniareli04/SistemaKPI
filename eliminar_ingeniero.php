@@ -21,13 +21,13 @@ $csrfToken =
    VALIDACIÓN DE ACCESO
 ========================================= */
 
-require_once "auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
 $esAdministrador = true;
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 
 /* =========================================
@@ -617,7 +617,7 @@ try {
     <div class="encabezado-principal">
 
         <img
-            src="img/discusion.png"
+            src="assets/img/discusion.png"
             alt="Gestión"
             class="logo"
         >
@@ -663,7 +663,7 @@ try {
         >
 
             <img
-                src="img/apagar.png"
+                src="assets/img/apagar.png"
                 alt="Cerrar sesión"
             >
 

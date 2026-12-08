@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 verificarSesion();
 
@@ -16,7 +16,7 @@ $csrfToken =
 
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 $idCuenta = $_SESSION["idCuenta"];
@@ -2552,7 +2552,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/boleto.png"
+                        src="assets/img/boleto.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2585,7 +2585,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/semaforos.png"
+                        src="assets/img/semaforos.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2618,7 +2618,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/calendario.png"
+                        src="assets/img/calendario.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2652,7 +2652,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/usuario.png"
+                        src="assets/img/usuario.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2686,7 +2686,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/alfiler.png"
+                        src="assets/img/alfiler.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2720,7 +2720,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/correo.png"
+                        src="assets/img/correo.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2754,7 +2754,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/problema.png"
+                        src="assets/img/problema.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2788,7 +2788,7 @@ html {
                 <span class="info-label">
 
                     <img
-                        src="img/empresario.png"
+                        src="assets/img/empresario.png"
                         alt=""
                         class="icono-info"
                     >
@@ -2826,7 +2826,7 @@ html {
                     <span class="info-label">
 
                         <img
-                            src="img/bloquear.png"
+                            src="assets/img/bloquear.png"
                             alt=""
                             class="icono-info"
                         >
@@ -2940,7 +2940,7 @@ html {
                             >
 
                                 <img
-                                    src="img/destacar.png"
+                                    src="assets/img/destacar.png"
                                     alt=""
                                     class="icono-boton"
                                 >
@@ -2974,7 +2974,7 @@ html {
                         >
 
                             <img
-                                src="img/bloquear.png"
+                                src="assets/img/bloquear.png"
                                 alt=""
                                 class="icono-boton"
                             >
@@ -3023,7 +3023,7 @@ html {
                         >
 
                             <img
-                                src="img/abierto.png"
+                                src="assets/img/abierto.png"
                                 alt=""
                                 class="icono-boton"
                             >
@@ -3053,7 +3053,7 @@ html {
                 >
 
                     <img
-                        src="img/atras.png"
+                        src="assets/img/atras.png"
                         alt=""
                         class="icono-boton"
                     >
@@ -3178,7 +3178,7 @@ html {
                 >
 
                     <img
-                        src="img/atras.png"
+                        src="assets/img/atras.png"
                         alt=""
                         class="icono-boton"
                     >

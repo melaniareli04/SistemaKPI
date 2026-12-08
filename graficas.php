@@ -4,11 +4,11 @@ session_start();
 
 // VALIDACION DE ACCESO 
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 // OBTENER INDICADORES 
 
 function obtenerIndicadores($conexion)
@@ -712,7 +712,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             <div class="icono-encabezado">
 
                 <img
-                    src="img/grafico.png"
+                    src="assets/img/grafico.png"
                     alt="Gráficas y estadísticas"
                 >
 
@@ -929,7 +929,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/ticket-estado.png"
+                            src="assets/img/ticket-estado.png"
                             alt=""
                         >
 
@@ -961,7 +961,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/alfiler.png"
+                            src="assets/img/alfiler.png"
                             alt=""
                         >
 
@@ -993,7 +993,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/problema.png"
+                            src="assets/img/problema.png"
                             alt=""
                         >
 
@@ -1025,7 +1025,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/empresario.png"
+                            src="assets/img/empresario.png"
                             alt=""
                         >
 
@@ -1057,7 +1057,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/calendario.png"
+                            src="assets/img/calendario.png"
                             alt=""
                         >
 
@@ -1089,7 +1089,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/hora.png"
+                            src="assets/img/hora.png"
                             alt=""
                         >
 
@@ -1121,7 +1121,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/mes.png"
+                            src="assets/img/mes.png"
                             alt=""
                         >
 
@@ -1153,7 +1153,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="img/grafico.png"
+                            src="assets/img/grafico.png"
                             alt=""
                         >
 

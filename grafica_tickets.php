@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 
@@ -1165,7 +1165,7 @@ if ($totalTickets > 0) {
         <div class="icono-encabezado">
 
             <img
-                src="img/boleto.png"
+                src="assets/img/boleto.png"
                 alt="Tickets"
             >
 
@@ -1224,7 +1224,7 @@ if ($totalTickets > 0) {
             <div class="icono-titulo">
 
                 <img
-                    src="img/boleto.png"
+                    src="assets/img/boleto.png"
                     alt="Tickets por estado"
                 >
 
@@ -1264,7 +1264,7 @@ if ($totalTickets > 0) {
             >
 
                 <img
-                    src="img/sobresalir (1).png"
+                    src="assets/img/sobresalir (1).png"
                     alt=""
                     style="
                         width:21px;
@@ -1308,7 +1308,7 @@ if ($totalTickets > 0) {
                 >
 
                     <img
-                        src="img/boleto.png"
+                        src="assets/img/boleto.png"
                         alt=""
                         style="
                             width:20px;
@@ -1331,7 +1331,7 @@ if ($totalTickets > 0) {
                 >
 
                     <img
-                        src="img/boleto.png"
+                        src="assets/img/boleto.png"
                         alt=""
                         style="
                             width:20px;

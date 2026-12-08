@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 $meses = [
@@ -877,7 +877,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="img/mes.png"
+                src="assets/img/mes.png"
                 alt="Administrador"
             >
 
@@ -925,7 +925,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="img/mes.png"
+                    src="assets/img/mes.png"
                     alt="Tickets por estado y mes"
                 >
 

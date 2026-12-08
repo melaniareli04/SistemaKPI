@@ -3,7 +3,7 @@
 session_start();
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 
@@ -11,7 +11,7 @@ ob_end_clean();
    VALIDACIÓN DE SESIÓN
 ===================================================== */
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
@@ -1125,7 +1125,7 @@ if (!empty($areas)) {
         <div class="icono-encabezado">
 
             <img
-                src="img/alfiler.png"
+                src="assets/img/alfiler.png"
                 alt="Tickets"
             >
 
@@ -1184,7 +1184,7 @@ if (!empty($areas)) {
             <div class="icono-titulo">
 
                 <img
-                    src="img/alfiler.png"
+                    src="assets/img/alfiler.png"
                     alt="Tickets por área"
                 >
 
@@ -1225,7 +1225,7 @@ if (!empty($areas)) {
             >
 
                 <img
-                    src="img/sobresalir (1).png"
+                    src="assets/img/sobresalir (1).png"
                     alt=""
                 >
 

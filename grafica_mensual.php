@@ -1,12 +1,12 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 date_default_timezone_set("America/Mexico_City");
@@ -966,7 +966,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="img/calendario.png"
+                src="assets/img/calendario.png"
                 alt="Empresario"
             >
 
@@ -1019,7 +1019,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="img/calendario.png"
+                    src="assets/img/calendario.png"
                     alt="Tickets recibidos por mes"
                 >
 

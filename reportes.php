@@ -7,7 +7,7 @@ requerirAdministrador();
 
 ob_start();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 if (ob_get_length()) {
     ob_clean();
@@ -1044,7 +1044,7 @@ function formatoTiempo($segundos)
     <div class="encabezado-principal">
 
         <img
-            src="img/reporte.png"
+            src="assets/img/reporte.png"
             alt="Reportes"
             class="logo"
         >
@@ -1085,7 +1085,7 @@ function formatoTiempo($segundos)
         >
 
             <img
-                src="img/apagar.png"
+                src="assets/img/apagar.png"
                 alt="Cerrar sesión"
             >
 
@@ -1109,7 +1109,7 @@ function formatoTiempo($segundos)
             <div class="titulo-reporte">
 
                 <img
-                    src="img/reporte.png"
+                    src="assets/img/reporte.png"
                     alt="Reportes"
                 >
 

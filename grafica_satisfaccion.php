@@ -2,14 +2,14 @@
 
 session_start();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 
 /* =========================================================
    VALIDACIÓN DE ACCESO
 ========================================================= */
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
@@ -1087,7 +1087,7 @@ $porcentajeGeneral =
             <div class="icono-encabezado">
 
                 <img
-                    src="img/grafico.png"
+                    src="assets/img/grafico.png"
                     alt="Administrador"
                 >
 
@@ -1136,7 +1136,7 @@ $porcentajeGeneral =
             <div class="icono-titulo">
 
                 <img
-                    src="img/grafico.png"
+                    src="assets/img/grafico.png"
                     alt="Satisfacción por área"
                 >
 
@@ -1163,7 +1163,7 @@ $porcentajeGeneral =
             >
 
                 <img
-                    src="img/sobresalir.png"
+                    src="assets/img/sobresalir.png"
                     alt="Descargar Excel"
                 >
 

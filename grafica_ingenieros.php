@@ -2,11 +2,11 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 /* =========================================================
    OBTENER INGENIEROS
@@ -638,7 +638,7 @@ if (
         <div class="icono-encabezado">
 
             <img
-                src="img/empresario.png"
+                src="assets/img/empresario.png"
                 alt="Empresario"
             >
 

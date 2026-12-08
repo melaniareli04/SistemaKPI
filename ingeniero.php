@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirGestion();
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 // DATOS DEL INGENIERO
@@ -1064,7 +1064,7 @@ tbody tr:hover{
         <div class="icono-administracion">
 
             <img
-                src="img/administracion.png"
+                src="assets/img/administracion.png"
                 alt="Administración"
             >
 
@@ -1096,7 +1096,7 @@ tbody tr:hover{
     >
 
         <img
-            src="img/apagar.png"
+            src="assets/img/apagar.png"
             alt="Salir"
         >
 

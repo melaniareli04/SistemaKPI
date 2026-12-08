@@ -2,11 +2,11 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministradorOKPI();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 require_once "vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;

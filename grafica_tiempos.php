@@ -2,13 +2,13 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 ob_end_clean();
 
@@ -1028,7 +1028,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="img/cronografo.png"
+                src="assets/img/cronografo.png"
                 alt="Empresario"
             >
 
@@ -1085,7 +1085,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="img/cronografo.png"
+                    src="assets/img/cronografo.png"
                     alt="Tiempo de respuesta y solución"
                 >
 

@@ -2,11 +2,11 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 if (!isset($_SESSION["csrf_token"])) {
@@ -1732,7 +1732,7 @@ if ($promedioSegundos !== null) {
         <div class="icono-administracion">
 
             <img
-                src="img/administracion.png"
+                src="assets/img/administracion.png"
                 alt="Administración"
             >
 
@@ -1769,7 +1769,7 @@ if ($promedioSegundos !== null) {
         >
 
             <img
-                src="img/apagar.png"
+                src="assets/img/apagar.png"
                 alt="Cerrar sesión"
             >
 
@@ -1918,7 +1918,7 @@ if ($promedioSegundos !== null) {
                 <div class="icono-modulo">
 
                     <img
-                        src="img/empresario.png"
+                        src="assets/img/empresario.png"
                         alt="Gestión de ingenieros"
                     >
 
@@ -1951,7 +1951,7 @@ if ($promedioSegundos !== null) {
                 <div class="icono-modulo">
 
                     <img
-                        src="img/gestion-de-cuentas.png"
+                        src="assets/img/gestion-de-cuentas.png"
                         alt="Gestión de cuentas"
                     >
 
@@ -1984,7 +1984,7 @@ if ($promedioSegundos !== null) {
                 <div class="icono-modulo">
 
                     <img
-                        src="img/boleto.png"
+                        src="assets/img/boleto.png"
                         alt="Consulta de tickets"
                     >
 
@@ -2042,7 +2042,7 @@ if ($promedioSegundos !== null) {
                 <div class="icono-modulo">
 
                     <img
-                        src="img/reporte.png"
+                        src="assets/img/reporte.png"
                         alt="Reportes"
                     >
 
@@ -2075,7 +2075,7 @@ if ($promedioSegundos !== null) {
                 <div class="icono-modulo">
 
                     <img
-                        src="img/grafico.png"
+                        src="assets/img/grafico.png"
                         alt="Gráficas y KPI"
                     >
 

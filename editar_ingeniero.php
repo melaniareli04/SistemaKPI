@@ -16,14 +16,13 @@ if (!isset($_SESSION["csrf_token"])) {
 $csrfToken =
     $_SESSION["csrf_token"];
 
-require_once "auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAdministrador();
 
 $esAdministrador = true;
 
-require_once "conexion.php";
-
+require_once __DIR__ . "/includes/conexion.php";
 
 /* =========================================
    VALIDAR ID
@@ -697,7 +696,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="encabezado-principal">
 
         <img
-            src="img/discusion.png"
+            src="assets/img/discusion.png"
             alt="Gestión"
             class="logo"
         >
@@ -750,7 +749,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         >
 
             <img
-                src="img/apagar.png"
+                src="assets/img/apagar.png"
                 alt="Cerrar sesión"
             >
 
@@ -772,7 +771,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="encabezado-panel">
 
             <img
-                src="img/discusion.png"
+                src="assets/img/discusion.png"
                 alt=""
             >
 

@@ -2,11 +2,10 @@
 
 session_start();
 
-require_once __DIR__ . "/auth.php";
-
+require_once __DIR__ . "/includes/auth.php";
 requerirAdministrador();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 if (ob_get_length()) {
     ob_end_clean();
@@ -1193,7 +1192,7 @@ if (count($problemas) > 0) {
         <div class="icono-encabezado">
 
             <img
-                src="img/problema.png"
+                src="assets/img/problema.png"
                 alt="Tickets por problema"
             >
 
@@ -1246,7 +1245,7 @@ if (count($problemas) > 0) {
         <div class="icono-titulo">
 
             <img
-                src="img/problema.png"
+                src="assets/img/problema.png"
                 alt="Tickets por problema"
             >
 

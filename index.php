@@ -563,7 +563,7 @@
 
     </div>
     <img
-        src="img/logocar.png"
+        src="assets/img/logocar.png"
         alt="Logo de Cartonera Plástica"
         class="logo-empresa"
     >

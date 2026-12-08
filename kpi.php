@@ -1,13 +1,12 @@
 <?php
 
 session_start();
-
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirKPI();
 
 ob_start();
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 ob_end_clean();
 
 
@@ -1787,7 +1786,7 @@ body {
         <div class="logo-contenedor">
 
             <img
-                src="img/administracion.png"
+                src="assets/img/administracion.png"
                 alt="Sistema KPI"
                 class="logo-kpi"
             >
@@ -1831,7 +1830,7 @@ body {
         >
 
             <img
-                src="img/apagar.png"
+                src="assets/img/apagar.png"
                 alt="Cerrar sesión"
                 class="icono-salir"
             >
@@ -1936,7 +1935,7 @@ body {
     >
 
         <img
-            src="img/cronografo.png"
+            src="assets/img/cronografo.png"
             alt="Tiempos generados"
             class="icono-menu-kpi"
         >
@@ -1963,7 +1962,7 @@ body {
     >
 
         <img
-            src="img/kpi.png"
+            src="assets/img/kpi.png"
             alt="KPI por ingeniero"
             class="icono-menu-kpi"
         >
@@ -1990,7 +1989,7 @@ body {
     >
 
         <img
-            src="img/historial-de-pedidos.png"
+            src="assets/img/historial-de-pedidos.png"
             alt="Historial de tickets"
             class="icono-menu-kpi"
         >
@@ -2044,7 +2043,7 @@ body {
         <div class="card-tiempo">
 
             <img
-                src="img/hora.png"
+                src="assets/img/hora.png"
                 class="icono-kpi"
                 alt="Tiempo de respuesta"
             >
@@ -2068,7 +2067,7 @@ body {
         <div class="card-tiempo">
 
             <img
-                src="img/hora.png"
+                src="assets/img/hora.png"
                 class="icono-kpi"
                 alt="Tiempo de solución"
             >
@@ -2092,7 +2091,7 @@ body {
         <div class="card-tiempo">
 
             <img
-                src="img/hora.png"
+                src="assets/img/hora.png"
                 class="icono-kpi"
                 alt="Tiempo de espera"
             >
@@ -2171,7 +2170,7 @@ body {
 
 
                     <img
-                        src="img/empresario.png"
+                        src="assets/img/empresario.png"
                         class="icono-kpi"
                         alt="Ingeniero"
                     >

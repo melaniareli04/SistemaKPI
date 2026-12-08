@@ -1,11 +1,11 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/includes/auth.php";
 
 requerirAccesoOperativo();
 
-require_once "conexion.php";
+require_once __DIR__ . "/includes/conexion.php";
 
 $paginaRegreso =
     $_SESSION["rol"] === "Administrador"
@@ -774,7 +774,7 @@ try {
     <div class="encabezado-principal">
 
         <img
-            src="img/boleto.png"
+            src="assets/img/boleto.png"
             alt="Tickets"
             class="logo"
         >
@@ -804,7 +804,7 @@ try {
         >
 
             <img
-                src="img/apagar.png"
+                src="assets/img/apagar.png"
                 alt="Cerrar sesión"
             >
 
@@ -830,7 +830,7 @@ try {
             <div class="titulo-panel">
 
                 <img
-                    src="img/boleto.png"
+                    src="assets/img/boleto.png"
                     alt="Consulta de tickets"
                 >
 
@@ -1075,7 +1075,7 @@ try {
                                     >
 
                                         <img
-                                            src="img/ojo.png"
+                                            src="assets/img/ojo.png"
                                             alt=""
                                         >
 
