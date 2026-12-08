@@ -2152,149 +2152,121 @@ if ($promedioSegundos !== null) {
 ========================================================= -->
 
 <script>
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    const estado =
-        document.getElementById(
-            "estadoSincronizacion"
-        );
+    const estado = document.getElementById("estadoSincronizacion");
+    const clave = "ultimaSincronizacionKPI";
+    const intervalo = 5 * 60 * 1000;
 
+    let sincronizando = false;
 
-    /* ---------------------------------------------------------
-       Mensaje inicial
-    --------------------------------------------------------- */
+    function sincronizarAutomaticamente() {
 
-    estado.textContent =
-        "Verificando actualización automática...";
-
-
-    estado.style.color =
-        "#667788";
-
-
-    /* ---------------------------------------------------------
-       Solicitud a importar.php
-    --------------------------------------------------------- */
-
-    fetch("importar.php?automatico=1", {
-
-        method: "GET",
-
-        cache: "no-store",
-
-        headers: {
-
-            "Accept": "application/json"
-
+        if (document.hidden || sincronizando) {
+            return;
         }
 
-    })
+        const ultimaSincronizacion =
+            parseInt(localStorage.getItem(clave) || "0", 10);
 
+        const ahora = Date.now();
 
-    /* ---------------------------------------------------------
-       Primero obtenemos la respuesta como texto
-    --------------------------------------------------------- */
-
-    .then(function (respuesta) {
-
-        if (!respuesta.ok) {
-
-            throw new Error(
-                "Error HTTP " + respuesta.status
-            );
-
-        }
-
-        return respuesta.text();
-
-    })
-
-
-    /* ---------------------------------------------------------
-       Procesamos la respuesta
-    --------------------------------------------------------- */
-
-    .then(function (texto) {
-
-        let datos;
-
-
-        try {
-
-            datos = JSON.parse(texto);
-
-        } catch (error) {
-
-            console.error(
-                "Respuesta recibida de importar.php:",
-                texto
-            );
-
-
-            throw new Error(
-                "importar.php no devolvió una respuesta JSON válida."
-            );
-
-        }
-
-
-        /* -----------------------------------------------------
-           Actualización correcta
-        ----------------------------------------------------- */
-
-        if (datos.ok === true) {
+        if (ahora - ultimaSincronizacion < intervalo) {
 
             estado.textContent =
-                datos.mensaje ||
-                "Información sincronizada automáticamente.";
+                "La información está actualizada.";
 
-            estado.style.color =
-                "#075DA6";
+            estado.style.color = "#247A3B";
 
+            return;
         }
 
-
-        /* -----------------------------------------------------
-           El archivo respondió pero indicó error
-        ----------------------------------------------------- */
-
-        else {
-
-            estado.textContent =
-                datos.mensaje ||
-                "No se pudo realizar la actualización automática.";
-
-            estado.style.color =
-                "#D32F2F";
-
-        }
-
-    })
-
-
-    /* ---------------------------------------------------------
-       Error
-    --------------------------------------------------------- */
-
-    .catch(function (error) {
-
-        console.error(
-            "Error de sincronización:",
-            error
-        );
-
+        sincronizando = true;
 
         estado.textContent =
-            "No fue posible realizar la actualización automática.";
+            "Verificando actualización automática...";
 
-        estado.style.color =
-            "#D32F2F";
+        estado.style.color = "#667788";
 
-    });
+        fetch("importar.php?automatico=1", {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        })
 
+        .then(function (respuesta) {
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    "Error HTTP " + respuesta.status
+                );
+            }
+
+            return respuesta.json();
+        })
+
+        .then(function (datos) {
+
+            if (datos.ok === true) {
+
+                localStorage.setItem(
+                    clave,
+                    Date.now().toString()
+                );
+
+                estado.textContent =
+                    datos.mensaje ||
+                    "Información sincronizada automáticamente.";
+
+                estado.style.color = "#075DA6";
+
+            } else {
+
+                estado.textContent =
+                    datos.mensaje ||
+                    "No se pudo realizar la actualización automática.";
+
+                estado.style.color = "#D32F2F";
+            }
+        })
+
+        .catch(function (error) {
+
+            console.error(
+                "Error de sincronización:",
+                error
+            );
+
+            estado.textContent =
+                "No fue posible realizar la actualización automática.";
+
+            estado.style.color = "#D32F2F";
+        })
+
+        .finally(function () {
+
+            sincronizando = false;
+        });
+    }
+
+    sincronizarAutomaticamente();
+
+    setInterval(function () {
+        sincronizarAutomaticamente();
+    }, intervalo);
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (!document.hidden) {
+                sincronizarAutomaticamente();
+            }
+        }
+    );
 });
-
 </script>
 
 

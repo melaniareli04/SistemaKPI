@@ -1663,122 +1663,152 @@ document.addEventListener(
             );
 
         const clave =
-            "sincronizacionIngeniero";
+            "ultimaSincronizacionKPI";
 
-        if (
-            sessionStorage.getItem(
-                clave
-            ) === "1"
-        ) {
+        const intervalo =
+            5 * 60 * 1000;
 
-            sessionStorage.removeItem(
-                clave
-            );
+        let sincronizando = false;
+
+        function sincronizarAutomaticamente() {
+
+            if (
+                document.hidden ||
+                sincronizando
+            ) {
+                return;
+            }
+
+            const ultimaSincronizacion =
+                parseInt(
+                    localStorage.getItem(clave) || "0",
+                    10
+                );
+
+            const ahora = Date.now();
+
+            if (
+                ahora - ultimaSincronizacion <
+                intervalo
+            ) {
+
+                estado.textContent =
+                    "La información está actualizada.";
+
+                estado.style.color =
+                    "#247A3B";
+
+                return;
+            }
+
+            sincronizando = true;
 
             estado.textContent =
-                "Información sincronizada correctamente.";
+                "Verificando actualización automática...";
 
             estado.style.color =
-                "#247A3B";
+                "#667788";
 
-            return;
-        }
-
-
-        sessionStorage.setItem(
-            clave,
-            "1"
-        );
-
-        fetch(
-            "importar.php?automatico=1",
-            {
-                method: "GET",
-                cache: "no-store"
-            }
-        )
-
-        .then(
-            function (respuesta) {
-
-                if (!respuesta.ok) {
-
-                    throw new Error(
-                        "Error HTTP: " +
-                        respuesta.status
-                    );
-
+            fetch(
+                "importar.php?automatico=1",
+                {
+                    method: "GET",
+                    cache: "no-store",
+                    headers: {
+                        "Accept": "application/json"
+                    }
                 }
+            )
 
-                return respuesta.json();
+            .then(
+                function (respuesta) {
 
-            }
-        )
+                    if (!respuesta.ok) {
 
-        .then(
-            function (datos) {
+                        throw new Error(
+                            "Error HTTP: " +
+                            respuesta.status
+                        );
+                    }
 
-                if (datos.ok) {
+                    return respuesta.json();
+                }
+            )
+
+            .then(
+                function (datos) {
+
+                    if (datos.ok === true) {
+
+                        localStorage.setItem(
+                            clave,
+                            Date.now().toString()
+                        );
+
+                        estado.textContent =
+                            datos.mensaje ||
+                            "Información sincronizada automáticamente.";
+
+                        estado.style.color =
+                            "#075DA6";
+
+                    }
+                    else {
+
+                        estado.textContent =
+                            datos.mensaje ||
+                            "No se pudo realizar la sincronización automática.";
+
+                        estado.style.color =
+                            "#D32F2F";
+                    }
+                }
+            )
+
+            .catch(
+                function (error) {
+
+                    console.error(
+                        "Error de sincronización:",
+                        error
+                    );
 
                     estado.textContent =
-                        "Información sincronizada. Actualizando tickets...";
-
-                    estado.style.color =
-                        "#075DA6";
-
-
-                    setTimeout(
-                        function () {
-
-                            location.reload();
-
-                        },
-                        500
-                    );
-
-                }
-                else {
-
-                    sessionStorage.removeItem(
-                        clave
-                    );
-
-                    estado.textContent =
-                        datos.mensaje ||
-                        "No se pudo realizar la sincronización automática.";
+                        "No fue posible realizar la sincronización automática.";
 
                     estado.style.color =
                         "#D32F2F";
-
                 }
+            )
 
-            }
-        )
+            .finally(
+                function () {
 
-        .catch(
-            function (error) {
+                    sincronizando = false;
+                }
+            );
+        }
 
-                console.error(
-                    "Error en la sincronización automática:",
-                    error
-                );
+        sincronizarAutomaticamente();
 
-                sessionStorage.removeItem(
-                    clave
-                );
-
-                estado.textContent =
-                    "No fue posible realizar la sincronización automática.";
-
-                estado.style.color =
-                    "#D32F2F";
-
-            }
+        setInterval(
+            function () {
+                sincronizarAutomaticamente();
+            },
+            intervalo
         );
 
+        document.addEventListener(
+            "visibilitychange",
+            function () {
+
+                if (!document.hidden) {
+                    sincronizarAutomaticamente();
+                }
+            }
+        );
     }
 );
-
 </script>
 
 </body>
