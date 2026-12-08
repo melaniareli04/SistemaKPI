@@ -35,6 +35,11 @@ if (!$accesoValido) {
 }
 require_once "conexion.php";
 
+$paginaRegreso =
+    $_SESSION["rol"] === "Administrador"
+        ? "admin.php"
+        : "ingeniero.php";
+
 $sql = "
     SELECT
         t.IdTicket,
@@ -891,7 +896,7 @@ try {
 
 
                 <a
-                    href="javascript:history.back()"
+                    href="<?= htmlspecialchars($paginaRegreso) ?>"
                     class="boton-regresar"
                 >
 
