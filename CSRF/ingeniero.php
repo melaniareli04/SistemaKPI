@@ -383,7 +383,7 @@ function mostrarEstado($ticket)
     }
 
     if ($estado === 1) {
-        return "Ticket atendiÃ©ndose";
+        return "Ticket atendiÃƒÆ’Ã‚Â©ndose";
     }
 
     if ($estado === 2) {
@@ -430,7 +430,7 @@ function claseEstado($ticket)
     >
 
     <title>
-        GestiÃ³n de Tickets | Sistema KPI
+        GestiÃƒÆ’Ã‚Â³n de Tickets | Sistema KPI
     </title>
 
     <style>
@@ -600,7 +600,7 @@ header p{
 }
 
 #estadoSincronizacion:before{
-    content:"â†»";
+    content:"ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»";
     font-size:17px;
     font-weight:bold;
 }
@@ -778,7 +778,7 @@ header p{
 }
 
 .icono-busqueda:before{
-    content:"âŒ•";
+    content:"ÃƒÂ¢Ã…â€™Ã¢â‚¬Â¢";
 }
 
 .selector-estado{
@@ -1065,7 +1065,7 @@ tbody tr:hover{
 
             <img
                 src="assets/img/administracion.png"
-                alt="AdministraciÃ³n"
+                alt="AdministraciÃƒÆ’Ã‚Â³n"
             >
 
         </div>
@@ -1073,11 +1073,11 @@ tbody tr:hover{
         <div class="encabezado-info">
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de GestiÃƒÆ’Ã‚Â³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
+                Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPI's
                 |
                 <span class="nombre-ingeniero">
                     <?= htmlspecialchars(
@@ -1100,7 +1100,7 @@ tbody tr:hover{
             alt="Salir"
         >
 
-        Cerrar sesiÃ³n
+        Cerrar sesiÃƒÆ’Ã‚Â³n
 
     </a>
 
@@ -1109,7 +1109,7 @@ tbody tr:hover{
 <div class="contenedor">
 
     <div id="estadoSincronizacion">
-        InformaciÃ³n del sistema lista.
+        InformaciÃƒÆ’Ã‚Â³n del sistema lista.
     </div>
 
     <!-- TARJETAS -->
@@ -1145,7 +1145,7 @@ tbody tr:hover{
         <div class="tarjeta">
 
             <h3>
-                Tiempo promedio de soluciÃ³n
+                Tiempo promedio de soluciÃƒÆ’Ã‚Â³n
             </h3>
 
             <div class="numero">
@@ -1250,7 +1250,7 @@ tbody tr:hover{
                     </th>
 
                     <th>
-                        Ãrea
+                        ÃƒÆ’Ã‚Ârea
                     </th>
 
                     <th>
@@ -1270,11 +1270,11 @@ tbody tr:hover{
                     </th>
 
                     <th>
-                        Fecha de creaciÃ³n
+                        Fecha de creaciÃƒÆ’Ã‚Â³n
                     </th>
 
                     <th>
-                        AcciÃ³n
+                        AcciÃƒÆ’Ã‚Â³n
                     </th>
 
                 </tr>
@@ -1360,7 +1360,7 @@ tbody tr:hover{
 
                                 <?= htmlspecialchars(
                                     $ticket["Area"]
-                                    ?? "Sin Ã¡rea"
+                                    ?? "Sin ÃƒÆ’Ã‚Â¡rea"
                                 ) ?>
 
                             </td>
@@ -1456,7 +1456,7 @@ tbody tr:hover{
                                         $ticket["NumeroTicket"]
                                     ) ?>"
                                 >
-                                    Gestionar&nbsp; â†’
+                                    Gestionar&nbsp; ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢
                                 </a>
 
                             </td>
@@ -1478,7 +1478,7 @@ tbody tr:hover{
                         class="sin-resultados"
                     >
                         No se encontraron tickets que
-                        coincidan con la bÃºsqueda.
+                        coincidan con la bÃƒÆ’Ã‚Âºsqueda.
                     </td>
 
                 </tr>
@@ -1492,317 +1492,9 @@ tbody tr:hover{
 </div>
 
 
-<script>
+<script src="../assets/js/app.js"></script>
 
-// FILTROS DE TICKET
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        const buscador =
-            document.getElementById(
-                "buscarUsuario"
-            );
-
-        const selectorEstado =
-            document.getElementById(
-                "selectorEstado"
-            );
-
-        const filas =
-            document.querySelectorAll(
-                ".fila-ticket"
-            );
-
-        const filaSinResultados =
-            document.getElementById(
-                "filaSinResultados"
-            );
-
-
-        function filtrarTickets() {
-
-            const textoBusqueda =
-                buscador.value
-                    .trim()
-                    .toLowerCase();
-
-            const estadoSeleccionado =
-                selectorEstado.value;
-
-            let encontrados = 0;
-
-
-            filas.forEach(
-                function (fila) {
-
-                    const nombre =
-                        fila.dataset.nombre ||
-                        "";
-
-                    const estado =
-                        parseInt(
-                            fila.dataset.estado,
-                            10
-                        );
-
-
-                    const coincideNombre =
-                        textoBusqueda === "" ||
-                        nombre.startsWith(
-                            textoBusqueda
-                        );
-
-
-                    let coincideEstado =
-                        false;
-
-
-                    if (
-                        estadoSeleccionado ===
-                        "todos"
-                    ) {
-
-                        coincideEstado =
-                            estado === 1 ||
-                            estado === 2 ||
-                            estado === 3;
-
-                    }
-                    else if (
-                        estadoSeleccionado ===
-                        "abiertos"
-                    ) {
-
-                        coincideEstado =
-                            estado === 1 ||
-                            estado === 3;
-
-                    }
-                    else if (
-                        estadoSeleccionado ===
-                        "cerrados"
-                    ) {
-
-                        coincideEstado =
-                            estado === 2;
-
-                    }
-
-
-                    if (
-                        coincideNombre &&
-                        coincideEstado
-                    ) {
-
-                        fila.style.display = "";
-
-                        encontrados++;
-
-                    }
-                    else {
-
-                        fila.style.display =
-                            "none";
-
-                    }
-
-                }
-            );
-
-
-            if (encontrados === 0) {
-
-                filaSinResultados.style.display =
-                    "";
-
-            }
-            else {
-
-                filaSinResultados.style.display =
-                    "none";
-
-            }
-
-        }
-
-
-        buscador.addEventListener(
-            "input",
-            filtrarTickets
-        );
-
-        selectorEstado.addEventListener(
-            "change",
-            filtrarTickets
-        );
-
-        filtrarTickets();
-
-    }
-);
-
-
-// SINCRONIZACION AUTOMATICA
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        const estado =
-            document.getElementById(
-                "estadoSincronizacion"
-            );
-
-        const clave =
-            "ultimaSincronizacionKPI";
-
-        const intervalo =
-            5 * 60 * 1000;
-
-        let sincronizando = false;
-
-        function sincronizarAutomaticamente() {
-
-            if (
-                document.hidden ||
-                sincronizando
-            ) {
-                return;
-            }
-
-            const ultimaSincronizacion =
-                parseInt(
-                    localStorage.getItem(clave) || "0",
-                    10
-                );
-
-            const ahora = Date.now();
-
-            if (
-                ahora - ultimaSincronizacion <
-                intervalo
-            ) {
-
-                estado.textContent =
-                    "La informaciÃ³n estÃ¡ actualizada.";
-
-                estado.style.color =
-                    "#247A3B";
-
-                return;
-            }
-
-            sincronizando = true;
-
-            estado.textContent =
-                "Verificando actualizaciÃ³n automÃ¡tica...";
-
-            estado.style.color =
-                "#667788";
-
-            fetch(
-                "importar.php?automatico=1",
-                {
-                    method: "GET",
-                    cache: "no-store",
-                    headers: {
-                        "Accept": "application/json"
-                    }
-                }
-            )
-
-            .then(
-                function (respuesta) {
-
-                    if (!respuesta.ok) {
-
-                        throw new Error(
-                            "Error HTTP: " +
-                            respuesta.status
-                        );
-                    }
-
-                    return respuesta.json();
-                }
-            )
-
-            .then(
-                function (datos) {
-
-                    if (datos.ok === true) {
-
-                        localStorage.setItem(
-                            clave,
-                            Date.now().toString()
-                        );
-
-                        estado.textContent =
-                            datos.mensaje ||
-                            "InformaciÃ³n sincronizada automÃ¡ticamente.";
-
-                        estado.style.color =
-                            "#075DA6";
-
-                    }
-                    else {
-
-                        estado.textContent =
-                            datos.mensaje ||
-                            "No se pudo realizar la sincronizaciÃ³n automÃ¡tica.";
-
-                        estado.style.color =
-                            "#D32F2F";
-                    }
-                }
-            )
-
-            .catch(
-                function (error) {
-
-                    console.error(
-                        "Error de sincronizaciÃ³n:",
-                        error
-                    );
-
-                    estado.textContent =
-                        "No fue posible realizar la sincronizaciÃ³n automÃ¡tica.";
-
-                    estado.style.color =
-                        "#D32F2F";
-                }
-            )
-
-            .finally(
-                function () {
-
-                    sincronizando = false;
-                }
-            );
-        }
-
-        sincronizarAutomaticamente();
-
-        setInterval(
-            function () {
-                sincronizarAutomaticamente();
-            },
-            intervalo
-        );
-
-        document.addEventListener(
-            "visibilitychange",
-            function () {
-
-                if (!document.hidden) {
-                    sincronizarAutomaticamente();
-                }
-            }
-        );
-    }
-);
-</script>
 
 </body>
 

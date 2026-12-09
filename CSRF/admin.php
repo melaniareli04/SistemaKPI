@@ -62,7 +62,7 @@ $ticketsCerrados = (int)$stmtCerrados->fetchColumn();
 
 
 /* =========================================================
-   KPI PROMEDIO DE TIEMPO DE SOLUCIÓN
+   KPI PROMEDIO DE TIEMPO DE SOLUCIÃ“N
 ========================================================= */
 
 $sqlPromedio = "
@@ -305,7 +305,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           ICONO DE ADMINISTRACIÓN
+           ICONO DE ADMINISTRACIÃ“N
         ===================================================== */
 
         .icono-administracion {
@@ -371,7 +371,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           TÍTULO DEL ENCABEZADO
+           TÃTULO DEL ENCABEZADO
         ===================================================== */
 
         .titulo-header {
@@ -442,7 +442,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           BOTÓN CERRAR SESIÓN
+           BOTÃ“N CERRAR SESIÃ“N
         ===================================================== */
 
         .btn-salir {
@@ -606,7 +606,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           TÍTULOS DE SECCIÓN
+           TÃTULOS DE SECCIÃ“N
         ===================================================== */
 
         .titulo-seccion {
@@ -824,7 +824,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           BOTONES / MÓDULOS
+           BOTONES / MÃ“DULOS
         ===================================================== */
 
         .botones {
@@ -941,7 +941,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           CONTENIDO DEL MÓDULO
+           CONTENIDO DEL MÃ“DULO
         ===================================================== */
 
         .contenido-modulo {
@@ -986,7 +986,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           ICONOS DE LOS MÓDULOS
+           ICONOS DE LOS MÃ“DULOS
         ===================================================== */
 
         .icono-modulo {
@@ -1068,7 +1068,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           ACTUALIZACIÓN
+           ACTUALIZACIÃ“N
         ===================================================== */
 
         .actualizar {
@@ -1184,7 +1184,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           BOTÓN ACTUALIZAR
+           BOTÃ“N ACTUALIZAR
         ===================================================== */
 
         .boton-actualizar {
@@ -1253,7 +1253,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           ESTADO DE SINCRONIZACIÓN
+           ESTADO DE SINCRONIZACIÃ“N
         ===================================================== */
 
         #estadoSincronizacion {
@@ -1276,7 +1276,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           PEQUEÑO DETALLE VISUAL PARA EL KPI
+           PEQUEÃ‘O DETALLE VISUAL PARA EL KPI
         ===================================================== */
 
         .kpi:nth-child(1) {
@@ -1339,7 +1339,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           TABLET PEQUEÑA
+           TABLET PEQUEÃ‘A
         ===================================================== */
 
         @media (max-width: 800px) {
@@ -1566,7 +1566,7 @@ if ($promedioSegundos !== null) {
 
 
         /* =====================================================
-           CELULAR PEQUEÑO
+           CELULAR PEQUEÃ‘O
         ===================================================== */
 
         @media (max-width: 480px) {
@@ -1727,24 +1727,24 @@ if ($promedioSegundos !== null) {
     <div class="encabezado-izquierdo">
 
 
-        <!-- ICONO DE ADMINISTRACIÓN -->
+        <!-- ICONO DE ADMINISTRACIÃ“N -->
 
         <div class="icono-administracion">
 
             <img
                 src="assets/img/administracion.png"
-                alt="Administración"
+                alt="AdministraciÃ³n"
             >
 
         </div>
 
 
-        <!-- TÍTULO -->
+        <!-- TÃTULO -->
 
         <div class="titulo-header">
 
             <h1>
-                Gestión de Solicitudes
+                GestiÃ³n de Solicitudes
             </h1>
 
             <p>
@@ -1759,7 +1759,7 @@ if ($promedioSegundos !== null) {
     </div>
 
 
-    <!-- BOTÓN DE SALIR -->
+    <!-- BOTÃ“N DE SALIR -->
 
     <div class="usuario-header">
 
@@ -1770,10 +1770,10 @@ if ($promedioSegundos !== null) {
 
             <img
                 src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                alt="Cerrar sesiÃ³n"
             >
 
-            Cerrar Sesión
+            Cerrar SesiÃ³n
 
         </a>
 
@@ -1800,7 +1800,7 @@ if ($promedioSegundos !== null) {
         </h2>
 
         <p>
-            Administra la información del sistema,
+            Administra la informaciÃ³n del sistema,
             consulta los tickets y visualiza los indicadores
             principales.
         </p>
@@ -1862,7 +1862,7 @@ if ($promedioSegundos !== null) {
         <div class="kpi kpi-tiempo">
 
             <h3>
-                Promedio de solución
+                Promedio de soluciÃ³n
             </h3>
 
             <div class="valor">
@@ -1876,13 +1876,13 @@ if ($promedioSegundos !== null) {
 
 
     <!-- =====================================================
-         GESTIÓN DEL SISTEMA
+         GESTIÃ“N DEL SISTEMA
     ====================================================== -->
 
     <div class="seccion">
 
         <h2 class="titulo-seccion">
-            Gestión del sistema
+            GestiÃ³n del sistema
         </h2>
 
         <p class="seccion-descripcion">
@@ -1894,7 +1894,7 @@ if ($promedioSegundos !== null) {
         <div class="botones">
 
 
-            <!-- GESTIÓN DE INGENIEROS -->
+            <!-- GESTIÃ“N DE INGENIEROS -->
 
             <a
                 href="../admin/gestion_ingenieros.php"
@@ -1904,7 +1904,7 @@ if ($promedioSegundos !== null) {
                 <div class="contenido-modulo">
 
                     <strong>
-                        Gestión de ingenieros
+                        GestiÃ³n de ingenieros
                     </strong>
 
                     <span>
@@ -1919,7 +1919,7 @@ if ($promedioSegundos !== null) {
 
                     <img
                         src="assets/img/empresario.png"
-                        alt="Gestión de ingenieros"
+                        alt="GestiÃ³n de ingenieros"
                     >
 
                 </div>
@@ -1927,7 +1927,7 @@ if ($promedioSegundos !== null) {
             </a>
 
 
-            <!-- GESTIÓN DE CUENTAS -->
+            <!-- GESTIÃ“N DE CUENTAS -->
 
             <a
                 href="../admin/gestion_cuentas.php"
@@ -1937,7 +1937,7 @@ if ($promedioSegundos !== null) {
                 <div class="contenido-modulo">
 
                     <strong>
-                        Gestión de cuentas
+                        GestiÃ³n de cuentas
                     </strong>
 
                     <span>
@@ -1952,7 +1952,7 @@ if ($promedioSegundos !== null) {
 
                     <img
                         src="assets/img/gestion-de-cuentas.png"
-                        alt="Gestión de cuentas"
+                        alt="GestiÃ³n de cuentas"
                     >
 
                 </div>
@@ -1974,7 +1974,7 @@ if ($promedioSegundos !== null) {
                     </strong>
 
                     <span>
-                        Consulta la información y estado
+                        Consulta la informaciÃ³n y estado
                         de las solicitudes registradas.
                     </span>
 
@@ -2010,7 +2010,7 @@ if ($promedioSegundos !== null) {
 
         <p class="seccion-descripcion">
             Consulta los reportes y las representaciones
-            gráficas de los indicadores del sistema.
+            grÃ¡ficas de los indicadores del sistema.
         </p>
 
 
@@ -2031,7 +2031,7 @@ if ($promedioSegundos !== null) {
                     </strong>
 
                     <span>
-                        Consulta información detallada de
+                        Consulta informaciÃ³n detallada de
                         los tickets y el rendimiento de los
                         ingenieros.
                     </span>
@@ -2051,7 +2051,7 @@ if ($promedioSegundos !== null) {
             </a>
 
 
-            <!-- GRÁFICAS / KPI -->
+            <!-- GRÃFICAS / KPI -->
 
             <a
                 href="../reportes/graficas.php"
@@ -2061,12 +2061,12 @@ if ($promedioSegundos !== null) {
                 <div class="contenido-modulo">
 
                     <strong>
-                        Gráficas y KPI
+                        GrÃ¡ficas y KPI
                     </strong>
 
                     <span>
                         Visualiza los indicadores del sistema
-                        mediante gráficas y estadísticas.
+                        mediante grÃ¡ficas y estadÃ­sticas.
                     </span>
 
                 </div>
@@ -2076,7 +2076,7 @@ if ($promedioSegundos !== null) {
 
                     <img
                         src="assets/img/grafico.png"
-                        alt="Gráficas y KPI"
+                        alt="GrÃ¡ficas y KPI"
                     >
 
                 </div>
@@ -2090,13 +2090,13 @@ if ($promedioSegundos !== null) {
 
 
     <!-- =====================================================
-         ACTUALIZACIÓN DE INFORMACIÓN
+         ACTUALIZACIÃ“N DE INFORMACIÃ“N
     ====================================================== -->
 
     <div class="actualizar">
 
         <h2>
-            Actualización de información
+            ActualizaciÃ³n de informaciÃ³n
         </h2>
 
         <p>
@@ -2130,7 +2130,7 @@ if ($promedioSegundos !== null) {
 
         <div id="estadoSincronizacion">
 
-            Verificando actualización automática...
+            Verificando actualizaciÃ³n automÃ¡tica...
 
         </div>
 
@@ -2140,7 +2140,7 @@ if ($promedioSegundos !== null) {
 </div>
 
 <!-- =========================================================
-     SINCRONIZACIÓN AUTOMÁTICA
+     SINCRONIZACIÃ“N AUTOMÃTICA
 ========================================================= -->
 
 <script>
@@ -2166,7 +2166,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (ahora - ultimaSincronizacion < intervalo) {
 
             estado.textContent =
-                "La información está actualizada.";
+                "La informaciÃ³n estÃ¡ actualizada.";
 
             estado.style.color = "#247A3B";
 
@@ -2176,7 +2176,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sincronizando = true;
 
         estado.textContent =
-            "Verificando actualización automática...";
+            "Verificando actualizaciÃ³n automÃ¡tica...";
 
         estado.style.color = "#667788";
 
@@ -2210,7 +2210,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 estado.textContent =
                     datos.mensaje ||
-                    "Información sincronizada automáticamente.";
+                    "InformaciÃ³n sincronizada automÃ¡ticamente.";
 
                 estado.style.color = "#075DA6";
 
@@ -2218,7 +2218,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 estado.textContent =
                     datos.mensaje ||
-                    "No se pudo realizar la actualización automática.";
+                    "No se pudo realizar la actualizaciÃ³n automÃ¡tica.";
 
                 estado.style.color = "#D32F2F";
             }
@@ -2227,12 +2227,12 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(function (error) {
 
             console.error(
-                "Error de sincronización:",
+                "Error de sincronizaciÃ³n:",
                 error
             );
 
             estado.textContent =
-                "No fue posible realizar la actualización automática.";
+                "No fue posible realizar la actualizaciÃ³n automÃ¡tica.";
 
             estado.style.color = "#D32F2F";
         })

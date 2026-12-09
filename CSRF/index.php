@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Iniciar sesiÃ³n | Sistema KPI</title>
+    <title>Iniciar sesiÃƒÂ³n | Sistema KPI</title>
 
     <style>
 
@@ -557,14 +557,14 @@
         <div>
             <h1>Sistema KPI</h1>
             <p>
-                GestiÃ³n de Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
+                GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
             </p>
         </div>
 
     </div>
     <img
         src="assets/img/logocar.png"
-        alt="Logo de Cartonera PlÃ¡stica"
+        alt="Logo de Cartonera PlÃƒÂ¡stica"
         class="logo-empresa"
     >
 
@@ -577,11 +577,11 @@
 
         <div class="texto-bienvenida">
 
-            <h2>Â¡Bienvenido!</h2>
+            <h2>Ã‚Â¡Bienvenido!</h2>
 
             <p>
-                Inicia sesiÃ³n para acceder al sistema
-                y consultar la informaciÃ³n de atenciÃ³n
+                Inicia sesiÃƒÂ³n para acceder al sistema
+                y consultar la informaciÃƒÂ³n de atenciÃƒÂ³n
                 y seguimiento de solicitudes.
             </p>
 
@@ -592,7 +592,7 @@
 
             <div class="escritorio">
 
-                <div class="planta">ðŸª´</div>
+                <div class="planta">Ã°Å¸ÂªÂ´</div>
 
                 <div class="laptop">
 
@@ -623,7 +623,7 @@
 
                 </div>
 
-                <div class="libreta">ðŸ“˜</div>
+                <div class="libreta">Ã°Å¸â€œËœ</div>
 
             </div>
 
@@ -639,7 +639,7 @@
 
     <section class="login">
 
-        <h2>Iniciar sesiÃ³n</h2>
+        <h2>Iniciar sesiÃƒÂ³n</h2>
 
         <p class="subtitulo">
             Ingresa tus credenciales para continuar
@@ -676,7 +676,7 @@
             <div class="campo">
 
                 <label for="contrasena">
-                    ContraseÃ±a
+                    ContraseÃƒÂ±a
                 </label>
 
                 <div class="entrada">
@@ -687,7 +687,7 @@
                         type="password"
                         id="contrasena"
                         name="contrasena"
-                        placeholder="Ingresa tu contraseÃ±a"
+                        placeholder="Ingresa tu contraseÃƒÂ±a"
                         autocomplete="current-password"
                         required
                     >
@@ -696,10 +696,10 @@
                         type="button"
                         class="ver-password"
                         id="verPassword"
-                        aria-label="Mostrar contraseÃ±a"
+                        aria-label="Mostrar contraseÃƒÂ±a"
                         aria-pressed="false"
                     >
-                        â—‰
+                        Ã¢â€”â€°
                     </button>
 
                 </div>
@@ -708,7 +708,7 @@
 
 
             <p class="titulo-modulo">
-                Selecciona tu mÃ³dulo:
+                Selecciona tu mÃƒÂ³dulo:
             </p>
 
 
@@ -747,7 +747,7 @@
 
 
             <button type="submit" class="boton">
-                Iniciar sesiÃ³n &nbsp; â†’
+                Iniciar sesiÃƒÂ³n &nbsp; Ã¢â€ â€™
             </button>
 
 
@@ -765,91 +765,7 @@
 </main>
 
 
-<script>
-
-    const modulos =
-        document.querySelectorAll(".modulo");
-
-    const campoRol =
-        document.getElementById("rol");
-
-    const formulario =
-        document.getElementById("formLogin");
-
-    const mensaje =
-        document.getElementById("mensaje");
-
-    modulos.forEach(function(modulo) {
-
-        modulo.addEventListener("click", function() {
-
-            modulos.forEach(function(item) {
-
-                item.classList.remove("seleccionado");
-
-                item.setAttribute(
-                    "aria-pressed",
-                    "false"
-                );
-
-            });
-            modulo.classList.add("seleccionado");
-
-            modulo.setAttribute(
-                "aria-pressed",
-                "true"
-            );
-            campoRol.value =
-                modulo.dataset.rol;
-            mensaje.textContent = "";
-
-        });
-
-    });
-
-    document
-        .getElementById("verPassword")
-        .addEventListener("click", function() {
-
-            const contrasena =
-                document.getElementById("contrasena");
-
-            const mostrar =
-                contrasena.type === "password";
-            contrasena.type =
-                mostrar ? "text" : "password";
-            this.setAttribute(
-                "aria-pressed",
-                String(mostrar)
-            );
-            this.setAttribute(
-                "aria-label",
-                mostrar
-                    ? "Ocultar contraseÃ±a"
-                    : "Mostrar contraseÃ±a"
-            );
-            this.textContent =
-                mostrar ? "â—Ž" : "â—‰";
-        });
-
-    formulario.addEventListener(
-        "submit",
-        function(event) {
-
-            if (!campoRol.value) {
-
-                event.preventDefault();
-
-                mensaje.textContent =
-                    "Selecciona el mÃ³dulo al que deseas ingresar.";
-
-                return;
-            }
-
-        }
-    );
-
-</script>
+<script src="../assets/js/app.js"></script>
 
 </body>
 </html>

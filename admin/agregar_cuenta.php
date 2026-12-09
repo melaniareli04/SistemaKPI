@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es vÃƒÂ¡lida o ha expirado."
+            "La solicitud no es vÃƒÆ’Ã‚Â¡lida o ha expirado."
         );
     }
 
@@ -120,7 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $mensaje =
-            "El rol seleccionado no es vÃƒÂ¡lido.";
+            "El rol seleccionado no es vÃƒÆ’Ã‚Â¡lido.";
 
         $tipoMensaje = "error";
 
@@ -141,7 +141,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ) {
 
             $mensaje =
-                "Selecciona un tipo de acceso vÃƒÂ¡lido.";
+                "Selecciona un tipo de acceso vÃƒÆ’Ã‚Â¡lido.";
 
             $tipoMensaje = "error";
 
@@ -303,7 +303,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             $mensaje =
-                "OcurriÃƒÂ³ un error al registrar la cuenta.";
+                "OcurriÃƒÆ’Ã‚Â³ un error al registrar la cuenta.";
 
             $tipoMensaje = "error";
         }
@@ -312,7 +312,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 /* =========================================
-   CONFIGURACIÃƒâ€œN DE SESIÃƒâ€œN
+   CONFIGURACIÃƒÆ’Ã¢â‚¬Å“N DE SESIÃƒÆ’Ã¢â‚¬Å“N
 ========================================= */
 
 $tipoUsuario = "Administrador";
@@ -514,7 +514,7 @@ $paginaRegresar = "../CSRF/admin.php";
         <h1>Sistema KPI</h1>
 
         <p>
-            GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+            GestiÃƒÆ’Ã‚Â³n de Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPI's
         </p>
 
     </div>
@@ -544,7 +544,7 @@ $paginaRegresar = "../CSRF/admin.php";
             class="salir"
             href="../CSRF/logout.php"
         >
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesiÃƒÆ’Ã‚Â³n
         </a>
 
     </div>
@@ -612,7 +612,7 @@ $paginaRegresar = "../CSRF/admin.php";
             <div class="campo">
 
                 <label for="contrasena">
-                    ContraseÃƒÂ±a
+                    ContraseÃƒÆ’Ã‚Â±a
                 </label>
 
                 <input
@@ -674,7 +674,7 @@ $paginaRegresar = "../CSRF/admin.php";
                     </option>
 
                     <option value="Gestion">
-                        GestiÃƒÂ³n
+                        GestiÃƒÆ’Ã‚Â³n
                     </option>
 
                     <option value="KPI">
@@ -760,76 +760,7 @@ $paginaRegresar = "../CSRF/admin.php";
 </main>
 
 
-<script>
-
-const rol =
-    document.getElementById("rol");
-
-const campoTipoAcceso =
-    document.getElementById("campoTipoAcceso");
-
-const tipoAcceso =
-    document.getElementById("tipoAcceso");
-
-const campoIngeniero =
-    document.getElementById("campoIngeniero");
-
-const idIngeniero =
-    document.getElementById("idIngeniero");
-
-
-function actualizarFormulario() {
-
-    if (rol.value === "Ingeniero") {
-
-        campoTipoAcceso.classList.remove("oculto");
-
-        campoIngeniero.classList.remove("oculto");
-
-        tipoAcceso.required = true;
-
-        idIngeniero.required = true;
-
-    } else if (rol.value === "Administrador") {
-
-        campoTipoAcceso.classList.add("oculto");
-
-        campoIngeniero.classList.add("oculto");
-
-        tipoAcceso.required = false;
-
-        idIngeniero.required = false;
-
-        tipoAcceso.value = "";
-
-        idIngeniero.value = "";
-
-    } else {
-
-        campoTipoAcceso.classList.add("oculto");
-
-        campoIngeniero.classList.add("oculto");
-
-        tipoAcceso.required = false;
-
-        idIngeniero.required = false;
-
-        tipoAcceso.value = "";
-
-        idIngeniero.value = "";
-    }
-}
-
-
-rol.addEventListener(
-    "change",
-    actualizarFormulario
-);
-
-
-actualizarFormulario();
-
-</script>
+<script src="../assets/js/app.js"></script>
 
 
 </body>
