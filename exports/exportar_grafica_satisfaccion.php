@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministradorOKPI();
 
-require_once __DIR__ . "/includes/conexion.php";
-require_once "vendor/autoload.php";
+require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -63,7 +63,7 @@ $spreadsheet = new Spreadsheet();
 
 $sheet = $spreadsheet->getActiveSheet();
 
-$sheet->setTitle("Satisfacción por Área");
+$sheet->setTitle("SatisfacciÃ³n por Ãrea");
 
 
 /* =========================================================
@@ -83,14 +83,14 @@ $rojo = "B42318";
 
 
 /* =========================================================
-   TÍTULO PRINCIPAL
+   TÃTULO PRINCIPAL
 ========================================================= */
 
 $sheet->mergeCells("A1:E1");
 
 $sheet->setCellValue(
     "A1",
-    "Satisfacción por Área"
+    "SatisfacciÃ³n por Ãrea"
 );
 
 $sheet->getStyle("A1:E1")->applyFromArray([
@@ -117,14 +117,14 @@ $sheet->getRowDimension(1)->setRowHeight(28);
 
 
 /* =========================================================
-   SUBTÍTULO
+   SUBTÃTULO
 ========================================================= */
 
 $sheet->mergeCells("A2:E2");
 
 $sheet->setCellValue(
     "A2",
-    "Porcentaje de tickets cerrados respecto al total de solicitudes realizadas por cada área."
+    "Porcentaje de tickets cerrados respecto al total de solicitudes realizadas por cada Ã¡rea."
 );
 
 $sheet->getStyle("A2:E2")->applyFromArray([
@@ -148,7 +148,7 @@ $sheet->getRowDimension(2)->setRowHeight(24);
    ENCABEZADOS DE TABLA
 ========================================================= */
 
-$sheet->setCellValue("A4", "Área");
+$sheet->setCellValue("A4", "Ãrea");
 $sheet->setCellValue("B4", "Cantidad de Tickets");
 $sheet->setCellValue("C4", "Tickets Cerrados");
 $sheet->setCellValue("D4", "Porcentaje");
@@ -206,7 +206,7 @@ foreach ($datos as $dato) {
 
 
     /* ---------------------------------------------
-       CÁLCULO DEL PORCENTAJE
+       CÃLCULO DEL PORCENTAJE
     --------------------------------------------- */
 
     if ($total > 0) {
@@ -224,7 +224,7 @@ foreach ($datos as $dato) {
 
 
     /* ---------------------------------------------
-       CLASIFICACIÓN
+       CLASIFICACIÃ“N
     --------------------------------------------- */
 
     if ($porcentaje > 80) {
@@ -293,7 +293,7 @@ foreach ($datos as $dato) {
 
 
     /* ---------------------------------------------
-       CENTRAR DATOS NUMÉRICOS
+       CENTRAR DATOS NUMÃ‰RICOS
     --------------------------------------------- */
 
     $sheet
@@ -380,14 +380,14 @@ foreach ($datos as $dato) {
 
 
 /* =========================================================
-   ÚLTIMA FILA
+   ÃšLTIMA FILA
 ========================================================= */
 
 $ultimaFila = $fila - 1;
 
 
 /* =========================================================
-   SATISFACCIÓN GENERAL
+   SATISFACCIÃ“N GENERAL
 ========================================================= */
 
 if ($totalSolicitudes > 0) {
@@ -477,7 +477,7 @@ $sheet->setCellValue(
 
 $sheet->setCellValue(
     "G7",
-    "Satisfacción general"
+    "SatisfacciÃ³n general"
 );
 
 $sheet->setCellValue(
@@ -653,7 +653,7 @@ $sheet
 
 
 /* =========================================================
-   ALINEACIÓN DEL ÁREA
+   ALINEACIÃ“N DEL ÃREA
 ========================================================= */
 
 $sheet
@@ -684,7 +684,7 @@ $sheet->freezePane("A5");
 
 
 /* =========================================================
-   CONFIGURACIÓN DE IMPRESIÓN
+   CONFIGURACIÃ“N DE IMPRESIÃ“N
 ========================================================= */
 
 $sheet
@@ -703,13 +703,13 @@ $sheet
 
 
 /* =========================================================
-   DATOS PARA LA GRÁFICA
+   DATOS PARA LA GRÃFICA
 ========================================================= */
 
 $categorias = [
     new DataSeriesValues(
         "String",
-        "'Satisfacción por Área'!\$A\$5:\$A\$" . $ultimaFila,
+        "'SatisfacciÃ³n por Ãrea'!\$A\$5:\$A\$" . $ultimaFila,
         null,
         count($datos)
     )
@@ -719,7 +719,7 @@ $categorias = [
 $valores = [
     new DataSeriesValues(
         "Number",
-        "'Satisfacción por Área'!\$D\$5:\$D\$" . $ultimaFila,
+        "'SatisfacciÃ³n por Ãrea'!\$D\$5:\$D\$" . $ultimaFila,
         null,
         count($datos)
     )
@@ -753,7 +753,7 @@ $dataSeries->setPlotDirection(
 
 
 /* =========================================================
-   ÁREA DE LA GRÁFICA
+   ÃREA DE LA GRÃFICA
 ========================================================= */
 
 $plotArea = new PlotArea(
@@ -776,16 +776,16 @@ $legend = new Legend(
 
 
 /* =========================================================
-   TÍTULO DE LA GRÁFICA
+   TÃTULO DE LA GRÃFICA
 ========================================================= */
 
 $tituloGrafica = new Title(
-    "Satisfacción por Área"
+    "SatisfacciÃ³n por Ãrea"
 );
 
 
 /* =========================================================
-   CREAR GRÁFICA
+   CREAR GRÃFICA
 ========================================================= */
 
 $chart = new Chart(
@@ -810,7 +810,7 @@ $chart = new Chart(
 
 
 /* =========================================================
-   POSICIÓN DE LA GRÁFICA
+   POSICIÃ“N DE LA GRÃFICA
 ========================================================= */
 
 $chart->setTopLeftPosition("J3");
@@ -819,7 +819,7 @@ $chart->setBottomRightPosition("Q20");
 
 
 /* =========================================================
-   AGREGAR GRÁFICA
+   AGREGAR GRÃFICA
 ========================================================= */
 
 $sheet->addChart($chart);

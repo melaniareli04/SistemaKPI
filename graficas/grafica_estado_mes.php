@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 ob_end_clean();
 
 $meses = [
@@ -168,8 +168,8 @@ try {
     );
 
     die(
-        "No fue posible obtener la información de la gráfica. " .
-        "Verifica la conexión con la base de datos."
+        "No fue posible obtener la informaciÃ³n de la grÃ¡fica. " .
+        "Verifica la conexiÃ³n con la base de datos."
     );
 }
 
@@ -877,7 +877,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="assets/img/mes.png"
+                src="../assets/img/mes.png"
                 alt="Administrador"
             >
 
@@ -886,11 +886,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI’s
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
             </p>
 
         </div>
@@ -925,7 +925,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="assets/img/mes.png"
+                    src="../assets/img/mes.png"
                     alt="Tickets por estado y mes"
                 >
 
@@ -942,9 +942,9 @@ body {
 
                     Analiza el comportamiento mensual de las
                     solicitudes registradas en el sistema,
-                    identificando cuántas se encuentran abiertas,
-                    en atención y cerradas. La información
-                    corresponde a los últimos 12 meses.
+                    identificando cuÃ¡ntas se encuentran abiertas,
+                    en atenciÃ³n y cerradas. La informaciÃ³n
+                    corresponde a los Ãºltimos 12 meses.
 
                 </p>
 
@@ -991,7 +991,7 @@ body {
             <div class="indicador">
 
                 <h3>
-                    Tickets en atención
+                    Tickets en atenciÃ³n
                 </h3>
 
                 <div class="valor atencion">
@@ -1027,7 +1027,7 @@ body {
             <div class="titulo-grafica-interior">
 
                 <h2>
-                    Distribución mensual de tickets
+                    DistribuciÃ³n mensual de tickets
                 </h2>
 
                 <p>
@@ -1054,21 +1054,21 @@ body {
         <div class="botones">
 
             <a
-                href="exportar_grafica_estado_mes.php"
+                href="../exports/exportar_grafica_estado_mes.php"
                 class="regresar"
             >
 
-                Descargar gráfica en Excel
+                Descargar grÃ¡fica en Excel
 
             </a>
 
 
             <a
-                href="graficas.php"
+                href="../reportes/graficas.php"
                 class="regresar"
             >
 
-                ← Regresar a las gráficas
+                â† Regresar a las grÃ¡ficas
 
             </a>
 
@@ -1126,7 +1126,7 @@ new Chart(contexto, {
             },
 
             {
-                label: "En atención",
+                label: "En atenciÃ³n",
 
                 data: datosAtencion,
 

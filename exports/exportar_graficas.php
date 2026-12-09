@@ -4,10 +4,10 @@ session_start();
 
 /*
 |--------------------------------------------------------------------------
-| VALIDACIÓN DE ACCESO
+| VALIDACIÃ“N DE ACCESO
 |--------------------------------------------------------------------------
 */
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
@@ -19,7 +19,7 @@ requerirAdministrador();
 
 ob_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 ob_end_clean();
 
@@ -29,7 +29,7 @@ ob_end_clean();
 |--------------------------------------------------------------------------
 */
 
-require_once __DIR__ . "/vendor/autoload.php";
+require_once __DIR__ . "/../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -108,7 +108,7 @@ function configurarHoja($hoja)
 
 
 /**
- * Título principal.
+ * TÃ­tulo principal.
  */
 function colocarTitulo($hoja, $rango, $texto)
 {
@@ -146,7 +146,7 @@ function colocarTitulo($hoja, $rango, $texto)
 
 
 /**
- * Subtítulo.
+ * SubtÃ­tulo.
  */
 function colocarSubtitulo($hoja, $rango, $texto)
 {
@@ -329,7 +329,7 @@ function convertirTiempo($segundos)
 
 
 /**
- * Agrega una gráfica de barras.
+ * Agrega una grÃ¡fica de barras.
  */
 function agregarGraficaBarras(
     $hoja,
@@ -396,7 +396,7 @@ function agregarGraficaBarras(
 
 
 /**
- * Agrega gráfica de columnas.
+ * Agrega grÃ¡fica de columnas.
  */
 function agregarGraficaColumnas(
     $hoja,
@@ -519,7 +519,7 @@ colocarTitulo(
 colocarSubtitulo(
     $hoja,
     "A2:E2",
-    "Distribución actual de tickets según su estado"
+    "DistribuciÃ³n actual de tickets segÃºn su estado"
 );
 
 $hoja->fromArray(
@@ -589,13 +589,13 @@ agregarGraficaColumnas(
 
 /*
 |--------------------------------------------------------------------------
-| 2. TICKETS POR ÁREA
+| 2. TICKETS POR ÃREA
 |--------------------------------------------------------------------------
 */
 
 $hoja = $spreadsheet->createSheet();
 
-$hoja->setTitle("Tickets por Área");
+$hoja->setTitle("Tickets por Ãrea");
 
 configurarHoja($hoja);
 
@@ -633,18 +633,18 @@ foreach ($datos as $fila) {
 colocarTitulo(
     $hoja,
     "A1:E1",
-    "Tickets por Área"
+    "Tickets por Ãrea"
 );
 
 colocarSubtitulo(
     $hoja,
     "A2:E2",
-    "Distribución de tickets según el área solicitante"
+    "DistribuciÃ³n de tickets segÃºn el Ã¡rea solicitante"
 );
 
 $hoja->fromArray(
     [
-        ["Área", "Cantidad de Tickets", "Porcentaje"]
+        ["Ãrea", "Cantidad de Tickets", "Porcentaje"]
     ],
     null,
     "A4"
@@ -707,9 +707,9 @@ $hoja->fromArray(
     [
         ["Resumen", "Valor"],
         ["Total de tickets", $totalArea],
-        ["Área con más tickets", $areaMayor],
-        ["Tickets del área principal", $areaMayorCantidad],
-        ["% del área principal", $porcentajeMayor]
+        ["Ãrea con mÃ¡s tickets", $areaMayor],
+        ["Tickets del Ã¡rea principal", $areaMayorCantidad],
+        ["% del Ã¡rea principal", $porcentajeMayor]
     ],
     null,
     "D4"
@@ -730,21 +730,21 @@ $hoja->getStyle("E8")
     ->setFormatCode("0.00%");
 
 $rangoCategorias =
-    "'Tickets por Área'!" .
+    "'Tickets por Ãrea'!" .
     '$A$5:$A$' .
     $ultimaFila;
 
 $rangoValores =
-    "'Tickets por Área'!" .
+    "'Tickets por Ãrea'!" .
     '$B$5:$B$' .
     $ultimaFila;
 
 agregarGraficaBarras(
     $hoja,
-    "Tickets por Área",
+    "Tickets por Ãrea",
     $rangoCategorias,
     $rangoValores,
-    "'Tickets por Área'!" . '$B$4'
+    "'Tickets por Ãrea'!" . '$B$4'
 );
 
 
@@ -802,7 +802,7 @@ colocarTitulo(
 colocarSubtitulo(
     $hoja,
     "A2:E2",
-    "Distribución de tickets según el problema registrado"
+    "DistribuciÃ³n de tickets segÃºn el problema registrado"
 );
 
 $hoja->fromArray(
@@ -870,7 +870,7 @@ $hoja->fromArray(
     [
         ["Resumen", "Valor"],
         ["Total de tickets", $totalProblemas],
-        ["Problema más recurrente", $problemaMayor],
+        ["Problema mÃ¡s recurrente", $problemaMayor],
         ["Tickets del problema principal", $problemaMayorCantidad],
         ["% del problema principal", $porcentajeMayor]
     ],
@@ -1039,7 +1039,7 @@ $hoja->fromArray(
     [
         ["Resumen", "Valor"],
         ["Total de tickets cerrados", $totalCerrados],
-        ["Ingeniero con más tickets", $ingenieroMayor],
+        ["Ingeniero con mÃ¡s tickets", $ingenieroMayor],
         ["Tickets del ingeniero principal", $ingenieroMayorCantidad],
         ["% del ingeniero principal", $porcentajeMayor]
     ],
@@ -1220,7 +1220,7 @@ colocarTitulo(
 colocarSubtitulo(
     $hoja,
     "A2:E2",
-    "Cantidad de tickets recibidos durante los últimos 12 meses"
+    "Cantidad de tickets recibidos durante los Ãºltimos 12 meses"
 );
 
 $hoja->fromArray(
@@ -1267,7 +1267,7 @@ $hoja->fromArray(
     [
         ["Resumen", "Valor"],
         ["Total de tickets", $totalPeriodo],
-        ["Mes con más tickets", $mesMayor],
+        ["Mes con mÃ¡s tickets", $mesMayor],
         ["Tickets del mes principal", $mesMayorCantidad]
     ],
     null,
@@ -1316,7 +1316,7 @@ configurarHoja($hoja);
 
 /*
 |--------------------------------------------------------------------------
-| CORRECCIÓN T-06
+| CORRECCIÃ“N T-06
 | Convertir los valores TIME a segundos antes de calcular AVG().
 |--------------------------------------------------------------------------
 */
@@ -1382,13 +1382,13 @@ $registrosSolucion =
 colocarTitulo(
     $hoja,
     "A1:E1",
-    "Tiempo Promedio de Respuesta y Solución"
+    "Tiempo Promedio de Respuesta y SoluciÃ³n"
 );
 
 colocarSubtitulo(
     $hoja,
     "A2:E2",
-    "Comparación de los tiempos promedio registrados en la base de datos"
+    "ComparaciÃ³n de los tiempos promedio registrados en la base de datos"
 );
 
 $hoja->fromArray(
@@ -1418,7 +1418,7 @@ $hoja->fromArray(
             )
         ],
         [
-            "Solución",
+            "SoluciÃ³n",
             $promedioSolucion,
             convertirTiempo(
                 $promedioSolucion
@@ -1446,7 +1446,7 @@ $hoja->fromArray(
             $registrosRespuesta
         ],
         [
-            "Registros de solución",
+            "Registros de soluciÃ³n",
             $registrosSolucion
         ],
         [
@@ -1456,7 +1456,7 @@ $hoja->fromArray(
             )
         ],
         [
-            "Promedio solución",
+            "Promedio soluciÃ³n",
             convertirTiempo(
                 $promedioSolucion
             )
@@ -1478,7 +1478,7 @@ estiloResumen(
 
 agregarGraficaColumnas(
     $hoja,
-    "Tiempo Promedio de Respuesta y Solución",
+    "Tiempo Promedio de Respuesta y SoluciÃ³n",
     "'Tiempos promedio'!" . '$A$5:$A$6',
     "'Tiempos promedio'!" . '$B$5:$B$6'
 );
@@ -1668,7 +1668,7 @@ colocarTitulo(
 colocarSubtitulo(
     $hoja,
     "A2:D2",
-    "Distribución mensual de tickets según su estado durante los últimos 12 meses"
+    "DistribuciÃ³n mensual de tickets segÃºn su estado durante los Ãºltimos 12 meses"
 );
 
 $hoja->fromArray(
@@ -1676,7 +1676,7 @@ $hoja->fromArray(
         [
             "Mes",
             "Abiertos",
-            "En atención",
+            "En atenciÃ³n",
             "Cerrados"
         ]
     ],
@@ -1724,7 +1724,7 @@ $hoja->fromArray(
             $totalAbiertos
         ],
         [
-            "Total en atención",
+            "Total en atenciÃ³n",
             $totalAtencion
         ],
         [
@@ -1749,7 +1749,7 @@ estiloResumen(
 
 /*
 |--------------------------------------------------------------------------
-| GRÁFICA APILADA ESTADO / MES
+| GRÃFICA APILADA ESTADO / MES
 |--------------------------------------------------------------------------
 */
 
@@ -1874,20 +1874,20 @@ $chart->setBottomRightPosition(
 $hoja->addChart($chart);
 /*
 |--------------------------------------------------------------------------
-| 8. SATISFACCIÓN POR ÁREA
+| 8. SATISFACCIÃ“N POR ÃREA
 |--------------------------------------------------------------------------
 */
 
 $hoja = $spreadsheet->createSheet();
 
-$hoja->setTitle("Satisfacción por Área");
+$hoja->setTitle("SatisfacciÃ³n por Ãrea");
 
 configurarHoja($hoja);
 
 
 /*
 |--------------------------------------------------------------------------
-| OBTENER DATOS DE SATISFACCIÓN
+| OBTENER DATOS DE SATISFACCIÃ“N
 |--------------------------------------------------------------------------
 | Se utiliza la misma consulta de
 | exportar_grafica_satisfaccion.php
@@ -1948,20 +1948,20 @@ foreach ($datosSatisfaccion as $dato) {
 
 /*
 |--------------------------------------------------------------------------
-| TÍTULO
+| TÃTULO
 |--------------------------------------------------------------------------
 */
 
 colocarTitulo(
     $hoja,
     "A1:E1",
-    "Satisfacción por Área"
+    "SatisfacciÃ³n por Ãrea"
 );
 
 colocarSubtitulo(
     $hoja,
     "A2:E2",
-    "Porcentaje de tickets cerrados respecto al total de solicitudes realizadas por cada área."
+    "Porcentaje de tickets cerrados respecto al total de solicitudes realizadas por cada Ã¡rea."
 );
 
 
@@ -1974,7 +1974,7 @@ colocarSubtitulo(
 $hoja->fromArray(
     [
         [
-            "Área",
+            "Ãrea",
             "Cantidad de Tickets",
             "Tickets Cerrados",
             "Porcentaje",
@@ -2030,7 +2030,7 @@ foreach ($datosSatisfaccion as $dato) {
 
     /*
     |--------------------------------------------------------------------------
-    | CLASIFICACIÓN
+    | CLASIFICACIÃ“N
     |--------------------------------------------------------------------------
     */
 
@@ -2191,7 +2191,7 @@ foreach ($datosSatisfaccion as $dato) {
 
 /*
 |--------------------------------------------------------------------------
-| ÚLTIMA FILA
+| ÃšLTIMA FILA
 |--------------------------------------------------------------------------
 */
 
@@ -2201,7 +2201,7 @@ $ultimaFilaSatisfaccion =
 
 /*
 |--------------------------------------------------------------------------
-| SATISFACCIÓN GENERAL
+| SATISFACCIÃ“N GENERAL
 |--------------------------------------------------------------------------
 */
 
@@ -2257,7 +2257,7 @@ $hoja->fromArray(
         ],
 
         [
-            "Satisfacción general",
+            "SatisfacciÃ³n general",
             $porcentajeGeneral
         ],
 
@@ -2402,14 +2402,14 @@ $hoja
 
 /*
 |--------------------------------------------------------------------------
-| GRÁFICA DE SATISFACCIÓN POR ÁREA
+| GRÃFICA DE SATISFACCIÃ“N POR ÃREA
 |--------------------------------------------------------------------------
 */
 
 $categoriasSatisfaccion = [
     new DataSeriesValues(
         "String",
-        "'Satisfacción por Área'!" .
+        "'SatisfacciÃ³n por Ãrea'!" .
         '$A$5:$A$' .
         $ultimaFilaSatisfaccion,
         null,
@@ -2420,7 +2420,7 @@ $categoriasSatisfaccion = [
 $valoresSatisfaccion = [
     new DataSeriesValues(
         "Number",
-        "'Satisfacción por Área'!" .
+        "'SatisfacciÃ³n por Ãrea'!" .
         '$D$5:$D$' .
         $ultimaFilaSatisfaccion,
         null,
@@ -2472,7 +2472,7 @@ $chartSatisfaccion =
     new Chart(
         "graficaSatisfaccion",
         new Title(
-            "Satisfacción por Área"
+            "SatisfacciÃ³n por Ãrea"
         ),
         $legendSatisfaccion,
         $plotAreaSatisfaccion
@@ -2598,4 +2598,3 @@ $writer->save(
 
 exit;
 ?>
-

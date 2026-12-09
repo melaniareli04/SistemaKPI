@@ -2,17 +2,17 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 ob_end_clean();
 
 
 /* =====================================================
-   ACTUALIZACIÓN AJAX
+   ACTUALIZACIÃ“N AJAX
 ===================================================== */
 
 if (isset($_GET["actualizar"]) && $_GET["actualizar"] === "1") {
@@ -135,7 +135,7 @@ if ($totalTickets > 0) {
     <style>
 
         /* =====================================================
-           CONFIGURACIÓN GENERAL
+           CONFIGURACIÃ“N GENERAL
         ===================================================== */
 
         * {
@@ -331,7 +331,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CABECERA DE LA PÁGINA
+           CABECERA DE LA PÃGINA
         ===================================================== */
 
         .titulo-seccion {
@@ -496,7 +496,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÓN DESCARGAR
+           BOTÃ“N DESCARGAR
         ===================================================== */
 
         .boton-descargar {
@@ -539,7 +539,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÓN REGRESAR
+           BOTÃ“N REGRESAR
         ===================================================== */
 
         .boton-regresar {
@@ -692,7 +692,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÁFICA
+           CONTENEDOR DE GRÃFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -779,7 +779,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           GRÁFICA DE BARRAS
+           GRÃFICA DE BARRAS
         ===================================================== */
 
         .grafica {
@@ -896,7 +896,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           ACTUALIZACIÓN
+           ACTUALIZACIÃ“N
         ===================================================== */
 
         .actualizacion {
@@ -1165,7 +1165,7 @@ if ($totalTickets > 0) {
         <div class="icono-encabezado">
 
             <img
-                src="assets/img/boleto.png"
+                src="../assets/img/boleto.png"
                 alt="Tickets"
             >
 
@@ -1175,11 +1175,11 @@ if ($totalTickets > 0) {
         <div>
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI’s
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
             </p>
 
         </div>
@@ -1208,13 +1208,13 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         TÍTULO Y ACCIONES
+         TÃTULO Y ACCIONES
     ================================================== -->
 
     <div class="titulo-seccion">
 
 
-        <!-- INFORMACIÓN -->
+        <!-- INFORMACIÃ“N -->
 
         <div class="titulo-informacion">
 
@@ -1224,7 +1224,7 @@ if ($totalTickets > 0) {
             <div class="icono-titulo">
 
                 <img
-                    src="assets/img/boleto.png"
+                    src="../assets/img/boleto.png"
                     alt="Tickets por estado"
                 >
 
@@ -1259,12 +1259,12 @@ if ($totalTickets > 0) {
             <!-- DESCARGAR -->
 
             <a
-                href="exportar_grafica_tickets.php"
+                href="../exports/exportar_grafica_tickets.php"
                 class="boton-superior boton-descargar"
             >
 
                 <img
-                    src="assets/img/sobresalir (1).png"
+                    src="../assets/img/sobresalir (1).png"
                     alt=""
                     style="
                         width:21px;
@@ -1273,7 +1273,7 @@ if ($totalTickets > 0) {
                     "
                 >
 
-                Descargar gráfica
+                Descargar grÃ¡fica
 
             </a>
 
@@ -1290,11 +1290,11 @@ if ($totalTickets > 0) {
             ?>
 
                 <a
-                    href="kpi.php"
+                    href="../kpi.php"
                     class="boton-superior boton-regresar"
                 >
 
-                    ← Regresar
+                    â† Regresar
 
                 </a>
 
@@ -1303,12 +1303,12 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="graficas.php"
+                    href="../reportes/graficas.php"
                     class="boton-superior boton-regresar"
                 >
 
                     <img
-                        src="assets/img/boleto.png"
+                        src="../assets/img/boleto.png"
                         alt=""
                         style="
                             width:20px;
@@ -1317,7 +1317,7 @@ if ($totalTickets > 0) {
                         "
                     >
 
-                    Regresar a gráficas
+                    Regresar a grÃ¡ficas
 
                 </a>
 
@@ -1326,12 +1326,12 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="ingeniero.php"
+                    href="../ingeniero.php"
                     class="boton-superior boton-regresar"
                 >
 
                     <img
-                        src="assets/img/boleto.png"
+                        src="../assets/img/boleto.png"
                         alt=""
                         style="
                             width:20px;
@@ -1430,23 +1430,23 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         CONTENEDOR DE GRÁFICA
+         CONTENEDOR DE GRÃFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
 
 
-        <!-- ENCABEZADO DE LA GRÁFICA -->
+        <!-- ENCABEZADO DE LA GRÃFICA -->
 
         <div class="encabezado-grafica">
 
             <h2>
-                Distribución de tickets
+                DistribuciÃ³n de tickets
             </h2>
 
             <div class="etiqueta-grafica">
 
-                Actualización automática
+                ActualizaciÃ³n automÃ¡tica
 
             </div>
 
@@ -1454,7 +1454,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             GRÁFICA
+             GRÃFICA
         ================================================== -->
 
         <div class="grafica">
@@ -1552,7 +1552,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             ACTUALIZACIÓN
+             ACTUALIZACIÃ“N
         ================================================== -->
 
         <div class="actualizacion">
@@ -1561,7 +1561,7 @@ if ($totalTickets > 0) {
                 class="indicador-actualizacion"
             ></span>
 
-            Actualización automática cada 5 segundos
+            ActualizaciÃ³n automÃ¡tica cada 5 segundos
 
         </div>
 
@@ -1573,7 +1573,7 @@ if ($totalTickets > 0) {
 
 
 <!-- =====================================================
-     ACTUALIZACIÓN AUTOMÁTICA
+     ACTUALIZACIÃ“N AUTOMÃTICA
 ====================================================== -->
 
 <script>
@@ -1696,7 +1696,7 @@ function actualizarGrafica() {
     .catch(error => {
 
         console.error(
-            "No se pudieron actualizar las gráficas:",
+            "No se pudieron actualizar las grÃ¡ficas:",
             error
         );
 

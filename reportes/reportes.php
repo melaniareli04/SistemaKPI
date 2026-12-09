@@ -1,13 +1,13 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 if (ob_get_length()) {
     ob_clean();
@@ -42,7 +42,7 @@ if ($filtroIngeniero !== "") {
     $parametros[":ingeniero"] = $filtroIngeniero;
 }
 
-/* Área */
+/* Ãrea */
 if ($filtroArea !== "") {
 
     $where[] = "u.Area = :area";
@@ -1044,7 +1044,7 @@ function formatoTiempo($segundos)
     <div class="encabezado-principal">
 
         <img
-            src="assets/img/reporte.png"
+            src="../assets/img/reporte.png"
             alt="Reportes"
             class="logo"
         >
@@ -1052,11 +1052,11 @@ function formatoTiempo($segundos)
         <div>
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
             </p>
 
         </div>
@@ -1081,15 +1081,15 @@ function formatoTiempo($segundos)
 
         <a
             class="salir"
-            href="logout.php"
+            href="../logout.php"
         >
 
             <img
-                src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                src="../assets/img/apagar.png"
+                alt="Cerrar sesiÃ³n"
             >
 
-            Cerrar sesión
+            Cerrar sesiÃ³n
 
         </a>
 
@@ -1109,7 +1109,7 @@ function formatoTiempo($segundos)
             <div class="titulo-reporte">
 
                 <img
-                    src="assets/img/reporte.png"
+                    src="../assets/img/reporte.png"
                     alt="Reportes"
                 >
 
@@ -1120,7 +1120,7 @@ function formatoTiempo($segundos)
                     </h2>
 
                     <p>
-                        Consulta información detallada y analiza el comportamiento de los tickets.
+                        Consulta informaciÃ³n detallada y analiza el comportamiento de los tickets.
                     </p>
 
                 </div>
@@ -1128,10 +1128,10 @@ function formatoTiempo($segundos)
             </div>
 
             <a
-                href="admin.php"
+                href="../admin.php"
                 class="boton-regresar"
             >
-                ← Regresar
+                â† Regresar
             </a>
 
         </div>
@@ -1224,7 +1224,7 @@ function formatoTiempo($segundos)
                 <div class="campo">
 
                     <label for="area">
-                        Área
+                        Ãrea
                     </label>
 
                     <select
@@ -1233,7 +1233,7 @@ function formatoTiempo($segundos)
                     >
 
                         <option value="">
-                            Todas las áreas
+                            Todas las Ã¡reas
                         </option>
 
                         <?php foreach ($areas as $area): ?>
@@ -1349,10 +1349,10 @@ function formatoTiempo($segundos)
             <div class="acciones-tabla">
 
                 <a
-                    href="exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
+                    href="../exports/exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
                     class="boton boton-exportar"
                 >
-                    📊 Exportar a Excel
+                    ðŸ“Š Exportar a Excel
                 </a>
 
             </div>
@@ -1375,7 +1375,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Área
+                                Ãrea
                             </th>
 
                             <th>
@@ -1391,7 +1391,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Fecha de creación
+                                Fecha de creaciÃ³n
                             </th>
 
                             <th>
@@ -1457,7 +1457,7 @@ function formatoTiempo($segundos)
 
                                     <td>
                                         <?= htmlspecialchars(
-                                            $ticket["Solicitante"] ?? "Sin información",
+                                            $ticket["Solicitante"] ?? "Sin informaciÃ³n",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1465,7 +1465,7 @@ function formatoTiempo($segundos)
 
                                     <td>
                                         <?= htmlspecialchars(
-                                            $ticket["Area"] ?? "Sin área",
+                                            $ticket["Area"] ?? "Sin Ã¡rea",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1546,7 +1546,7 @@ function formatoTiempo($segundos)
                     </h3>
 
                     <p>
-                        Tickets cerrados y tiempo promedio de solución.
+                        Tickets cerrados y tiempo promedio de soluciÃ³n.
                     </p>
 
                 </div>
@@ -1571,7 +1571,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Tiempo promedio de solución
+                                Tiempo promedio de soluciÃ³n
                             </th>
 
                         </tr>
@@ -1589,7 +1589,7 @@ function formatoTiempo($segundos)
                                     colspan="3"
                                     style="text-align:center; padding:30px;"
                                 >
-                                    No hay información disponible.
+                                    No hay informaciÃ³n disponible.
                                 </td>
 
                             </tr>

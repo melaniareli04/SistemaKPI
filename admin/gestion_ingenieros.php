@@ -2,18 +2,18 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 $esAdministrador = true;
 
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 
 /* =========================================
-   PÁGINA DE REGRESO
+   PÃGINA DE REGRESO
 ========================================= */
 
 $paginaRegresar = "admin.php";
@@ -64,7 +64,7 @@ try {
     >
 
     <title>
-        Gestión de Ingenieros | Sistema KPI
+        GestiÃ³n de Ingenieros | Sistema KPI
     </title>
 
 
@@ -189,7 +189,7 @@ try {
 
 
         /* =========================================
-           SESIÓN
+           SESIÃ“N
         ========================================= */
 
         .sesion {
@@ -224,7 +224,7 @@ try {
 
 
         /* =========================================
-           CERRAR SESIÓN
+           CERRAR SESIÃ“N
         ========================================= */
 
         .salir {
@@ -390,7 +390,7 @@ try {
 
 
         /* =========================================
-           BOTÓN REGRESAR
+           BOTÃ“N REGRESAR
         ========================================= */
 
         .boton-regresar {
@@ -491,7 +491,7 @@ try {
 
 
         /* =========================================
-           BOTÓN AGREGAR
+           BOTÃ“N AGREGAR
         ========================================= */
 
         .boton-agregar {
@@ -778,8 +778,8 @@ try {
     <div class="encabezado-principal">
 
         <img
-            src="assets/img/discusion.png"
-            alt="Gestión"
+            src="../assets/img/discusion.png"
+            alt="GestiÃ³n"
             class="logo"
         >
 
@@ -787,11 +787,11 @@ try {
         <div>
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
             </p>
 
         </div>
@@ -799,7 +799,7 @@ try {
     </div>
 
 
-    <!-- SESIÓN -->
+    <!-- SESIÃ“N -->
 
     <div class="sesion">
 
@@ -823,15 +823,15 @@ try {
 
         <a
             class="salir"
-            href="logout.php"
+            href="../logout.php"
         >
 
             <img
-                src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                src="../assets/img/apagar.png"
+                alt="Cerrar sesiÃ³n"
             >
 
-            Cerrar sesión
+            Cerrar sesiÃ³n
 
         </a>
 
@@ -859,15 +859,15 @@ try {
             <div class="titulo-panel">
 
                 <img
-                    src="assets/img/discusion.png"
-                    alt="Gestión de ingenieros"
+                    src="../assets/img/discusion.png"
+                    alt="GestiÃ³n de ingenieros"
                 >
 
 
                 <div>
 
                     <h2>
-                        Gestión de Ingenieros
+                        GestiÃ³n de Ingenieros
                     </h2>
 
                     <p>
@@ -888,7 +888,7 @@ try {
                 class="boton-regresar"
             >
 
-                ← Regresar
+                â† Regresar
 
             </a>
 
@@ -908,7 +908,7 @@ try {
 
                 <p class="descripcion">
 
-                    En esta sección puedes consultar los ingenieros
+                    En esta secciÃ³n puedes consultar los ingenieros
                     registrados y agregar nuevos integrantes al sistema.
 
                 </p>
@@ -920,7 +920,7 @@ try {
                 >
 
                     <img
-                        src="assets/img/agregar-usuario.png"
+                        src="../assets/img/agregar-usuario.png"
                         alt=""
                     >
 
@@ -982,7 +982,7 @@ try {
                                 </th>
 
                                 <th>
-                                    Correo electrónico
+                                    Correo electrÃ³nico
                                 </th>
 
                             </tr>

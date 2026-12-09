@@ -3,23 +3,24 @@
 session_start();
 
 /* =========================================================
-   VALIDACIÓN DE ACCESO
+   VALIDACIÃ“N DE ACCESO
 ========================================================= */
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
+
 /* =========================================================
-   BÚFER DE SALIDA
+   BÃšFER DE SALIDA
 ========================================================= */
 
 ob_start();
 
 
 /* =========================================================
-   CONEXIÓN
+   CONEXIÃ“N
 ========================================================= */
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 
 /* =========================================================
@@ -33,7 +34,7 @@ ob_end_clean();
    PHPSPREADSHEET
 ========================================================= */
 
-require_once __DIR__ . "/vendor/autoload.php";
+require_once __DIR__ . "/../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -51,60 +52,87 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 
 /* =========================================================
-   OBTENER TICKETS ABIERTOS
-   Estados 1 y 3
+   OBTENER PROBLEMAS Y TICKETS
 ========================================================= */
 
-$sqlAbiertos = "
-    SELECT COUNT(*)
-    FROM tickets
-    WHERE IdEstado IN (1,3)
-";
+try {
 
-$stmtAbiertos = $conexion->query($sqlAbiertos);
+    $sql = "
+        SELECT
+            p.IdProblema,
+            p.Descripcion AS Problema,
+            COUNT(t.IdTicket) AS TotalTickets
+        FROM problema p
+        LEFT JOIN tickets t
+            ON t.IdProblema = p.IdProblema
+        GROUP BY
+            p.IdProblema,
+            p.Descripcion
+        ORDER BY
+            TotalTickets DESC
+    ";
 
-$ticketsAbiertos = (int) $stmtAbiertos->fetchColumn();
+    $stmt = $conexion->query($sql);
+
+    $problemas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+
+    http_response_code(500);
+
+    exit(
+        "Error al consultar los problemas: " .
+        htmlspecialchars($e->getMessage())
+    );
+}
 
 
 /* =========================================================
-   OBTENER TICKETS CERRADOS
-   Estado 2
+   TOTAL DE TICKETS
 ========================================================= */
 
-$sqlCerrados = "
-    SELECT COUNT(*)
-    FROM tickets
-    WHERE IdEstado = 2
-";
+$totalTickets = 0;
 
-$stmtCerrados = $conexion->query($sqlCerrados);
+foreach ($problemas as $problema) {
 
-$ticketsCerrados = (int) $stmtCerrados->fetchColumn();
-
-
-/* =========================================================
-   TOTAL
-========================================================= */
-
-$totalTickets =
-    $ticketsAbiertos +
-    $ticketsCerrados;
+    $totalTickets +=
+        (int)$problema["TotalTickets"];
+}
 
 
 /* =========================================================
    PORCENTAJES
 ========================================================= */
 
-$porcentajeAbiertos = 0;
-$porcentajeCerrados = 0;
+foreach ($problemas as &$problema) {
 
-if ($totalTickets > 0) {
+    $cantidad =
+        (int)$problema["TotalTickets"];
 
-    $porcentajeAbiertos =
-        $ticketsAbiertos / $totalTickets;
+    $problema["Porcentaje"] =
+        $totalTickets > 0
+            ? $cantidad / $totalTickets
+            : 0;
+}
 
-    $porcentajeCerrados =
-        $ticketsCerrados / $totalTickets;
+unset($problema);
+
+
+/* =========================================================
+   PROBLEMA MÃS RECURRENTE
+========================================================= */
+
+$problemaMayor = "Sin datos";
+
+$ticketsProblemaMayor = 0;
+
+if (!empty($problemas)) {
+
+    $problemaMayor =
+        trim($problemas[0]["Problema"]);
+
+    $ticketsProblemaMayor =
+        (int)$problemas[0]["TotalTickets"];
 }
 
 
@@ -116,7 +144,7 @@ $spreadsheet = new Spreadsheet();
 
 $hoja = $spreadsheet->getActiveSheet();
 
-$hoja->setTitle("Tickets por estado");
+$hoja->setTitle("Tickets por problema");
 
 
 /* =========================================================
@@ -132,14 +160,14 @@ $grisBorde = "9DA0A3";
 
 
 /* =========================================================
-   TÍTULO PRINCIPAL
+   TÃTULO PRINCIPAL
 ========================================================= */
 
 $hoja->mergeCells("A1:E1");
 
 $hoja->setCellValue(
     "A1",
-    "Tickets por Estado"
+    "Tickets por Problema"
 );
 
 $hoja->getStyle("A1:E1")->getFill()
@@ -165,14 +193,14 @@ $hoja->getRowDimension(1)->setRowHeight(28);
 
 
 /* =========================================================
-   SUBTÍTULO
+   SUBTÃTULO
 ========================================================= */
 
 $hoja->mergeCells("A2:E2");
 
 $hoja->setCellValue(
     "A2",
-    "Distribución actual de tickets según su estado"
+    "DistribuciÃ³n de tickets segÃºn el problema registrado"
 );
 
 $hoja->getStyle("A2:E2")->getFont()
@@ -198,7 +226,7 @@ $hoja->getRowDimension(2)->setRowHeight(22);
 
 $hoja->setCellValue(
     "A4",
-    "Estado"
+    "Problema"
 );
 
 $hoja->setCellValue(
@@ -234,55 +262,73 @@ $hoja->getRowDimension(4)->setRowHeight(24);
 
 
 /* =========================================================
-   DATOS
+   INSERTAR DATOS
 ========================================================= */
 
-$hoja->setCellValue(
-    "A5",
-    "Abiertos"
-);
+$fila = 5;
 
-$hoja->setCellValue(
-    "B5",
-    $ticketsAbiertos
-);
+foreach ($problemas as $problema) {
 
-$hoja->setCellValue(
-    "C5",
-    $porcentajeAbiertos
-);
+    $nombreProblema =
+        trim($problema["Problema"]);
+
+    $cantidad =
+        (int)$problema["TotalTickets"];
+
+    $porcentaje =
+        (float)$problema["Porcentaje"];
 
 
-$hoja->setCellValue(
-    "A6",
-    "Cerrados"
-);
+    $hoja->setCellValue(
+        "A" . $fila,
+        $nombreProblema
+    );
 
-$hoja->setCellValue(
-    "B6",
-    $ticketsCerrados
-);
+    $hoja->setCellValue(
+        "B" . $fila,
+        $cantidad
+    );
 
-$hoja->setCellValue(
-    "C6",
-    $porcentajeCerrados
-);
+    $hoja->setCellValue(
+        "C" . $fila,
+        $porcentaje
+    );
+
+
+    $fila++;
+}
+
+
+/* =========================================================
+   ÃšLTIMA FILA
+========================================================= */
+
+$ultimaFila = $fila - 1;
 
 
 /* =========================================================
    FORMATO DE PORCENTAJES
 ========================================================= */
 
-$hoja->getStyle("C5:C6")
+if ($ultimaFila >= 5) {
+
+    $hoja->getStyle(
+        "C5:C" . $ultimaFila
+    )
     ->getNumberFormat()
     ->setFormatCode("0.00%");
+}
 
 
 /* =========================================================
    BORDES DE LA TABLA
 ========================================================= */
 
-$hoja->getStyle("A4:C6")
+if ($ultimaFila >= 5) {
+
+    $hoja->getStyle(
+        "A4:C" . $ultimaFila
+    )
     ->getBorders()
     ->getAllBorders()
     ->setBorderStyle(
@@ -290,6 +336,7 @@ $hoja->getStyle("A4:C6")
     )
     ->getColor()
     ->setARGB($grisBorde);
+}
 
 
 /* =========================================================
@@ -337,34 +384,44 @@ $hoja->setCellValue(
 
 $hoja->setCellValue(
     "D6",
-    "Tickets abiertos"
+    "Problema mÃ¡s recurrente"
 );
 
 $hoja->setCellValue(
     "E6",
-    $ticketsAbiertos
+    $problemaMayor
 );
 
 
 $hoja->setCellValue(
     "D7",
-    "Tickets cerrados"
+    "Tickets del problema principal"
 );
 
 $hoja->setCellValue(
     "E7",
-    $ticketsCerrados
+    $ticketsProblemaMayor
 );
+
+
+/* =========================================================
+   PORCENTAJE DEL PROBLEMA PRINCIPAL
+========================================================= */
+
+$porcentajeMayor =
+    $totalTickets > 0
+        ? $ticketsProblemaMayor / $totalTickets
+        : 0;
 
 
 $hoja->setCellValue(
     "D8",
-    "% de tickets cerrados"
+    "% del problema principal"
 );
 
 $hoja->setCellValue(
     "E8",
-    $porcentajeCerrados
+    $porcentajeMayor
 );
 
 
@@ -409,7 +466,7 @@ $hoja->getStyle("E8")
 
 
 /* =========================================================
-   ALINEACIÓN GENERAL
+   ALINEACIÃ“N GENERAL
 ========================================================= */
 
 $hoja->getStyle("A4:E8")
@@ -419,166 +476,182 @@ $hoja->getStyle("A4:E8")
     );
 
 
-$hoja->getStyle("B5:C6")
+if ($ultimaFila >= 5) {
+
+    $hoja->getStyle(
+        "B5:C" . $ultimaFila
+    )
     ->getAlignment()
     ->setHorizontal(
         Alignment::HORIZONTAL_CENTER
     );
+}
 
 
 /* =========================================================
-   RANGOS PARA LA GRÁFICA
+   RANGOS PARA LA GRÃFICA
 ========================================================= */
 
-/*
-   Se construyen mediante concatenación para evitar
-   que PHP interprete $A, $B, etc. como variables.
-*/
+if (!empty($problemas)) {
 
-$rangoCategorias =
-    "'Tickets por estado'!" .
-    '$A$5:$A$6';
+    /*
+       Las referencias se construyen por concatenaciÃ³n
+       para evitar que PHP interprete $A, $B, etc.
+       como variables.
+    */
 
-$rangoValores =
-    "'Tickets por estado'!" .
-    '$B$5:$B$6';
-
-$referenciaTitulo =
-    "'Tickets por estado'!" .
-    '$B$4';
+    $rangoCategorias =
+        "'Tickets por problema'!" .
+        '$A$5:$A$' .
+        $ultimaFila;
 
 
-/* =========================================================
-   CATEGORÍAS
-========================================================= */
+    $rangoValores =
+        "'Tickets por problema'!" .
+        '$B$5:$B$' .
+        $ultimaFila;
 
-$categorias = [
 
-    new DataSeriesValues(
-        DataSeriesValues::DATASERIES_TYPE_STRING,
-        $rangoCategorias,
+    $referenciaTitulo =
+        "'Tickets por problema'!" .
+        '$B$4';
+
+
+    /* =====================================================
+       CATEGORÃAS
+    ===================================================== */
+
+    $categorias = [
+
+        new DataSeriesValues(
+            DataSeriesValues::DATASERIES_TYPE_STRING,
+            $rangoCategorias,
+            null,
+            count($problemas)
+        )
+
+    ];
+
+
+    /* =====================================================
+       VALORES
+    ===================================================== */
+
+    $valores = [
+
+        new DataSeriesValues(
+            DataSeriesValues::DATASERIES_TYPE_NUMBER,
+            $rangoValores,
+            null,
+            count($problemas)
+        )
+
+    ];
+
+
+    /* =====================================================
+       NOMBRE DE LA SERIE
+    ===================================================== */
+
+    $etiqueta = [
+
+        new DataSeriesValues(
+            DataSeriesValues::DATASERIES_TYPE_STRING,
+            $referenciaTitulo,
+            null,
+            1
+        )
+
+    ];
+
+
+    /* =====================================================
+       CREAR SERIE
+    ===================================================== */
+
+    $series = new DataSeries(
+        DataSeries::TYPE_BARCHART,
+        DataSeries::GROUPING_CLUSTERED,
+        range(
+            0,
+            count($valores) - 1
+        ),
+        $etiqueta,
+        $categorias,
+        $valores
+    );
+
+
+    /* =====================================================
+       DIRECCIÃ“N HORIZONTAL
+    ===================================================== */
+
+    $series->setPlotDirection(
+        DataSeries::DIRECTION_BAR
+    );
+
+
+    /* =====================================================
+       ÃREA DE GRÃFICA
+    ===================================================== */
+
+    $plotArea = new PlotArea(
         null,
-        2
-    )
-
-];
+        [$series]
+    );
 
 
-/* =========================================================
-   VALORES
-========================================================= */
+    /* =====================================================
+       LEYENDA
+    ===================================================== */
 
-$valores = [
-
-    new DataSeriesValues(
-        DataSeriesValues::DATASERIES_TYPE_NUMBER,
-        $rangoValores,
+    $legend = new Legend(
+        Legend::POSITION_BOTTOM,
         null,
-        2
-    )
-
-];
+        false
+    );
 
 
-/* =========================================================
-   NOMBRE DE LA SERIE
-========================================================= */
+    /* =====================================================
+       TÃTULO
+    ===================================================== */
 
-$etiqueta = [
+    $titulo = new Title(
+        "Tickets por Problema"
+    );
 
-    new DataSeriesValues(
-        DataSeriesValues::DATASERIES_TYPE_STRING,
-        $referenciaTitulo,
+
+    /* =====================================================
+       CREAR GRÃFICA
+    ===================================================== */
+
+    $chart = new Chart(
+        "graficaTicketsProblema",
+        $titulo,
+        $legend,
+        $plotArea,
+        true,
+        0,
         null,
-        1
-    )
-
-];
+        null
+    );
 
 
-/* =========================================================
-   CREAR SERIE
-========================================================= */
+    /* =====================================================
+       POSICIÃ“N DE LA GRÃFICA
+    ===================================================== */
 
-$series = new DataSeries(
-    DataSeries::TYPE_BARCHART,
-    DataSeries::GROUPING_CLUSTERED,
-    range(0, count($valores) - 1),
-    $etiqueta,
-    $categorias,
-    $valores
-);
+    $chart->setTopLeftPosition("G4");
+
+    $chart->setBottomRightPosition("Q25");
 
 
-/* =========================================================
-   DIRECCIÓN DE LA GRÁFICA
-========================================================= */
+    /* =====================================================
+       AGREGAR GRÃFICA
+    ===================================================== */
 
-$series->setPlotDirection(
-    DataSeries::DIRECTION_COL
-);
-
-
-/* =========================================================
-   ÁREA DE GRÁFICA
-========================================================= */
-
-$plotArea = new PlotArea(
-    null,
-    [$series]
-);
-
-
-/* =========================================================
-   LEYENDA
-========================================================= */
-
-$legend = new Legend(
-    Legend::POSITION_BOTTOM,
-    null,
-    false
-);
-
-
-/* =========================================================
-   TÍTULO DE LA GRÁFICA
-========================================================= */
-
-$titulo = new Title(
-    "Distribución de Tickets por Estado"
-);
-
-
-/* =========================================================
-   CREAR GRÁFICA
-========================================================= */
-
-$chart = new Chart(
-    "graficaTicketsEstado",
-    $titulo,
-    $legend,
-    $plotArea,
-    true,
-    0,
-    null,
-    null
-);
-
-
-/* =========================================================
-   POSICIÓN DE LA GRÁFICA
-========================================================= */
-
-$chart->setTopLeftPosition("G4");
-
-$chart->setBottomRightPosition("Q25");
-
-
-/* =========================================================
-   AGREGAR GRÁFICA A LA HOJA
-========================================================= */
-
-$hoja->addChart($chart);
+    $hoja->addChart($chart);
+}
 
 
 /* =========================================================
@@ -586,7 +659,7 @@ $hoja->addChart($chart);
 ========================================================= */
 
 $hoja->getColumnDimension("A")
-    ->setWidth(25);
+    ->setWidth(42);
 
 $hoja->getColumnDimension("B")
     ->setWidth(22);
@@ -595,13 +668,18 @@ $hoja->getColumnDimension("C")
     ->setWidth(16);
 
 $hoja->getColumnDimension("D")
-    ->setWidth(28);
+    ->setWidth(32);
 
 $hoja->getColumnDimension("E")
-    ->setWidth(20);
+    ->setWidth(28);
 
 $hoja->getColumnDimension("F")
     ->setWidth(4);
+
+
+/* =========================================================
+   COLUMNAS DE LA GRÃFICA
+========================================================= */
 
 $hoja->getColumnDimension("G")
     ->setWidth(14);
@@ -645,7 +723,7 @@ $hoja->freezePane("A5");
 
 
 /* =========================================================
-   OCULTAR CUADRÍCULA
+   OCULTAR CUADRÃCULA
 ========================================================= */
 
 $hoja->setShowGridlines(false);
@@ -663,7 +741,7 @@ $hoja->setSelectedCell("A1");
 ========================================================= */
 
 $nombreArchivo =
-    "Grafica_Tickets_por_Estado_" .
+    "Grafica_Tickets_por_Problema_" .
     date("Y-m-d_H-i-s") .
     ".xlsx";
 
@@ -699,15 +777,15 @@ header("Pragma: public");
 
 
 /* =========================================================
-   GENERAR ARCHIVO XLSX
+   GENERAR EXCEL
 ========================================================= */
 
 $writer = new Xlsx($spreadsheet);
 
 
 /*
-   Permite incluir la gráfica nativa
-   dentro del archivo Excel.
+   Permite incluir la grÃ¡fica nativa
+   dentro del archivo XLSX.
 */
 
 $writer->setIncludeCharts(true);

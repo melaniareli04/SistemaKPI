@@ -4,22 +4,24 @@ session_start();
 
 /*
 =========================================================
-VALIDACIÓN DE ACCESO
+VALIDACIÃ“N DE ACCESO
 =========================================================
 */
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
+
+
 /*
 =========================================================
-CONEXIÓN A LA BASE DE DATOS
+CONEXIÃ“N A LA BASE DE DATOS
 =========================================================
 */
 
 ob_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 ob_end_clean();
 
@@ -32,7 +34,7 @@ PHPSPREADSHEET
 =========================================================
 */
 
-require_once __DIR__ . "/vendor/autoload.php";
+require_once __DIR__ . "/../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -48,231 +50,207 @@ use PhpOffice\PhpSpreadsheet\Chart\Title;
 
 /*
 =========================================================
-OBTENER DATOS MENSUALES
+FUNCIÃ“N PARA CONVERTIR SEGUNDOS
 =========================================================
 */
 
-function obtenerDatosMensuales($conexion)
+function convertirTiempo($segundos)
 {
-    /*
-    -----------------------------------------------------
-    PERIODO DE LOS ÚLTIMOS 12 MESES
-    -----------------------------------------------------
-    */
+    if ($segundos === null) {
+        return "Sin datos";
+    }
 
-    $inicio = new DateTime("first day of this month");
+    $segundos = (int)round($segundos);
 
-    $inicio->modify("-11 months");
+    $dias =
+        intdiv($segundos, 86400);
 
-    $fin = new DateTime("first day of next month");
-
-
-    $fechaInicio =
-        $inicio->format("Y-m-d");
-
-    $fechaFin =
-        $fin->format("Y-m-d");
-
-
-    /*
-    -----------------------------------------------------
-    CONSULTA
-    -----------------------------------------------------
-    */
-
-    $sql = "
-        SELECT
-            DATE_FORMAT(
-                FechaCreacion,
-                '%Y-%m'
-            ) AS Mes,
-
-            COUNT(*) AS Total
-
-        FROM tickets
-
-        WHERE FechaCreacion >= :inicio
-          AND FechaCreacion < :fin
-
-        GROUP BY
-            DATE_FORMAT(
-                FechaCreacion,
-                '%Y-%m'
-            )
-
-        ORDER BY
-            Mes ASC
-    ";
-
-
-    $consulta =
-        $conexion->prepare($sql);
-
-
-    $consulta->execute([
-        ":inicio" => $fechaInicio,
-        ":fin" => $fechaFin
-    ]);
-
-
-    $resultados =
-        $consulta->fetchAll(
-            PDO::FETCH_ASSOC
+    $horas =
+        intdiv(
+            $segundos % 86400,
+            3600
         );
 
+    $minutos =
+        intdiv(
+            $segundos % 3600,
+            60
+        );
 
-    /*
-    -----------------------------------------------------
-    GUARDAR RESULTADOS DE LA BASE DE DATOS
-    -----------------------------------------------------
-    */
-
-    $datosBD = [];
-
-
-    foreach ($resultados as $fila) {
-
-        $datosBD[
-            $fila["Mes"]
-        ] = (int)$fila["Total"];
-
-    }
+    $segundosRestantes =
+        $segundos % 60;
 
 
-    /*
-    -----------------------------------------------------
-    NOMBRES DE LOS MESES
-    -----------------------------------------------------
-    */
+    if ($dias > 0) {
 
-    $meses = [
-
-        "01" => "Enero",
-        "02" => "Febrero",
-        "03" => "Marzo",
-        "04" => "Abril",
-        "05" => "Mayo",
-        "06" => "Junio",
-
-        "07" => "Julio",
-        "08" => "Agosto",
-        "09" => "Septiembre",
-        "10" => "Octubre",
-        "11" => "Noviembre",
-        "12" => "Diciembre"
-
-    ];
-
-
-    /*
-    -----------------------------------------------------
-    COMPLETAR LOS 12 MESES
-    -----------------------------------------------------
-    */
-
-    $datos = [];
-
-    $actual =
-        clone $inicio;
-
-
-    while ($actual < $fin) {
-
-        $clave =
-            $actual->format("Y-m");
-
-        $numeroMes =
-            $actual->format("m");
-
-
-        $datos[] = [
-
-            "mes" =>
-                $meses[$numeroMes] .
-                " " .
-                $actual->format("Y"),
-
-            "total" =>
-                $datosBD[$clave] ?? 0
-
-        ];
-
-
-        $actual->modify("+1 month");
+        return
+            $dias . " d " .
+            $horas . " h " .
+            $minutos . " min";
 
     }
 
 
-    return $datos;
+    if ($horas > 0) {
+
+        return
+            $horas . " h " .
+            $minutos . " min";
+
+    }
+
+
+    if ($minutos > 0) {
+
+        return
+            $minutos . " min " .
+            $segundosRestantes . " s";
+
+    }
+
+
+    return
+        $segundosRestantes .
+        " segundos";
 }
 
 
 /*
 =========================================================
-CONSULTAR DATOS
+CONSULTAR TIEMPOS
 =========================================================
 */
 
-try {
+$sql = "
 
-    $datosMensuales =
-        obtenerDatosMensuales($conexion);
+    SELECT
 
-} catch (Throwable $e) {
+        AVG(
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN TIME_TO_SEC(TiempoRespuesta)
+            END
+        ) AS PromedioRespuesta,
 
-    die(
-        "No fue posible consultar los tickets: " .
-        htmlspecialchars(
-            $e->getMessage()
-        )
+        AVG(
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN TIME_TO_SEC(TiempoSolucion)
+            END
+        ) AS PromedioSolucion,
+
+        COUNT(
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN 1
+            END
+        ) AS RegistrosRespuesta,
+
+        COUNT(
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN 1
+            END
+        ) AS RegistrosSolucion
+
+    FROM tiemposticket
+
+";
+
+
+$consulta =
+    $conexion->query($sql);
+
+
+$resultado =
+    $consulta->fetch(
+        PDO::FETCH_ASSOC
     );
 
-}
+
+$respuesta =
+    $resultado["PromedioRespuesta"] !== null
+        ? (float)$resultado["PromedioRespuesta"]
+        : null;
+
+
+$solucion =
+    $resultado["PromedioSolucion"] !== null
+        ? (float)$resultado["PromedioSolucion"]
+        : null;
+
+
+$registrosRespuesta =
+    (int)$resultado["RegistrosRespuesta"];
+
+
+$registrosSolucion =
+    (int)$resultado["RegistrosSolucion"];
+
+
+$respuestaFormato =
+    convertirTiempo(
+        $respuesta
+    );
+
+
+$solucionFormato =
+    convertirTiempo(
+        $solucion
+    );
 
 
 /*
 =========================================================
-CÁLCULOS DEL RESUMEN
+CÃLCULOS DEL RESUMEN
 =========================================================
 */
 
-$totalPeriodo = 0;
+$mayorTiempo = null;
 
-$mesMayor = "Sin datos";
+$nombreMayorTiempo = "Sin datos";
 
-$mayorCantidad = 0;
+if ($respuesta !== null && $solucion !== null) {
 
+    if ($respuesta >= $solucion) {
 
-foreach ($datosMensuales as $dato) {
+        $mayorTiempo =
+            $respuesta;
 
-    $cantidad =
-        (int)$dato["total"];
+        $nombreMayorTiempo =
+            "Tiempo de respuesta";
 
+    } else {
 
-    $totalPeriodo +=
-        $cantidad;
+        $mayorTiempo =
+            $solucion;
 
-
-    if ($cantidad > $mayorCantidad) {
-
-        $mayorCantidad =
-            $cantidad;
-
-        $mesMayor =
-            $dato["mes"];
+        $nombreMayorTiempo =
+            "Tiempo de soluciÃ³n";
 
     }
 
+} elseif ($respuesta !== null) {
+
+    $mayorTiempo =
+        $respuesta;
+
+    $nombreMayorTiempo =
+        "Tiempo de respuesta";
+
+} elseif ($solucion !== null) {
+
+    $mayorTiempo =
+        $solucion;
+
+    $nombreMayorTiempo =
+        "Tiempo de soluciÃ³n";
+
 }
-
-
-$porcentajeMayor =
-    $totalPeriodo > 0
-        ? round(
-            ($mayorCantidad / $totalPeriodo) * 100,
-            2
-        )
-        : 0;
 
 
 /*
@@ -290,7 +268,7 @@ $sheet =
 
 
 $sheet->setTitle(
-    "Tickets por mes"
+    "Tiempos promedio"
 );
 
 
@@ -315,7 +293,7 @@ $gris = "9DA0A3";
 
 /*
 =========================================================
-TÍTULO
+TÃTULO
 =========================================================
 */
 
@@ -323,7 +301,7 @@ $sheet->mergeCells("A1:E1");
 
 $sheet->setCellValue(
     "A1",
-    "Tickets Recibidos por Mes"
+    "Tiempo Promedio de Respuesta y SoluciÃ³n"
 );
 
 
@@ -370,7 +348,7 @@ $sheet->getRowDimension(1)
 
 /*
 =========================================================
-SUBTÍTULO
+SUBTÃTULO
 =========================================================
 */
 
@@ -378,7 +356,7 @@ $sheet->mergeCells("A2:E2");
 
 $sheet->setCellValue(
     "A2",
-    "Cantidad de tickets registrados durante los últimos 12 meses"
+    "ComparaciÃ³n de los tiempos promedio registrados en la base de datos"
 );
 
 
@@ -421,17 +399,17 @@ ENCABEZADOS DE LA TABLA
 
 $sheet->setCellValue(
     "A4",
-    "Mes"
+    "Tipo de Tiempo"
 );
 
 $sheet->setCellValue(
     "B4",
-    "Tickets Recibidos"
+    "Promedio en Segundos"
 );
 
 $sheet->setCellValue(
     "C4",
-    "Porcentaje"
+    "Tiempo Promedio"
 );
 
 
@@ -486,92 +464,93 @@ $sheet->getStyle(
 
 /*
 =========================================================
-LLENAR TABLA
+DATOS DE RESPUESTA
 =========================================================
 */
 
-$fila = 5;
+$sheet->setCellValue(
+    "A5",
+    "Tiempo de respuesta"
+);
 
 
-foreach ($datosMensuales as $dato) {
-
-    $cantidad =
-        (int)$dato["total"];
-
-
-    $porcentaje =
-        $totalPeriodo > 0
-            ? round(
-                ($cantidad / $totalPeriodo) * 100,
-                2
-            )
-            : 0;
+$sheet->setCellValue(
+    "B5",
+    $respuesta !== null
+        ? round($respuesta, 2)
+        : 0
+);
 
 
-    $sheet->setCellValue(
-        "A" . $fila,
-        $dato["mes"]
-    );
+$sheet->setCellValue(
+    "C5",
+    $respuestaFormato
+);
 
 
-    $sheet->setCellValue(
-        "B" . $fila,
-        $cantidad
-    );
+/*
+=========================================================
+DATOS DE SOLUCIÃ“N
+=========================================================
+*/
+
+$sheet->setCellValue(
+    "A6",
+    "Tiempo de soluciÃ³n"
+);
 
 
-    $sheet->setCellValue(
-        "C" . $fila,
-        $porcentaje / 100
-    );
+$sheet->setCellValue(
+    "B6",
+    $solucion !== null
+        ? round($solucion, 2)
+        : 0
+);
 
 
-    $sheet->getStyle(
-        "A" . $fila . ":C" . $fila
-    )->applyFromArray([
+$sheet->setCellValue(
+    "C6",
+    $solucionFormato
+);
 
-        "borders" => [
 
-            "allBorders" => [
+/*
+=========================================================
+ESTILO DE LOS DATOS
+=========================================================
+*/
 
-                "borderStyle" => "thin",
+$sheet->getStyle(
+    "A5:C6"
+)->applyFromArray([
 
-                "color" => [
-                    "rgb" => $gris
-                ]
+    "borders" => [
 
+        "allBorders" => [
+
+            "borderStyle" => "thin",
+
+            "color" => [
+                "rgb" => $gris
             ]
-
-        ],
-
-        "alignment" => [
-
-            "vertical" => "center"
 
         ]
 
-    ]);
+    ],
+
+    "alignment" => [
+
+        "vertical" => "center"
+
+    ]
+
+]);
 
 
-    $sheet->getStyle(
-        "B" . $fila
-    )->getAlignment()
-        ->setHorizontal("center");
-
-
-    $sheet->getStyle(
-        "C" . $fila
-    )->getNumberFormat()
-        ->setFormatCode("0.00%");
-
-
-    $fila++;
-
-}
-
-
-$ultimaFila =
-    $fila - 1;
+$sheet->getStyle(
+    "B5:B6"
+)->getAlignment()
+    ->setHorizontal("center");
 
 
 /*
@@ -593,45 +572,47 @@ $sheet->setCellValue(
 
 $sheet->setCellValue(
     "D5",
-    "Total de tickets del periodo"
+    "Registros de respuesta"
 );
 
 $sheet->setCellValue(
     "E5",
-    $totalPeriodo
+    $registrosRespuesta
 );
 
 
 $sheet->setCellValue(
     "D6",
-    "Mes con más solicitudes"
+    "Registros de soluciÃ³n"
 );
 
 $sheet->setCellValue(
     "E6",
-    $mesMayor
+    $registrosSolucion
 );
 
 
 $sheet->setCellValue(
     "D7",
-    "Tickets del mes principal"
+    "Mayor tiempo promedio"
 );
 
 $sheet->setCellValue(
     "E7",
-    $mayorCantidad
+    $nombreMayorTiempo
 );
 
 
 $sheet->setCellValue(
     "D8",
-    "% del total"
+    "Valor del mayor tiempo"
 );
 
 $sheet->setCellValue(
     "E8",
-    $porcentajeMayor / 100
+    $mayorTiempo !== null
+        ? convertirTiempo($mayorTiempo)
+        : "Sin datos"
 );
 
 
@@ -717,12 +698,6 @@ $sheet->getStyle(
 ]);
 
 
-$sheet->getStyle(
-    "E8"
-)->getNumberFormat()
-    ->setFormatCode("0.00%");
-
-
 /*
 =========================================================
 FUENTE
@@ -730,13 +705,13 @@ FUENTE
 */
 
 $sheet->getStyle(
-    "A4:E" . $ultimaFila
+    "A4:E8"
 )->getFont()
     ->setName("Arial");
 
 
 $sheet->getStyle(
-    "A4:E" . $ultimaFila
+    "A4:E8"
 )->getFont()
     ->setSize(10);
 
@@ -748,16 +723,16 @@ ANCHO DE COLUMNAS
 */
 
 $sheet->getColumnDimension("A")
-    ->setWidth(25);
+    ->setWidth(27);
 
 $sheet->getColumnDimension("B")
-    ->setWidth(20);
+    ->setWidth(23);
 
 $sheet->getColumnDimension("C")
-    ->setWidth(15);
+    ->setWidth(27);
 
 $sheet->getColumnDimension("D")
-    ->setWidth(30);
+    ->setWidth(29);
 
 $sheet->getColumnDimension("E")
     ->setWidth(25);
@@ -765,42 +740,32 @@ $sheet->getColumnDimension("E")
 
 /*
 =========================================================
-REFERENCIAS DE LA GRÁFICA
+REFERENCIAS DE LA GRÃFICA
 =========================================================
 
-IMPORTANTE:
-
-No se utilizan rangos como:
-
-"$A$5:$A$16"
-
-dentro de cadenas con comillas dobles.
-
-Se utiliza concatenación para evitar que PHP
+Se utilizan concatenaciones para evitar que PHP
 interprete $A, $B, etc. como variables.
 =========================================================
 */
 
 $rangoCategorias =
-    "'Tickets por mes'!" .
-    '$A$5:$A$' .
-    $ultimaFila;
+    "'Tiempos promedio'!" .
+    '$A$5:$A$6';
 
 
 $rangoValores =
-    "'Tickets por mes'!" .
-    '$B$5:$B$' .
-    $ultimaFila;
+    "'Tiempos promedio'!" .
+    '$B$5:$B$6';
 
 
 $referenciaTitulo =
-    "'Tickets por mes'!" .
+    "'Tiempos promedio'!" .
     '$B$4';
 
 
 /*
 =========================================================
-DATOS DE LA GRÁFICA
+DATOS DE LA GRÃFICA
 =========================================================
 */
 
@@ -814,7 +779,7 @@ $categorias = [
 
         null,
 
-        count($datosMensuales)
+        2
 
     )
 
@@ -831,7 +796,7 @@ $valores = [
 
         null,
 
-        count($datosMensuales)
+        2
 
     )
 
@@ -857,7 +822,7 @@ $etiqueta = [
 
 /*
 =========================================================
-SERIE
+SERIE DE DATOS
 =========================================================
 */
 
@@ -867,10 +832,7 @@ $series = new DataSeries(
 
     DataSeries::GROUPING_CLUSTERED,
 
-    range(
-        0,
-        count($valores) - 1
-    ),
+    [0],
 
     $etiqueta,
 
@@ -883,7 +845,7 @@ $series = new DataSeries(
 
 /*
 =========================================================
-DIRECCIÓN DE LA GRÁFICA
+DIRECCIÃ“N DE LAS BARRAS
 =========================================================
 */
 
@@ -894,7 +856,7 @@ $series->setPlotDirection(
 
 /*
 =========================================================
-ÁREA DE LA GRÁFICA
+ÃREA DE LA GRÃFICA
 =========================================================
 */
 
@@ -934,25 +896,25 @@ $legend =
 
 /*
 =========================================================
-TÍTULO DE LA GRÁFICA
+TÃTULO DE LA GRÃFICA
 =========================================================
 */
 
 $tituloGrafica =
     new Title(
-        "Tickets Recibidos por Mes"
+        "Tiempo Promedio de Respuesta y SoluciÃ³n"
     );
 
 
 /*
 =========================================================
-CREAR GRÁFICA
+CREAR GRÃFICA
 =========================================================
 */
 
 $chart = new Chart(
 
-    "ticketsMensuales",
+    "tiemposPromedio",
 
     $tituloGrafica,
 
@@ -967,7 +929,7 @@ $chart = new Chart(
 
 /*
 =========================================================
-POSICIÓN DE LA GRÁFICA
+POSICIÃ“N Y TAMAÃ‘O
 =========================================================
 */
 
@@ -982,7 +944,7 @@ $chart->setBottomRightPosition(
 
 /*
 =========================================================
-AGREGAR GRÁFICA A LA HOJA
+AGREGAR GRÃFICA
 =========================================================
 */
 
@@ -993,7 +955,7 @@ $sheet->addChart(
 
 /*
 =========================================================
-CONFIGURACIÓN FINAL
+CONFIGURACIÃ“N FINAL
 =========================================================
 */
 
@@ -1012,7 +974,7 @@ $sheet->setSelectedCell(
 
 /*
 =========================================================
-LIMPIAR CUALQUIER SALIDA PREVIA
+LIMPIAR SALIDA PREVIA
 =========================================================
 */
 
@@ -1034,14 +996,14 @@ $fecha =
 
 
 $nombreArchivo =
-    "Grafica_Tickets_por_Mes_" .
+    "Grafica_Tiempos_Respuesta_y_Solucion_" .
     $fecha .
     ".xlsx";
 
 
 /*
 =========================================================
-HEADERS DE DESCARGA
+HEADERS
 =========================================================
 */
 
@@ -1064,7 +1026,7 @@ header(
 
 /*
 =========================================================
-GENERAR EXCEL
+GENERAR ARCHIVO XLSX
 =========================================================
 */
 
@@ -1076,7 +1038,7 @@ $writer =
 
 /*
 IMPORTANTE:
-Incluir la gráfica nativa dentro del XLSX.
+Incluir la grÃ¡fica nativa de Excel.
 */
 
 $writer->setIncludeCharts(

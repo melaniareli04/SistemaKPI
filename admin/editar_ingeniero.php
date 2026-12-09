@@ -16,13 +16,13 @@ if (!isset($_SESSION["csrf_token"])) {
 $csrfToken =
     $_SESSION["csrf_token"];
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 $esAdministrador = true;
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 /* =========================================
    VALIDAR ID
@@ -95,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es válida o ha expirado."
+            "La solicitud no es vÃ¡lida o ha expirado."
         );
     }
 
@@ -109,7 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } elseif ($correo !== "" && !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
 
-        $error = "El correo electrónico no tiene un formato válido.";
+        $error = "El correo electrÃ³nico no tiene un formato vÃ¡lido.";
 
     } else {
 
@@ -286,7 +286,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        /* SESIÓN */
+        /* SESIÃ“N */
 
         .sesion {
 
@@ -696,19 +696,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="encabezado-principal">
 
         <img
-            src="assets/img/discusion.png"
-            alt="Gestión"
+            src="../assets/img/discusion.png"
+            alt="GestiÃ³n"
             class="logo"
         >
 
         <div>
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
             </p>
 
         </div>
@@ -744,16 +744,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
         <a
-            href="logout.php"
+            href="../logout.php"
             class="salir"
         >
 
             <img
-                src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                src="../assets/img/apagar.png"
+                alt="Cerrar sesiÃ³n"
             >
 
-            Cerrar sesión
+            Cerrar sesiÃ³n
 
         </a>
 
@@ -771,7 +771,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="encabezado-panel">
 
             <img
-                src="assets/img/discusion.png"
+                src="../assets/img/discusion.png"
                 alt=""
             >
 
@@ -782,7 +782,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </h2>
 
                 <p>
-                    Modifica la información del ingeniero seleccionado.
+                    Modifica la informaciÃ³n del ingeniero seleccionado.
                 </p>
 
             </div>
@@ -868,7 +868,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="campo">
 
                     <label for="correo">
-                        Correo electrónico
+                        Correo electrÃ³nico
                     </label>
 
                     <input
@@ -894,7 +894,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="boton regresar"
                     >
 
-                        ← Regresar
+                        â† Regresar
 
                     </a>
 
@@ -904,7 +904,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="boton guardar"
                     >
 
-                        ✓ Guardar cambios
+                        âœ“ Guardar cambios
 
                     </button>
 

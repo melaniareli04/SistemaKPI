@@ -1,12 +1,12 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 ob_end_clean();
 
 date_default_timezone_set("America/Mexico_City");
@@ -96,7 +96,7 @@ function obtenerDatosMensuales($conexion)
 
 
 /* =========================================================
-   ACTUALIZACIÓN AJAX
+   ACTUALIZACIÃ“N AJAX
    ========================================================= */
 
 if (isset($_GET["actualizar"])) {
@@ -115,7 +115,7 @@ if (isset($_GET["actualizar"])) {
         http_response_code(500);
 
         echo json_encode([
-            "error" => "No fue posible actualizar la gráfica."
+            "error" => "No fue posible actualizar la grÃ¡fica."
         ]);
     }
 
@@ -408,7 +408,7 @@ body {
 
 
 /* =========================================================
-   ICONO DE LA GRÁFICA
+   ICONO DE LA GRÃFICA
    ========================================================= */
 
 .icono-titulo {
@@ -452,7 +452,7 @@ body {
 
 
 /* =========================================================
-   TEXTO DE LA GRÁFICA
+   TEXTO DE LA GRÃFICA
    ========================================================= */
 
 .texto-titulo {
@@ -575,7 +575,7 @@ body {
 
 
 /* =========================================================
-   GRÁFICA
+   GRÃFICA
    ========================================================= */
 
 .grafica {
@@ -683,7 +683,7 @@ body {
 
 
 /* =========================================================
-   BOTÓN EXPORTAR
+   BOTÃ“N EXPORTAR
    ========================================================= */
 
 .boton-exportar {
@@ -746,7 +746,7 @@ body {
 
 
 /* =========================================================
-   ACTUALIZACIÓN
+   ACTUALIZACIÃ“N
    ========================================================= */
 
 .actualizacion {
@@ -905,7 +905,7 @@ body {
     }
 
 
-    /* ÍCONO DEL ENCABEZADO EN CELULAR */
+    /* ÃCONO DEL ENCABEZADO EN CELULAR */
 
     .icono-encabezado {
 
@@ -966,7 +966,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="assets/img/calendario.png"
+                src="../assets/img/calendario.png"
                 alt="Empresario"
             >
 
@@ -976,11 +976,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI’s
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
             </p>
 
         </div>
@@ -1010,7 +1010,7 @@ body {
 
 
         <!-- =================================================
-             TITULO DE LA GRÁFICA
+             TITULO DE LA GRÃFICA
              ================================================= -->
 
         <div class="titulo-grafica">
@@ -1019,7 +1019,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="assets/img/calendario.png"
+                    src="../assets/img/calendario.png"
                     alt="Tickets recibidos por mes"
                 >
 
@@ -1034,7 +1034,7 @@ body {
 
                 <p class="descripcion">
                     Cantidad de tickets registrados durante los
-                    últimos 12 meses.
+                    Ãºltimos 12 meses.
                 </p>
 
             </div>
@@ -1066,7 +1066,7 @@ body {
             <div class="indicador">
 
                 <span>
-                    Mes con más solicitudes
+                    Mes con mÃ¡s solicitudes
                 </span>
 
                 <strong
@@ -1083,7 +1083,7 @@ body {
 
 
         <!-- =================================================
-             GRÁFICA
+             GRÃFICA
              ================================================= -->
 
         <div
@@ -1097,26 +1097,26 @@ body {
              ================================================= -->
 
         <a
-            href="exportar_grafica_mensual.php"
+            href="../exports/exportar_grafica_mensual.php"
             class="boton-exportar"
         >
-            Descargar gráfica en Excel
+            Descargar Grafica en Excel
         </a>
 
-        <a href="grafica.php" class="boton-exportar">
-    ← Regresar a gráficas
+        <a href="../reportes/graficas.php" class="boton-exportar">
+   Regresar a Graficas
 </a>
 
 
         <!-- =================================================
-             ACTUALIZACIÓN
+             ACTUALIZACIÃ“N
              ================================================= -->
 
         <div
             class="actualizacion"
             id="actualizacion"
         >
-            Gráfica actualizada
+            Grafica actualizada
         </div>
 
 
@@ -1133,7 +1133,7 @@ let datos =
 
 
 /* =========================================================
-   DIBUJAR GRÁFICA
+   DIBUJAR GRÃFICA
    ========================================================= */
 
 function dibujarGrafica(datos) {
@@ -1191,7 +1191,7 @@ function dibujarGrafica(datos) {
 
 
     /* =====================================================
-       VALOR MÁXIMO
+       VALOR MÃXIMO
        ===================================================== */
 
     const maximo =
@@ -1318,13 +1318,13 @@ function dibujarGrafica(datos) {
 
 
     /* =====================================================
-       HORA DE ACTUALIZACIÓN
+       HORA DE ACTUALIZACIÃ“N
        ===================================================== */
 
     document.getElementById(
         "actualizacion"
     ).textContent =
-        "Última actualización: " +
+        "Ultima Actualizacion: " +
         new Date().toLocaleTimeString(
             "es-MX"
         );
@@ -1340,7 +1340,7 @@ dibujarGrafica(datos);
 
 
 /* =========================================================
-   ACTUALIZACIÓN AUTOMÁTICA
+   ACTUALIZACIÃ“N AUTOMÃTICA
    ========================================================= */
 
 setInterval(async function() {
@@ -1387,7 +1387,7 @@ setInterval(async function() {
     } catch (error) {
 
         console.error(
-            "No se pudo actualizar la gráfica:",
+            "No se pudo actualizar la grÃ¡fica:",
             error
         );
 

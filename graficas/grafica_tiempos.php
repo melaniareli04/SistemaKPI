@@ -2,13 +2,13 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 ob_end_clean();
 
@@ -87,7 +87,7 @@ $sql = "
 ";
 
 /* =========================================================
-   ACTUALIZACIÓN AJAX
+   ACTUALIZACIÃ“N AJAX
    ========================================================= */
 
 if (
@@ -153,7 +153,7 @@ $datosJSON = json_encode(
     content="width=device-width, initial-scale=1.0"
 >
 
-<title>Tiempo de respuesta y solución</title>
+<title>Tiempo de respuesta y soluciÃ³n</title>
 
 
 <style>
@@ -1028,7 +1028,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="assets/img/cronografo.png"
+                src="../assets/img/cronografo.png"
                 alt="Empresario"
             >
 
@@ -1038,11 +1038,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI’s
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
             </p>
 
         </div>
@@ -1085,8 +1085,8 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="assets/img/cronografo.png"
-                    alt="Tiempo de respuesta y solución"
+                    src="../assets/img/cronografo.png"
+                    alt="Tiempo de respuesta y soluciÃ³n"
                 >
 
             </div>
@@ -1095,14 +1095,14 @@ body {
             <div class="texto-titulo">
 
                 <h2>
-                    Tiempo promedio de respuesta y solución
+                    Tiempo promedio de respuesta y soluciÃ³n
                 </h2>
 
                 <p class="descripcion">
 
                     Consulta el tiempo promedio que transcurre
-                    desde la creación de una solicitud hasta su
-                    primera atención y su resolución.
+                    desde la creaciÃ³n de una solicitud hasta su
+                    primera atenciÃ³n y su resoluciÃ³n.
 
                 </p>
 
@@ -1154,12 +1154,12 @@ body {
             </div>
 
 
-            <!-- TIEMPO DE SOLUCIÓN -->
+            <!-- TIEMPO DE SOLUCIÃ“N -->
 
             <div class="indicador">
 
                 <h3>
-                    Tiempo promedio de solución
+                    Tiempo promedio de soluciÃ³n
                 </h3>
 
                 <div
@@ -1193,20 +1193,20 @@ body {
 
 
         <!-- =================================================
-             TARJETA DE GRÁFICA
+             TARJETA DE GRÃFICA
              ================================================= -->
 
         <div class="tarjeta-grafica">
 
 
             <h2>
-                Comparación de tiempos
+                ComparaciÃ³n de tiempos
             </h2>
 
 
             <p class="descripcion">
 
-                Comparación de los promedios registrados
+                ComparaciÃ³n de los promedios registrados
                 en la base de datos.
 
             </p>
@@ -1269,7 +1269,7 @@ body {
 
 
             <!-- =============================================
-                 TIEMPO DE SOLUCIÓN
+                 TIEMPO DE SOLUCIÃ“N
                  ============================================= -->
 
             <div class="fila-grafica">
@@ -1279,7 +1279,7 @@ body {
 
                     <span class="nombre-tiempo">
 
-                        Tiempo de solución
+                        Tiempo de soluciÃ³n
 
                     </span>
 
@@ -1329,7 +1329,7 @@ body {
                 id="actualizacion"
             >
 
-                Información consultada desde la base de datos.
+                InformaciÃ³n consultada desde la base de datos.
 
             </div>
 
@@ -1345,21 +1345,21 @@ body {
 
 
             <a
-                href="graficas.php"
+                href="../reportes/graficas.php"
                 class="regresar"
             >
 
-                ← Regresar a gráficas
+                â† Regresar a grÃ¡ficas
 
             </a>
 
 
             <a
-                href="exportar_grafica_tiempos.php"
+                href="../exports/exportar_grafica_tiempos.php"
                 class="regresar"
             >
 
-                Descargar gráfica en Excel
+                Descargar grÃ¡fica en Excel
 
             </a>
 
@@ -1380,7 +1380,7 @@ let datosIniciales =
 
 
 /* =========================================================
-   DIBUJAR GRÁFICA
+   DIBUJAR GRÃFICA
    ========================================================= */
 
 function dibujarGrafica(datos)
@@ -1450,7 +1450,7 @@ function dibujarGrafica(datos)
 
 
     /* =====================================================
-       CALCULAR ESCALA COMÚN
+       CALCULAR ESCALA COMÃšN
        ===================================================== */
 
     const valores = [
@@ -1502,13 +1502,13 @@ function dibujarGrafica(datos)
 
 
     /* =====================================================
-       ACTUALIZACIÓN
+       ACTUALIZACIÃ“N
        ===================================================== */
 
     document.getElementById(
         "actualizacion"
     ).textContent =
-        "Última actualización: " +
+        "Ãšltima actualizaciÃ³n: " +
         new Date().toLocaleTimeString(
             "es-MX"
         );
@@ -1526,7 +1526,7 @@ dibujarGrafica(
 
 
 /* =========================================================
-   ACTUALIZACIÓN AUTOMÁTICA
+   ACTUALIZACIÃ“N AUTOMÃTICA
    ========================================================= */
 
 setInterval(async function()
@@ -1572,7 +1572,7 @@ setInterval(async function()
     } catch (error) {
 
         console.error(
-            "Error al actualizar la gráfica:",
+            "Error al actualizar la grÃ¡fica:",
             error
         );
 

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 session_start();
 
@@ -38,7 +38,7 @@ $esAutomatico =
    VALIDACIÓN DE ACCESO
 ========================================================= */
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAccesoOperativo();
 
@@ -48,7 +48,7 @@ requerirAccesoOperativo();
 
 ob_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 ob_end_clean();
 

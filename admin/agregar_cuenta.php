@@ -15,13 +15,13 @@ if (!isset($_SESSION["csrf_token"])) {
 $csrfToken =
     $_SESSION["csrf_token"];
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 $esAdministrador = true;
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 
 $mensaje = "";
@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es válida o ha expirado."
+            "La solicitud no es vÃ¡lida o ha expirado."
         );
     }
 
@@ -120,7 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $mensaje =
-            "El rol seleccionado no es válido.";
+            "El rol seleccionado no es vÃ¡lido.";
 
         $tipoMensaje = "error";
 
@@ -141,7 +141,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ) {
 
             $mensaje =
-                "Selecciona un tipo de acceso válido.";
+                "Selecciona un tipo de acceso vÃ¡lido.";
 
             $tipoMensaje = "error";
 
@@ -303,7 +303,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             $mensaje =
-                "Ocurrió un error al registrar la cuenta.";
+                "OcurriÃ³ un error al registrar la cuenta.";
 
             $tipoMensaje = "error";
         }
@@ -312,7 +312,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 /* =========================================
-   CONFIGURACIÓN DE SESIÓN
+   CONFIGURACIÃ“N DE SESIÃ“N
 ========================================= */
 
 $tipoUsuario = "Administrador";
@@ -514,7 +514,7 @@ $paginaRegresar = "admin.php";
         <h1>Sistema KPI</h1>
 
         <p>
-            Gestión de Solicitudes de Atención y Obtención de KPI's
+            GestiÃ³n de Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
         </p>
 
     </div>
@@ -542,9 +542,9 @@ $paginaRegresar = "admin.php";
 
         <a
             class="salir"
-            href="logout.php"
+            href="../logout.php"
         >
-            Cerrar sesión
+            Cerrar sesiÃ³n
         </a>
 
     </div>
@@ -612,7 +612,7 @@ $paginaRegresar = "admin.php";
             <div class="campo">
 
                 <label for="contrasena">
-                    Contraseña
+                    ContraseÃ±a
                 </label>
 
                 <input
@@ -674,7 +674,7 @@ $paginaRegresar = "admin.php";
                     </option>
 
                     <option value="Gestion">
-                        Gestión
+                        GestiÃ³n
                     </option>
 
                     <option value="KPI">
@@ -835,4 +835,3 @@ actualizarFormulario();
 </body>
 
 </html>
-

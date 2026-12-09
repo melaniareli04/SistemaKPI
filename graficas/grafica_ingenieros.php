@@ -2,11 +2,11 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 /* =========================================================
    OBTENER INGENIEROS
@@ -31,7 +31,7 @@ $ingenieros = obtenerIngenieros($conexion);
 
 
 /* =========================================================
-   PETICIÓN AJAX
+   PETICIÃ“N AJAX
    ========================================================= */
 if (isset($_GET["actualizar"]) && $_GET["actualizar"] == "1") {
 
@@ -136,7 +136,7 @@ foreach ($datos as &$fila) {
 
 
 /* =========================================================
-   BOTÓN REGRESAR
+   BOTÃ“N REGRESAR
    ========================================================= */
 $regresar = "admin.php";
 
@@ -356,7 +356,7 @@ if (
         }
 
         /* =====================================================
-           TARJETAS DE INFORMACIÓN
+           TARJETAS DE INFORMACIÃ“N
            ===================================================== */
 
         .tarjetas {
@@ -408,7 +408,7 @@ if (
         }
 
         /* =====================================================
-           CONTENEDOR DE GRÁFICA
+           CONTENEDOR DE GRÃFICA
            ===================================================== */
 
         .grafica-card {
@@ -638,7 +638,7 @@ if (
         <div class="icono-encabezado">
 
             <img
-                src="assets/img/empresario.png"
+                src="../assets/img/empresario.png"
                 alt="Empresario"
             >
 
@@ -647,11 +647,11 @@ if (
         <div class="texto-header">
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI’s
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
             </p>
 
         </div>
@@ -695,15 +695,15 @@ if (
             href="<?php echo htmlspecialchars($regresar); ?>"
             class="boton-regresar"
         >
-            ← Regresar
+            â† Regresar
         </a>
 
 
         <a
-            href="exportar_grafica_ingenieros.php"
+            href="../exports/exportar_grafica_ingenieros.php"
             class="boton-exportar"
         >
-            📊 Exportar gráfica
+            ðŸ“Š Exportar grÃ¡fica
         </a>
 
     </div>
@@ -743,7 +743,7 @@ if (
         <div class="tarjeta">
 
             <h3>
-                INGENIERO CON MÁS TICKETS
+                INGENIERO CON MÃS TICKETS
             </h3>
 
             <div
@@ -791,7 +791,7 @@ if (
 
 
     <!-- =====================================================
-         GRÁFICA
+         GRÃFICA
          ===================================================== -->
 
     <div class="grafica-card">
@@ -809,7 +809,7 @@ if (
             <?php if (empty($datos)): ?>
 
                 <div class="sin-datos">
-                    No hay información disponible.
+                    No hay informaciÃ³n disponible.
                 </div>
 
             <?php else: ?>
@@ -880,7 +880,7 @@ if (
 
 
         <div class="actualizacion">
-            Actualización automática cada 5 segundos.
+            ActualizaciÃ³n automÃ¡tica cada 5 segundos.
         </div>
 
     </div>
@@ -907,7 +907,7 @@ function escapeHTML(texto) {
 
 
 /* =========================================================
-   ACTUALIZAR INFORMACIÓN
+   ACTUALIZAR INFORMACIÃ“N
    ========================================================= */
 
 function actualizarGrafica() {
@@ -940,7 +940,7 @@ function actualizarGrafica() {
 
 
             /* =============================================
-               ACTUALIZAR GRÁFICA
+               ACTUALIZAR GRÃFICA
                ============================================= */
 
             const grafica =
@@ -957,7 +957,7 @@ function actualizarGrafica() {
 
                 grafica.innerHTML = `
                     <div class="sin-datos">
-                        No hay información disponible.
+                        No hay informaciÃ³n disponible.
                     </div>
                 `;
 
@@ -1044,7 +1044,7 @@ function actualizarGrafica() {
         .catch(error => {
 
             console.error(
-                "Error al actualizar la gráfica:",
+                "Error al actualizar la grÃ¡fica:",
                 error
             );
 
@@ -1054,7 +1054,7 @@ function actualizarGrafica() {
 
 
 /* =========================================================
-   ACTUALIZACIÓN AUTOMÁTICA
+   ACTUALIZACIÃ“N AUTOMÃTICA
    ========================================================= */
 
 setInterval(

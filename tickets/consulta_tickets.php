@@ -1,11 +1,11 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAccesoOperativo();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 $paginaRegreso =
     $_SESSION["rol"] === "Administrador"
@@ -393,7 +393,7 @@ try {
 
 
         /* =========================================
-           BOTÓN REGRESAR
+           BOTÃ“N REGRESAR
         ========================================= */
 
         .boton-regresar {
@@ -619,7 +619,7 @@ try {
 
 
         /* =========================================
-           BOTÓN DETALLE
+           BOTÃ“N DETALLE
         ========================================= */
 
         .boton-detalle {
@@ -774,7 +774,7 @@ try {
     <div class="encabezado-principal">
 
         <img
-            src="assets/img/boleto.png"
+            src="../assets/img/boleto.png"
             alt="Tickets"
             class="logo"
         >
@@ -783,11 +783,11 @@ try {
         <div>
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
             </p>
 
         </div>
@@ -800,15 +800,15 @@ try {
 
         <a
             class="salir"
-            href="logout.php"
+            href="../logout.php"
         >
 
             <img
-                src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                src="../assets/img/apagar.png"
+                alt="Cerrar sesiÃ³n"
             >
 
-            Cerrar sesión
+            Cerrar sesiÃ³n
 
         </a>
 
@@ -830,7 +830,7 @@ try {
             <div class="titulo-panel">
 
                 <img
-                    src="assets/img/boleto.png"
+                    src="../assets/img/boleto.png"
                     alt="Consulta de tickets"
                 >
 
@@ -842,7 +842,7 @@ try {
                     </h2>
 
                     <p>
-                        Consulta las solicitudes registradas y revisa su información detallada.
+                        Consulta las solicitudes registradas y revisa su informaciÃ³n detallada.
                     </p>
 
                 </div>
@@ -861,7 +861,7 @@ try {
 
                 <p class="descripcion">
 
-                    Consulta el solicitante, área, problema, estado e ingeniero
+                    Consulta el solicitante, Ã¡rea, problema, estado e ingeniero
                     asignado de cada solicitud registrada.
 
                 </p>
@@ -872,7 +872,7 @@ try {
                     class="boton-regresar"
                 >
 
-                    ← Regresar
+                    â† Regresar
 
                 </a>
 
@@ -906,7 +906,7 @@ try {
                                 </th>
 
                                 <th>
-                                    Área
+                                    Ãrea
                                 </th>
 
                                 <th>
@@ -922,7 +922,7 @@ try {
                                 </th>
 
                                 <th>
-                                    Acción
+                                    AcciÃ³n
                                 </th>
 
                             </tr>
@@ -943,7 +943,7 @@ try {
                              * de tickets.IdEstado.
                              *
                              * 3 = Abierto
-                             * 1 = Atendiéndose
+                             * 1 = AtendiÃ©ndose
                              * 2 = Cerrado
                              */
 
@@ -960,7 +960,7 @@ try {
 
                             } elseif ($idEstado === 1) {
 
-                                $textoEstado = "Ticket atendiéndose";
+                                $textoEstado = "Ticket atendiÃ©ndose";
 
                                 $claseEstado = "atendiendo";
 
@@ -1075,7 +1075,7 @@ try {
                                     >
 
                                         <img
-                                            src="assets/img/ojo.png"
+                                            src="../assets/img/ojo.png"
                                             alt=""
                                         >
 

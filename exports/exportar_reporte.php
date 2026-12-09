@@ -3,20 +3,20 @@
 session_start();
 
 /* =========================================================
-   VALIDACIÓN DE ACCESO
+   VALIDACIÃ“N DE ACCESO
    ========================================================= */
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 
 /* =========================================================
-   CONEXIÓN
+   CONEXIÃ“N
    ========================================================= */
 
 ob_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 ob_end_clean();
 
@@ -25,7 +25,7 @@ ob_end_clean();
    PHPSPREADSHEET
    ========================================================= */
 
-require_once __DIR__ . "/vendor/autoload.php";
+require_once __DIR__ . "/../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -35,7 +35,7 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 
 /* =========================================================
-   CONFIGURACIÓN
+   CONFIGURACIÃ“N
    ========================================================= */
 
 date_default_timezone_set("America/Mexico_City");
@@ -81,7 +81,7 @@ function configurarHoja($hoja)
 
 
 /* =========================================================
-   COLOCAR TÍTULO
+   COLOCAR TÃTULO
    ========================================================= */
 
 function colocarTitulo(
@@ -143,7 +143,7 @@ function colocarTitulo(
 
 
 /* =========================================================
-   COLOCAR SUBTÍTULO
+   COLOCAR SUBTÃTULO
    ========================================================= */
 
 function colocarSubtitulo(
@@ -511,7 +511,7 @@ if ($filtroIngeniero !== "") {
 
 
 /* =========================================================
-   FILTRO ÁREA
+   FILTRO ÃREA
    ========================================================= */
 
 if ($filtroArea !== "") {
@@ -625,18 +625,18 @@ $filtrosTexto[] =
     $nombreIngenieroFiltro;
 
 
-/* Área */
+/* Ãrea */
 
 if ($filtroArea !== "") {
 
     $filtrosTexto[] =
-        "Área: " .
+        "Ãrea: " .
         $filtroArea;
 
 } else {
 
     $filtrosTexto[] =
-        "Área: Todas";
+        "Ãrea: Todas";
 }
 
 
@@ -930,7 +930,7 @@ configurarHoja(
 );
 
 
-/* Título */
+/* TÃ­tulo */
 
 colocarTitulo(
     $hoja,
@@ -941,7 +941,7 @@ colocarTitulo(
 );
 
 
-/* Subtítulo */
+/* SubtÃ­tulo */
 
 colocarSubtitulo(
     $hoja,
@@ -1011,11 +1011,11 @@ estiloTabla(
 );
 
 
-/* Información */
+/* InformaciÃ³n */
 
 $hoja->setCellValue(
     "D4",
-    "Información del reporte"
+    "InformaciÃ³n del reporte"
 );
 
 $hoja->mergeCells(
@@ -1032,7 +1032,7 @@ estiloResumenEncabezado(
 
 $hoja->setCellValue(
     "D5",
-    "Fecha de generación"
+    "Fecha de generaciÃ³n"
 );
 
 $hoja->mergeCells(
@@ -1079,7 +1079,7 @@ $hoja->setCellValue(
 
 $hoja->setCellValue(
     "D8",
-    "Área"
+    "Ãrea"
 );
 
 $hoja->mergeCells(
@@ -1144,7 +1144,7 @@ configurarHoja(
 );
 
 
-/* Título */
+/* TÃ­tulo */
 
 colocarTitulo(
     $hoja,
@@ -1171,11 +1171,11 @@ $encabezados = [
 
     "Ticket",
     "Solicitante",
-    "Área",
+    "Ãrea",
     "Problema",
     "Estado",
     "Ingeniero",
-    "Fecha de creación",
+    "Fecha de creaciÃ³n",
     "Fecha de cierre"
 
 ];
@@ -1344,7 +1344,7 @@ foreach (
 }
 
 
-/* Filtro automático */
+/* Filtro automÃ¡tico */
 
 if (!empty($tickets)) {
 
@@ -1371,7 +1371,7 @@ configurarHoja(
 );
 
 
-/* Título */
+/* TÃ­tulo */
 
 colocarTitulo(
     $hoja,
@@ -1382,12 +1382,12 @@ colocarTitulo(
 );
 
 
-/* Subtítulo */
+/* SubtÃ­tulo */
 
 colocarSubtitulo(
     $hoja,
     "A2:C2",
-    "Tickets cerrados y promedio de tiempo de solución",
+    "Tickets cerrados y promedio de tiempo de soluciÃ³n",
     $azulTexto
 );
 
@@ -1406,7 +1406,7 @@ $hoja->setCellValue(
 
 $hoja->setCellValue(
     "C4",
-    "Promedio de solución"
+    "Promedio de soluciÃ³n"
 );
 
 

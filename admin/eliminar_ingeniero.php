@@ -18,16 +18,16 @@ $csrfToken =
 
 
 /* =========================================
-   VALIDACIÓN DE ACCESO
+   VALIDACIÃ“N DE ACCESO
 ========================================= */
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 
 $esAdministrador = true;
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 
 /* =========================================
@@ -160,7 +160,7 @@ try {
             http_response_code(403);
 
             exit(
-                "La solicitud no es válida o ha expirado."
+                "La solicitud no es vÃ¡lida o ha expirado."
             );
         }
 
@@ -617,19 +617,19 @@ try {
     <div class="encabezado-principal">
 
         <img
-            src="assets/img/discusion.png"
-            alt="Gestión"
+            src="../assets/img/discusion.png"
+            alt="GestiÃ³n"
             class="logo"
         >
 
         <div>
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
             </p>
 
         </div>
@@ -658,16 +658,16 @@ try {
 
 
         <a
-            href="logout.php"
+            href="../logout.php"
             class="salir"
         >
 
             <img
-                src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                src="../assets/img/apagar.png"
+                alt="Cerrar sesiÃ³n"
             >
 
-            Cerrar sesión
+            Cerrar sesiÃ³n
 
         </a>
 
@@ -695,7 +695,7 @@ try {
 
 
             <div class="icono">
-                🗑️
+                ðŸ—‘ï¸
             </div>
 
 
@@ -715,12 +715,12 @@ try {
 
                 <p class="mensaje">
 
-                    ¿Estás segura de que deseas eliminar
+                    Â¿EstÃ¡s segura de que deseas eliminar
                     este ingeniero del sistema?
 
                     <br><br>
 
-                    Esta acción no se puede deshacer.
+                    Esta acciÃ³n no se puede deshacer.
 
                 </p>
 
@@ -756,7 +756,7 @@ try {
                             class="boton eliminar"
                         >
 
-                            Sí, eliminar
+                            SÃ­, eliminar
 
                         </button>
 
@@ -779,7 +779,7 @@ try {
 
                     <br><br>
 
-                    Para conservar la información relacionada
+                    Para conservar la informaciÃ³n relacionada
                     con los tickets, primero deben mantenerse
                     los registros asociados.
 
@@ -793,7 +793,7 @@ try {
                         class="boton cancelar"
                     >
 
-                        ← Regresar
+                        â† Regresar
 
                     </a>
 
