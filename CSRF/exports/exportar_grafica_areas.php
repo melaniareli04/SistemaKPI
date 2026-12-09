@@ -1,43 +1,19 @@
 <?php
 
 session_start();
-
-/* =========================================================
-   VALIDACIÃ“N DE ACCESO
-========================================================= */
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
-/* =========================================================
-   BÃšFER DE SALIDA
-========================================================= */
-
 ob_start();
 
-
-/* =========================================================
-   CONEXIÃ“N
-========================================================= */
-
-require_once __DIR__ . "/../includes/conexion.php";
-
-
-/* =========================================================
-   LIMPIAR SALIDA DE conexion.php
-========================================================= */
+require_once __DIR__ . "/../../includes/conexion.php";
 
 ob_end_clean();
 
-
-/* =========================================================
-   PHPSPREADSHEET
-========================================================= */
-
-require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-
 use PhpOffice\PhpSpreadsheet\Chart\Chart;
 use PhpOffice\PhpSpreadsheet\Chart\Legend;
 use PhpOffice\PhpSpreadsheet\Chart\Title;
@@ -51,60 +27,71 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 
 /* =========================================================
-   OBTENER TICKETS ABIERTOS
-   Estados 1 y 3
+   OBTENER TICKETS POR ÃƒÂREA
 ========================================================= */
 
-$sqlAbiertos = "
-    SELECT COUNT(*)
-    FROM tickets
-    WHERE IdEstado IN (1,3)
-";
+try {
 
-$stmtAbiertos = $conexion->query($sqlAbiertos);
+    $sql = "
+        SELECT
+            u.Area,
+            COUNT(t.IdTicket) AS TotalTickets
+        FROM tickets t
+        INNER JOIN usuarios u
+            ON t.IdUsuario = u.IdUsuario
+        WHERE u.Area IS NOT NULL
+          AND TRIM(u.Area) <> ''
+        GROUP BY u.Area
+        ORDER BY TotalTickets DESC
+    ";
 
-$ticketsAbiertos = (int) $stmtAbiertos->fetchColumn();
+    $stmt = $conexion->query($sql);
+
+    $areas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+
+    http_response_code(500);
+
+    exit(
+        "Error al consultar los datos: " .
+        htmlspecialchars($e->getMessage())
+    );
+}
 
 
 /* =========================================================
-   OBTENER TICKETS CERRADOS
-   Estado 2
+   COMPROBAR SI EXISTEN DATOS
 ========================================================= */
 
-$sqlCerrados = "
-    SELECT COUNT(*)
-    FROM tickets
-    WHERE IdEstado = 2
-";
+if (empty($areas)) {
 
-$stmtCerrados = $conexion->query($sqlCerrados);
+    http_response_code(404);
 
-$ticketsCerrados = (int) $stmtCerrados->fetchColumn();
+    exit("No existen tickets con ÃƒÂ¡rea registrada.");
+}
 
 
 /* =========================================================
-   TOTAL
+   CALCULAR TOTALES
 ========================================================= */
 
-$totalTickets =
-    $ticketsAbiertos +
-    $ticketsCerrados;
+$totalTicketsArea = 0;
 
+$areaMayor = "Sin datos";
+$ticketsMayor = 0;
 
-/* =========================================================
-   PORCENTAJES
-========================================================= */
+foreach ($areas as $indice => $area) {
 
-$porcentajeAbiertos = 0;
-$porcentajeCerrados = 0;
+    $cantidad = (int)$area["TotalTickets"];
 
-if ($totalTickets > 0) {
+    $totalTicketsArea += $cantidad;
 
-    $porcentajeAbiertos =
-        $ticketsAbiertos / $totalTickets;
+    if ($indice === 0) {
 
-    $porcentajeCerrados =
-        $ticketsCerrados / $totalTickets;
+        $areaMayor = trim($area["Area"]);
+        $ticketsMayor = $cantidad;
+    }
 }
 
 
@@ -116,7 +103,7 @@ $spreadsheet = new Spreadsheet();
 
 $hoja = $spreadsheet->getActiveSheet();
 
-$hoja->setTitle("Tickets por estado");
+$hoja->setTitle("Tickets por ÃƒÂrea");
 
 
 /* =========================================================
@@ -132,14 +119,14 @@ $grisBorde = "9DA0A3";
 
 
 /* =========================================================
-   TÃTULO PRINCIPAL
+   TÃƒÂTULO PRINCIPAL
 ========================================================= */
 
 $hoja->mergeCells("A1:E1");
 
 $hoja->setCellValue(
     "A1",
-    "Tickets por Estado"
+    "Tickets por ÃƒÂrea"
 );
 
 $hoja->getStyle("A1:E1")->getFill()
@@ -154,25 +141,21 @@ $hoja->getStyle("A1:E1")->getFont()
     ->setARGB($blanco);
 
 $hoja->getStyle("A1:E1")->getAlignment()
-    ->setHorizontal(
-        Alignment::HORIZONTAL_CENTER
-    )
-    ->setVertical(
-        Alignment::VERTICAL_CENTER
-    );
+    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+    ->setVertical(Alignment::VERTICAL_CENTER);
 
 $hoja->getRowDimension(1)->setRowHeight(28);
 
 
 /* =========================================================
-   SUBTÃTULO
+   SUBTÃƒÂTULO / PERIODO
 ========================================================= */
 
 $hoja->mergeCells("A2:E2");
 
 $hoja->setCellValue(
     "A2",
-    "DistribuciÃ³n actual de tickets segÃºn su estado"
+    "DistribuciÃƒÂ³n de tickets registrados segÃƒÂºn el ÃƒÂ¡rea del solicitante"
 );
 
 $hoja->getStyle("A2:E2")->getFont()
@@ -182,12 +165,8 @@ $hoja->getStyle("A2:E2")->getFont()
     ->setARGB($azulOscuro);
 
 $hoja->getStyle("A2:E2")->getAlignment()
-    ->setHorizontal(
-        Alignment::HORIZONTAL_CENTER
-    )
-    ->setVertical(
-        Alignment::VERTICAL_CENTER
-    );
+    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+    ->setVertical(Alignment::VERTICAL_CENTER);
 
 $hoja->getRowDimension(2)->setRowHeight(22);
 
@@ -196,21 +175,9 @@ $hoja->getRowDimension(2)->setRowHeight(22);
    ENCABEZADOS DE LA TABLA
 ========================================================= */
 
-$hoja->setCellValue(
-    "A4",
-    "Estado"
-);
-
-$hoja->setCellValue(
-    "B4",
-    "Cantidad de Tickets"
-);
-
-$hoja->setCellValue(
-    "C4",
-    "Porcentaje"
-);
-
+$hoja->setCellValue("A4", "ÃƒÂrea");
+$hoja->setCellValue("B4", "Cantidad de Tickets");
+$hoja->setCellValue("C4", "Porcentaje");
 
 $hoja->getStyle("A4:C4")->getFill()
     ->setFillType(Fill::FILL_SOLID)
@@ -223,57 +190,59 @@ $hoja->getStyle("A4:C4")->getFont()
     ->setARGB($azulOscuro);
 
 $hoja->getStyle("A4:C4")->getAlignment()
-    ->setHorizontal(
-        Alignment::HORIZONTAL_CENTER
-    )
-    ->setVertical(
-        Alignment::VERTICAL_CENTER
-    );
+    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+    ->setVertical(Alignment::VERTICAL_CENTER);
 
 $hoja->getRowDimension(4)->setRowHeight(24);
 
 
 /* =========================================================
-   DATOS
+   INSERTAR DATOS
 ========================================================= */
 
-$hoja->setCellValue(
-    "A5",
-    "Abiertos"
-);
+$fila = 5;
 
-$hoja->setCellValue(
-    "B5",
-    $ticketsAbiertos
-);
+foreach ($areas as $area) {
 
-$hoja->setCellValue(
-    "C5",
-    $porcentajeAbiertos
-);
+    $nombreArea = trim($area["Area"]);
+
+    $cantidad = (int)$area["TotalTickets"];
+
+    $porcentaje = $totalTicketsArea > 0
+        ? $cantidad / $totalTicketsArea
+        : 0;
+
+    $hoja->setCellValue(
+        "A" . $fila,
+        $nombreArea
+    );
+
+    $hoja->setCellValue(
+        "B" . $fila,
+        $cantidad
+    );
+
+    $hoja->setCellValue(
+        "C" . $fila,
+        $porcentaje
+    );
+
+    $fila++;
+}
 
 
-$hoja->setCellValue(
-    "A6",
-    "Cerrados"
-);
+/* =========================================================
+   ÃƒÅ¡LTIMA FILA
+========================================================= */
 
-$hoja->setCellValue(
-    "B6",
-    $ticketsCerrados
-);
-
-$hoja->setCellValue(
-    "C6",
-    $porcentajeCerrados
-);
+$ultimaFila = $fila - 1;
 
 
 /* =========================================================
    FORMATO DE PORCENTAJES
 ========================================================= */
 
-$hoja->getStyle("C5:C6")
+$hoja->getStyle("C5:C" . $ultimaFila)
     ->getNumberFormat()
     ->setFormatCode("0.00%");
 
@@ -282,12 +251,10 @@ $hoja->getStyle("C5:C6")
    BORDES DE LA TABLA
 ========================================================= */
 
-$hoja->getStyle("A4:C6")
+$hoja->getStyle("A4:C" . $ultimaFila)
     ->getBorders()
     ->getAllBorders()
-    ->setBorderStyle(
-        Border::BORDER_THIN
-    )
+    ->setBorderStyle(Border::BORDER_THIN)
     ->getColor()
     ->setARGB($grisBorde);
 
@@ -296,28 +263,21 @@ $hoja->getStyle("A4:C6")
    RESUMEN
 ========================================================= */
 
-$hoja->setCellValue(
-    "D4",
-    "Resumen"
-);
+$hoja->setCellValue("E4", "Resumen");
 
-$hoja->getStyle("D4")->getFill()
+$hoja->getStyle("E4")->getFill()
     ->setFillType(Fill::FILL_SOLID)
     ->getStartColor()
     ->setARGB($azulPrincipal);
 
-$hoja->getStyle("D4")->getFont()
+$hoja->getStyle("E4")->getFont()
     ->setBold(true)
     ->getColor()
     ->setARGB($blanco);
 
-$hoja->getStyle("D4")->getAlignment()
-    ->setHorizontal(
-        Alignment::HORIZONTAL_CENTER
-    )
-    ->setVertical(
-        Alignment::VERTICAL_CENTER
-    );
+$hoja->getStyle("E4")->getAlignment()
+    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+    ->setVertical(Alignment::VERTICAL_CENTER);
 
 
 /* =========================================================
@@ -326,45 +286,32 @@ $hoja->getStyle("D4")->getAlignment()
 
 $hoja->setCellValue(
     "D5",
-    "Total de tickets"
+    "ÃƒÂrea con mayor recurrencia"
 );
 
 $hoja->setCellValue(
     "E5",
-    $totalTickets
+    $areaMayor
 );
-
 
 $hoja->setCellValue(
     "D6",
-    "Tickets abiertos"
+    "Tickets del ÃƒÂ¡rea principal"
 );
 
 $hoja->setCellValue(
     "E6",
-    $ticketsAbiertos
+    $ticketsMayor
 );
-
 
 $hoja->setCellValue(
     "D7",
-    "Tickets cerrados"
+    "Total de tickets con ÃƒÂ¡rea"
 );
 
 $hoja->setCellValue(
     "E7",
-    $ticketsCerrados
-);
-
-
-$hoja->setCellValue(
-    "D8",
-    "% de tickets cerrados"
-);
-
-$hoja->setCellValue(
-    "E8",
-    $porcentajeCerrados
+    $totalTicketsArea
 );
 
 
@@ -372,84 +319,69 @@ $hoja->setCellValue(
    FORMATO DEL RESUMEN
 ========================================================= */
 
-$hoja->getStyle("D5:E8")
+$hoja->getStyle("D5:E7")
     ->getBorders()
     ->getAllBorders()
-    ->setBorderStyle(
-        Border::BORDER_THIN
-    )
+    ->setBorderStyle(Border::BORDER_THIN)
     ->getColor()
     ->setARGB($grisBorde);
 
-
-$hoja->getStyle("D5:D8")->getFill()
+$hoja->getStyle("D5:D7")->getFill()
     ->setFillType(Fill::FILL_SOLID)
     ->getStartColor()
     ->setARGB($azulClaro);
 
-
-$hoja->getStyle("D5:D8")->getFont()
+$hoja->getStyle("D5:D7")->getFont()
     ->setBold(true)
     ->getColor()
     ->setARGB($azulOscuro);
 
-
-$hoja->getStyle("E5:E8")->getAlignment()
-    ->setHorizontal(
-        Alignment::HORIZONTAL_CENTER
-    )
-    ->setVertical(
-        Alignment::VERTICAL_CENTER
-    );
-
-
-$hoja->getStyle("E8")
-    ->getNumberFormat()
-    ->setFormatCode("0.00%");
+$hoja->getStyle("E5:E7")->getAlignment()
+    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+    ->setVertical(Alignment::VERTICAL_CENTER);
 
 
 /* =========================================================
-   ALINEACIÃ“N GENERAL
+   ALINEACIÃƒâ€œN GENERAL
 ========================================================= */
 
-$hoja->getStyle("A4:E8")
+$hoja->getStyle("A4:E" . $ultimaFila)
     ->getAlignment()
-    ->setVertical(
-        Alignment::VERTICAL_CENTER
-    );
+    ->setVertical(Alignment::VERTICAL_CENTER);
 
-
-$hoja->getStyle("B5:C6")
+$hoja->getStyle("B5:C" . $ultimaFila)
     ->getAlignment()
-    ->setHorizontal(
-        Alignment::HORIZONTAL_CENTER
-    );
+    ->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
 
 /* =========================================================
-   RANGOS PARA LA GRÃFICA
+   CONFIGURAR DATOS PARA LA GRÃƒÂFICA
 ========================================================= */
 
 /*
-   Se construyen mediante concatenaciÃ³n para evitar
-   que PHP interprete $A, $B, etc. como variables.
+   IMPORTANTE:
+   Las referencias de Excel se construyen mediante
+   concatenaciÃƒÂ³n para evitar que PHP interprete
+   $A, $B, etc. como variables.
 */
 
 $rangoCategorias =
-    "'Tickets por estado'!" .
-    '$A$5:$A$6';
+    "'Tickets por ÃƒÂrea'!" .
+    '$A$5:$A$' .
+    $ultimaFila;
 
 $rangoValores =
-    "'Tickets por estado'!" .
-    '$B$5:$B$6';
+    "'Tickets por ÃƒÂrea'!" .
+    '$B$5:$B$' .
+    $ultimaFila;
 
 $referenciaTitulo =
-    "'Tickets por estado'!" .
+    "'Tickets por ÃƒÂrea'!" .
     '$B$4';
 
 
 /* =========================================================
-   CATEGORÃAS
+   CATEGORÃƒÂAS
 ========================================================= */
 
 $categorias = [
@@ -458,7 +390,7 @@ $categorias = [
         DataSeriesValues::DATASERIES_TYPE_STRING,
         $rangoCategorias,
         null,
-        2
+        count($areas)
     )
 
 ];
@@ -474,7 +406,7 @@ $valores = [
         DataSeriesValues::DATASERIES_TYPE_NUMBER,
         $rangoValores,
         null,
-        2
+        count($areas)
     )
 
 ];
@@ -511,7 +443,7 @@ $series = new DataSeries(
 
 
 /* =========================================================
-   DIRECCIÃ“N DE LA GRÃFICA
+   DIRECCIÃƒâ€œN DE LA GRÃƒÂFICA
 ========================================================= */
 
 $series->setPlotDirection(
@@ -520,7 +452,7 @@ $series->setPlotDirection(
 
 
 /* =========================================================
-   ÃREA DE GRÃFICA
+   ÃƒÂREA DE GRÃƒÂFICA
 ========================================================= */
 
 $plotArea = new PlotArea(
@@ -541,20 +473,20 @@ $legend = new Legend(
 
 
 /* =========================================================
-   TÃTULO DE LA GRÃFICA
+   TÃƒÂTULO DE LA GRÃƒÂFICA
 ========================================================= */
 
 $titulo = new Title(
-    "DistribuciÃ³n de Tickets por Estado"
+    "Tickets por ÃƒÂrea"
 );
 
 
 /* =========================================================
-   CREAR GRÃFICA
+   CREAR GRÃƒÂFICA
 ========================================================= */
 
 $chart = new Chart(
-    "graficaTicketsEstado",
+    "graficaTicketsArea",
     $titulo,
     $legend,
     $plotArea,
@@ -566,7 +498,7 @@ $chart = new Chart(
 
 
 /* =========================================================
-   POSICIÃ“N DE LA GRÃFICA
+   POSICIÃƒâ€œN DE LA GRÃƒÂFICA
 ========================================================= */
 
 $chart->setTopLeftPosition("G4");
@@ -575,7 +507,7 @@ $chart->setBottomRightPosition("Q25");
 
 
 /* =========================================================
-   AGREGAR GRÃFICA A LA HOJA
+   AGREGAR GRÃƒÂFICA
 ========================================================= */
 
 $hoja->addChart($chart);
@@ -585,56 +517,26 @@ $hoja->addChart($chart);
    ANCHO DE COLUMNAS
 ========================================================= */
 
-$hoja->getColumnDimension("A")
-    ->setWidth(25);
+$hoja->getColumnDimension("A")->setWidth(32);
+$hoja->getColumnDimension("B")->setWidth(22);
+$hoja->getColumnDimension("C")->setWidth(16);
 
-$hoja->getColumnDimension("B")
-    ->setWidth(22);
+$hoja->getColumnDimension("D")->setWidth(30);
+$hoja->getColumnDimension("E")->setWidth(25);
 
-$hoja->getColumnDimension("C")
-    ->setWidth(16);
+$hoja->getColumnDimension("F")->setWidth(4);
 
-$hoja->getColumnDimension("D")
-    ->setWidth(28);
-
-$hoja->getColumnDimension("E")
-    ->setWidth(20);
-
-$hoja->getColumnDimension("F")
-    ->setWidth(4);
-
-$hoja->getColumnDimension("G")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("H")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("I")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("J")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("K")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("L")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("M")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("N")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("O")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("P")
-    ->setWidth(14);
-
-$hoja->getColumnDimension("Q")
-    ->setWidth(14);
+$hoja->getColumnDimension("G")->setWidth(14);
+$hoja->getColumnDimension("H")->setWidth(14);
+$hoja->getColumnDimension("I")->setWidth(14);
+$hoja->getColumnDimension("J")->setWidth(14);
+$hoja->getColumnDimension("K")->setWidth(14);
+$hoja->getColumnDimension("L")->setWidth(14);
+$hoja->getColumnDimension("M")->setWidth(14);
+$hoja->getColumnDimension("N")->setWidth(14);
+$hoja->getColumnDimension("O")->setWidth(14);
+$hoja->getColumnDimension("P")->setWidth(14);
+$hoja->getColumnDimension("Q")->setWidth(14);
 
 
 /* =========================================================
@@ -645,14 +547,14 @@ $hoja->freezePane("A5");
 
 
 /* =========================================================
-   OCULTAR CUADRÃCULA
+   CONFIGURACIÃƒâ€œN DE LA HOJA
 ========================================================= */
 
 $hoja->setShowGridlines(false);
 
 
 /* =========================================================
-   CELDA SELECCIONADA
+   CELDA SELECCIONADA AL ABRIR
 ========================================================= */
 
 $hoja->setSelectedCell("A1");
@@ -663,7 +565,7 @@ $hoja->setSelectedCell("A1");
 ========================================================= */
 
 $nombreArchivo =
-    "Grafica_Tickets_por_Estado_" .
+    "Grafica_Tickets_por_Area_" .
     date("Y-m-d_H-i-s") .
     ".xlsx";
 
@@ -699,15 +601,16 @@ header("Pragma: public");
 
 
 /* =========================================================
-   GENERAR ARCHIVO XLSX
+   GENERAR EXCEL
 ========================================================= */
 
 $writer = new Xlsx($spreadsheet);
 
 
 /*
-   Permite incluir la grÃ¡fica nativa
-   dentro del archivo Excel.
+   IMPORTANTE:
+   Permite que la grÃƒÂ¡fica se incluya
+   dentro del archivo XLSX.
 */
 
 $writer->setIncludeCharts(true);

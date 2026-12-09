@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 ob_end_clean();
 
 $meses = [
@@ -168,8 +168,8 @@ try {
     );
 
     die(
-        "No fue posible obtener la informaciÃ³n de la grÃ¡fica. " .
-        "Verifica la conexiÃ³n con la base de datos."
+        "No fue posible obtener la informaciÃƒÂ³n de la grÃƒÂ¡fica. " .
+        "Verifica la conexiÃƒÂ³n con la base de datos."
     );
 }
 
@@ -886,11 +886,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de GestiÃƒÂ³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
+                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
             </p>
 
         </div>
@@ -942,9 +942,9 @@ body {
 
                     Analiza el comportamiento mensual de las
                     solicitudes registradas en el sistema,
-                    identificando cuÃ¡ntas se encuentran abiertas,
-                    en atenciÃ³n y cerradas. La informaciÃ³n
-                    corresponde a los Ãºltimos 12 meses.
+                    identificando cuÃƒÂ¡ntas se encuentran abiertas,
+                    en atenciÃƒÂ³n y cerradas. La informaciÃƒÂ³n
+                    corresponde a los ÃƒÂºltimos 12 meses.
 
                 </p>
 
@@ -991,7 +991,7 @@ body {
             <div class="indicador">
 
                 <h3>
-                    Tickets en atenciÃ³n
+                    Tickets en atenciÃƒÂ³n
                 </h3>
 
                 <div class="valor atencion">
@@ -1027,7 +1027,7 @@ body {
             <div class="titulo-grafica-interior">
 
                 <h2>
-                    DistribuciÃ³n mensual de tickets
+                    DistribuciÃƒÂ³n mensual de tickets
                 </h2>
 
                 <p>
@@ -1058,17 +1058,17 @@ body {
                 class="regresar"
             >
 
-                Descargar grÃ¡fica en Excel
+                Descargar grÃƒÂ¡fica en Excel
 
             </a>
 
 
             <a
-                href="../reportes/graficas.php"
+                href="../../reportes/graficas.php"
                 class="regresar"
             >
 
-                â† Regresar a las grÃ¡ficas
+                Ã¢â€ Â Regresar a las grÃƒÂ¡ficas
 
             </a>
 
@@ -1126,7 +1126,7 @@ new Chart(contexto, {
             },
 
             {
-                label: "En atenciÃ³n",
+                label: "En atenciÃƒÂ³n",
 
                 data: datosAtencion,
 

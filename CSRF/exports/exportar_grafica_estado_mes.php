@@ -6,17 +6,17 @@ session_start();
    VALIDAR ACCESO
 ========================================================= */
 
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 /* =========================================================
-   EVITAR QUE conexion.php ENVÃE TEXTO AL EXCEL
+   EVITAR QUE conexion.php ENVÃƒÂE TEXTO AL EXCEL
 ========================================================= */
 
 ob_start();
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 
 ob_end_clean();
 
@@ -25,7 +25,7 @@ ob_end_clean();
    CARGAR PHPSPREADSHEET
 ========================================================= */
 
-require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -43,7 +43,7 @@ use PhpOffice\PhpSpreadsheet\Chart\DataSeriesValues;
 
 
 /* =========================================================
-   CONFIGURACIÃ“N
+   CONFIGURACIÃƒâ€œN
 ========================================================= */
 
 date_default_timezone_set("America/Mexico_City");
@@ -68,7 +68,7 @@ $meses = [
 try {
 
     /* =====================================================
-       OBTENER PERIODO DE LOS ÃšLTIMOS 12 MESES
+       OBTENER PERIODO DE LOS ÃƒÅ¡LTIMOS 12 MESES
     ===================================================== */
 
     $fechaInicio = new DateTime("first day of this month");
@@ -348,7 +348,7 @@ try {
 
 
     /* =====================================================
-       TÃTULO
+       TÃƒÂTULO
     ===================================================== */
 
     $hoja->mergeCells("A1:D1");
@@ -406,7 +406,7 @@ try {
 
 
     /* =====================================================
-       SUBTÃTULO
+       SUBTÃƒÂTULO
     ===================================================== */
 
     $hoja->mergeCells("A2:D2");
@@ -416,7 +416,7 @@ try {
 
         "A2",
 
-        "DistribuciÃ³n mensual de tickets segÃºn su estado"
+        "DistribuciÃƒÂ³n mensual de tickets segÃƒÂºn su estado"
 
     );
 
@@ -471,7 +471,7 @@ try {
 
     $hoja->setCellValue("B4", "Abiertos");
 
-    $hoja->setCellValue("C4", "En atenciÃ³n");
+    $hoja->setCellValue("C4", "En atenciÃƒÂ³n");
 
     $hoja->setCellValue("D4", "Cerrados");
 
@@ -700,7 +700,7 @@ try {
 
         "F7",
 
-        "Tickets en atenciÃ³n"
+        "Tickets en atenciÃƒÂ³n"
 
     );
 
@@ -826,7 +826,7 @@ try {
 
 
     /* =====================================================
-       REFERENCIAS DEL GRÃFICO
+       REFERENCIAS DEL GRÃƒÂFICO
     ===================================================== */
 
     /*
@@ -895,7 +895,7 @@ try {
 
 
     /* =====================================================
-       CATEGORÃAS
+       CATEGORÃƒÂAS
     ===================================================== */
 
     $categorias = [
@@ -1007,7 +1007,7 @@ try {
 
 
     /* =====================================================
-       SERIE PRINCIPAL DEL GRÃFICO
+       SERIE PRINCIPAL DEL GRÃƒÂFICO
     ===================================================== */
 
     $series = new DataSeries(
@@ -1051,7 +1051,7 @@ try {
 
 
     /* =====================================================
-       ÃREA DEL GRÃFICO
+       ÃƒÂREA DEL GRÃƒÂFICO
     ===================================================== */
 
     $plotArea = new PlotArea(
@@ -1083,7 +1083,7 @@ try {
 
 
     /* =====================================================
-       TÃTULO
+       TÃƒÂTULO
     ===================================================== */
 
     $title = new Title(
@@ -1094,7 +1094,7 @@ try {
 
 
     /* =====================================================
-       CREAR GRÃFICO
+       CREAR GRÃƒÂFICO
     ===================================================== */
 
     $chart = new Chart(
@@ -1119,7 +1119,7 @@ try {
 
 
     /* =====================================================
-       POSICIÃ“N DEL GRÃFICO
+       POSICIÃƒâ€œN DEL GRÃƒÂFICO
     ===================================================== */
 
     $chart->setTopLeftPosition("I4");
@@ -1150,7 +1150,7 @@ try {
 
 
     /* =====================================================
-       CONFIGURACIÃ“N FINAL
+       CONFIGURACIÃƒâ€œN FINAL
     ===================================================== */
 
     $hoja->freezePane("A5");
@@ -1230,7 +1230,7 @@ try {
     /*
        IMPORTANTE:
 
-       Esta lÃ­nea permite que el grÃ¡fico nativo
+       Esta lÃƒÂ­nea permite que el grÃƒÂ¡fico nativo
        se incluya dentro del archivo .xlsx.
     */
 
@@ -1265,7 +1265,7 @@ try {
 
         "No fue posible generar el archivo de Excel. " .
 
-        "Verifica la configuraciÃ³n de PhpSpreadsheet."
+        "Verifica la configuraciÃƒÂ³n de PhpSpreadsheet."
 
     );
 }

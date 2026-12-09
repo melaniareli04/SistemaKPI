@@ -4,23 +4,28 @@ session_start();
 
 /*
 =========================================================
-VALIDACIÃ“N DE ACCESO
+VALIDACIÃƒâ€œN DE ACCESO
 =========================================================
 */
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
+
+
+
 /*
 =========================================================
-CONEXIÃ“N A LA BASE DE DATOS
+CONEXIÃƒâ€œN A LA BASE DE DATOS
 =========================================================
 */
 
 ob_start();
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 
 ob_end_clean();
+
+date_default_timezone_set("America/Mexico_City");
 
 
 /*
@@ -29,7 +34,7 @@ PHPSPREADSHEET
 =========================================================
 */
 
-require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -45,82 +50,207 @@ use PhpOffice\PhpSpreadsheet\Chart\Title;
 
 /*
 =========================================================
-CONSULTA DE INGENIEROS
+FUNCIÃƒâ€œN PARA CONVERTIR SEGUNDOS
 =========================================================
 */
 
-$sql = "
-    SELECT
-        i.IdIngeniero,
-        i.Nombre AS Ingeniero,
+function convertirTiempo($segundos)
+{
+    if ($segundos === null) {
+        return "Sin datos";
+    }
 
-        COUNT(
-            CASE
-                WHEN t.IdEstado = 2
-                THEN t.IdTicket
-            END
-        ) AS TicketsCerrados
+    $segundos = (int)round($segundos);
 
-    FROM ingenieros i
+    $dias =
+        intdiv($segundos, 86400);
 
-    LEFT JOIN tickets t
-        ON t.IdIngeniero = i.IdIngeniero
+    $horas =
+        intdiv(
+            $segundos % 86400,
+            3600
+        );
 
-    GROUP BY
-        i.IdIngeniero,
-        i.Nombre
+    $minutos =
+        intdiv(
+            $segundos % 3600,
+            60
+        );
 
-    ORDER BY
-        TicketsCerrados DESC,
-        i.Nombre ASC
-";
+    $segundosRestantes =
+        $segundos % 60;
 
-$stmt = $conexion->query($sql);
 
-$ingenieros = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if ($dias > 0) {
+
+        return
+            $dias . " d " .
+            $horas . " h " .
+            $minutos . " min";
+
+    }
+
+
+    if ($horas > 0) {
+
+        return
+            $horas . " h " .
+            $minutos . " min";
+
+    }
+
+
+    if ($minutos > 0) {
+
+        return
+            $minutos . " min " .
+            $segundosRestantes . " s";
+
+    }
+
+
+    return
+        $segundosRestantes .
+        " segundos";
+}
 
 
 /*
 =========================================================
-CÃLCULOS
+CONSULTAR TIEMPOS
 =========================================================
 */
 
-$totalCerrados = 0;
+$sql = "
 
-foreach ($ingenieros as $ingeniero) {
+    SELECT
 
-    $totalCerrados +=
-        (int)$ingeniero["TicketsCerrados"];
-}
+        AVG(
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN TIME_TO_SEC(TiempoRespuesta)
+            END
+        ) AS PromedioRespuesta,
+
+        AVG(
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN TIME_TO_SEC(TiempoSolucion)
+            END
+        ) AS PromedioSolucion,
+
+        COUNT(
+            CASE
+                WHEN TiempoRespuesta IS NOT NULL
+                     AND TIME_TO_SEC(TiempoRespuesta) > 0
+                THEN 1
+            END
+        ) AS RegistrosRespuesta,
+
+        COUNT(
+            CASE
+                WHEN TiempoSolucion IS NOT NULL
+                     AND TIME_TO_SEC(TiempoSolucion) > 0
+                THEN 1
+            END
+        ) AS RegistrosSolucion
+
+    FROM tiemposticket
+
+";
 
 
-$ingenieroMayor = "Sin datos";
-$mayorCantidad = 0;
+$consulta =
+    $conexion->query($sql);
 
-foreach ($ingenieros as $ingeniero) {
 
-    $cantidad =
-        (int)$ingeniero["TicketsCerrados"];
+$resultado =
+    $consulta->fetch(
+        PDO::FETCH_ASSOC
+    );
 
-    if ($cantidad > $mayorCantidad) {
 
-        $mayorCantidad =
-            $cantidad;
+$respuesta =
+    $resultado["PromedioRespuesta"] !== null
+        ? (float)$resultado["PromedioRespuesta"]
+        : null;
 
-        $ingenieroMayor =
-            $ingeniero["Ingeniero"];
+
+$solucion =
+    $resultado["PromedioSolucion"] !== null
+        ? (float)$resultado["PromedioSolucion"]
+        : null;
+
+
+$registrosRespuesta =
+    (int)$resultado["RegistrosRespuesta"];
+
+
+$registrosSolucion =
+    (int)$resultado["RegistrosSolucion"];
+
+
+$respuestaFormato =
+    convertirTiempo(
+        $respuesta
+    );
+
+
+$solucionFormato =
+    convertirTiempo(
+        $solucion
+    );
+
+
+/*
+=========================================================
+CÃƒÂLCULOS DEL RESUMEN
+=========================================================
+*/
+
+$mayorTiempo = null;
+
+$nombreMayorTiempo = "Sin datos";
+
+if ($respuesta !== null && $solucion !== null) {
+
+    if ($respuesta >= $solucion) {
+
+        $mayorTiempo =
+            $respuesta;
+
+        $nombreMayorTiempo =
+            "Tiempo de respuesta";
+
+    } else {
+
+        $mayorTiempo =
+            $solucion;
+
+        $nombreMayorTiempo =
+            "Tiempo de soluciÃƒÂ³n";
+
     }
+
+} elseif ($respuesta !== null) {
+
+    $mayorTiempo =
+        $respuesta;
+
+    $nombreMayorTiempo =
+        "Tiempo de respuesta";
+
+} elseif ($solucion !== null) {
+
+    $mayorTiempo =
+        $solucion;
+
+    $nombreMayorTiempo =
+        "Tiempo de soluciÃƒÂ³n";
+
 }
-
-
-$porcentajeMayor =
-    $totalCerrados > 0
-        ? round(
-            ($mayorCantidad / $totalCerrados) * 100,
-            2
-        )
-        : 0;
 
 
 /*
@@ -129,13 +259,16 @@ CREAR LIBRO DE EXCEL
 =========================================================
 */
 
-$spreadsheet = new Spreadsheet();
+$spreadsheet =
+    new Spreadsheet();
+
 
 $sheet =
     $spreadsheet->getActiveSheet();
 
+
 $sheet->setTitle(
-    "Tickets por ingeniero"
+    "Tiempos promedio"
 );
 
 
@@ -146,16 +279,21 @@ COLORES DEL SISTEMA
 */
 
 $azulOscuro = "075DA6";
+
 $azul = "369DF7";
+
 $azulSuave = "BADDFC";
+
 $azulProfundo = "032645";
+
 $blanco = "FFFFFF";
+
 $gris = "9DA0A3";
 
 
 /*
 =========================================================
-TÃTULO
+TÃƒÂTULO
 =========================================================
 */
 
@@ -163,37 +301,54 @@ $sheet->mergeCells("A1:E1");
 
 $sheet->setCellValue(
     "A1",
-    "Tickets Cerrados por Ingeniero"
+    "Tiempo Promedio de Respuesta y SoluciÃƒÂ³n"
 );
 
-$sheet->getStyle("A1:E1")->applyFromArray([
+
+$sheet->getStyle(
+    "A1:E1"
+)->applyFromArray([
+
     "font" => [
+
         "bold" => true,
+
         "color" => [
             "rgb" => $blanco
         ],
+
         "size" => 16
+
     ],
 
     "fill" => [
+
         "fillType" => "solid",
+
         "startColor" => [
             "rgb" => $azulOscuro
         ]
+
     ],
 
     "alignment" => [
+
         "horizontal" => "center",
+
         "vertical" => "center"
+
     ]
+
 ]);
 
-$sheet->getRowDimension(1)->setRowHeight(30);
+
+$sheet->getRowDimension(1)
+    ->setRowHeight(30);
 
 
 /*
 =========================================================
-SUBTÃTULO
+SUBTÃƒÂTULO
 =========================================================
 */
 
@@ -201,25 +356,39 @@ $sheet->mergeCells("A2:E2");
 
 $sheet->setCellValue(
     "A2",
-    "Cantidad de tickets cerrados por cada ingeniero del sistema"
+    "ComparaciÃƒÂ³n de los tiempos promedio registrados en la base de datos"
 );
 
-$sheet->getStyle("A2:E2")->applyFromArray([
+
+$sheet->getStyle(
+    "A2:E2"
+)->applyFromArray([
+
     "font" => [
+
         "italic" => true,
+
         "color" => [
             "rgb" => $azulProfundo
         ],
+
         "size" => 11
+
     ],
 
     "alignment" => [
+
         "horizontal" => "center",
+
         "vertical" => "center"
+
     ]
+
 ]);
 
-$sheet->getRowDimension(2)->setRowHeight(22);
+
+$sheet->getRowDimension(2)
+    ->setRowHeight(22);
 
 
 /*
@@ -230,126 +399,158 @@ ENCABEZADOS DE LA TABLA
 
 $sheet->setCellValue(
     "A4",
-    "Ingeniero"
+    "Tipo de Tiempo"
 );
 
 $sheet->setCellValue(
     "B4",
-    "Tickets Cerrados"
+    "Promedio en Segundos"
 );
 
 $sheet->setCellValue(
     "C4",
-    "Porcentaje"
+    "Tiempo Promedio"
 );
 
-$sheet->getStyle("A4:C4")->applyFromArray([
+
+$sheet->getStyle(
+    "A4:C4"
+)->applyFromArray([
+
     "font" => [
+
         "bold" => true,
+
         "color" => [
             "rgb" => $azulProfundo
         ]
+
     ],
 
     "fill" => [
+
         "fillType" => "solid",
+
         "startColor" => [
             "rgb" => $azulSuave
         ]
+
     ],
 
     "alignment" => [
+
         "horizontal" => "center",
+
         "vertical" => "center"
+
     ],
 
     "borders" => [
+
         "allBorders" => [
+
             "borderStyle" => "thin",
+
             "color" => [
                 "rgb" => $gris
             ]
+
         ]
+
     ]
+
 ]);
 
 
 /*
 =========================================================
-DATOS
+DATOS DE RESPUESTA
 =========================================================
 */
 
-$fila = 5;
-
-foreach ($ingenieros as $ingeniero) {
-
-    $cantidad =
-        (int)$ingeniero["TicketsCerrados"];
-
-    $porcentaje =
-        $totalCerrados > 0
-            ? round(
-                ($cantidad / $totalCerrados) * 100,
-                2
-            )
-            : 0;
+$sheet->setCellValue(
+    "A5",
+    "Tiempo de respuesta"
+);
 
 
-    $sheet->setCellValue(
-        "A" . $fila,
-        $ingeniero["Ingeniero"]
-    );
-
-    $sheet->setCellValue(
-        "B" . $fila,
-        $cantidad
-    );
-
-    $sheet->setCellValue(
-        "C" . $fila,
-        $porcentaje / 100
-    );
+$sheet->setCellValue(
+    "B5",
+    $respuesta !== null
+        ? round($respuesta, 2)
+        : 0
+);
 
 
-    $sheet->getStyle(
-        "A" . $fila . ":C" . $fila
-    )->applyFromArray([
+$sheet->setCellValue(
+    "C5",
+    $respuestaFormato
+);
 
-        "borders" => [
-            "allBorders" => [
-                "borderStyle" => "thin",
-                "color" => [
-                    "rgb" => $gris
-                ]
+
+/*
+=========================================================
+DATOS DE SOLUCIÃƒâ€œN
+=========================================================
+*/
+
+$sheet->setCellValue(
+    "A6",
+    "Tiempo de soluciÃƒÂ³n"
+);
+
+
+$sheet->setCellValue(
+    "B6",
+    $solucion !== null
+        ? round($solucion, 2)
+        : 0
+);
+
+
+$sheet->setCellValue(
+    "C6",
+    $solucionFormato
+);
+
+
+/*
+=========================================================
+ESTILO DE LOS DATOS
+=========================================================
+*/
+
+$sheet->getStyle(
+    "A5:C6"
+)->applyFromArray([
+
+    "borders" => [
+
+        "allBorders" => [
+
+            "borderStyle" => "thin",
+
+            "color" => [
+                "rgb" => $gris
             ]
-        ],
 
-        "alignment" => [
-            "vertical" => "center"
         ]
-    ]);
+
+    ],
+
+    "alignment" => [
+
+        "vertical" => "center"
+
+    ]
+
+]);
 
 
-    $sheet->getStyle(
-        "B" . $fila
-    )->getAlignment()->setHorizontal(
-        "center"
-    );
-
-
-    $sheet->getStyle(
-        "C" . $fila
-    )->getNumberFormat()
-        ->setFormatCode("0.00%");
-
-
-    $fila++;
-}
-
-
-$ultimaFila =
-    max(5, $fila - 1);
+$sheet->getStyle(
+    "B5:B6"
+)->getAlignment()
+    ->setHorizontal("center");
 
 
 /*
@@ -368,113 +569,151 @@ $sheet->setCellValue(
     "Valor"
 );
 
+
 $sheet->setCellValue(
     "D5",
-    "Total de tickets cerrados"
+    "Registros de respuesta"
 );
 
 $sheet->setCellValue(
     "E5",
-    $totalCerrados
+    $registrosRespuesta
 );
+
 
 $sheet->setCellValue(
     "D6",
-    "Ingeniero con mÃ¡s cierres"
+    "Registros de soluciÃƒÂ³n"
 );
 
 $sheet->setCellValue(
     "E6",
-    $ingenieroMayor
+    $registrosSolucion
 );
+
 
 $sheet->setCellValue(
     "D7",
-    "Tickets del ingeniero principal"
+    "Mayor tiempo promedio"
 );
 
 $sheet->setCellValue(
     "E7",
-    $mayorCantidad
+    $nombreMayorTiempo
 );
+
 
 $sheet->setCellValue(
     "D8",
-    "% del total"
+    "Valor del mayor tiempo"
 );
 
 $sheet->setCellValue(
     "E8",
-    $porcentajeMayor / 100
+    $mayorTiempo !== null
+        ? convertirTiempo($mayorTiempo)
+        : "Sin datos"
 );
-
-
-$sheet->getStyle("D4:E4")->applyFromArray([
-    "font" => [
-        "bold" => true,
-        "color" => [
-            "rgb" => $azulProfundo
-        ]
-    ],
-
-    "fill" => [
-        "fillType" => "solid",
-        "startColor" => [
-            "rgb" => $azulSuave
-        ]
-    ],
-
-    "alignment" => [
-        "horizontal" => "center",
-        "vertical" => "center"
-    ],
-
-    "borders" => [
-        "allBorders" => [
-            "borderStyle" => "thin",
-            "color" => [
-                "rgb" => $gris
-            ]
-        ]
-    ]
-]);
-
-
-$sheet->getStyle("D5:E8")->applyFromArray([
-    "borders" => [
-        "allBorders" => [
-            "borderStyle" => "thin",
-            "color" => [
-                "rgb" => $gris
-            ]
-        ]
-    ],
-
-    "alignment" => [
-        "vertical" => "center"
-    ]
-]);
-
-
-$sheet->getStyle("E8")
-    ->getNumberFormat()
-    ->setFormatCode("0.00%");
 
 
 /*
 =========================================================
-ESTILOS GENERALES
+ESTILO DEL RESUMEN
 =========================================================
 */
 
 $sheet->getStyle(
-    "A4:E" . $ultimaFila
-)->getFont()->setName("Arial");
+    "D4:E4"
+)->applyFromArray([
+
+    "font" => [
+
+        "bold" => true,
+
+        "color" => [
+            "rgb" => $azulProfundo
+        ]
+
+    ],
+
+    "fill" => [
+
+        "fillType" => "solid",
+
+        "startColor" => [
+            "rgb" => $azulSuave
+        ]
+
+    ],
+
+    "alignment" => [
+
+        "horizontal" => "center",
+
+        "vertical" => "center"
+
+    ],
+
+    "borders" => [
+
+        "allBorders" => [
+
+            "borderStyle" => "thin",
+
+            "color" => [
+                "rgb" => $gris
+            ]
+
+        ]
+
+    ]
+
+]);
 
 
 $sheet->getStyle(
-    "A4:E" . $ultimaFila
-)->getFont()->setSize(10);
+    "D5:E8"
+)->applyFromArray([
+
+    "borders" => [
+
+        "allBorders" => [
+
+            "borderStyle" => "thin",
+
+            "color" => [
+                "rgb" => $gris
+            ]
+
+        ]
+
+    ],
+
+    "alignment" => [
+
+        "vertical" => "center"
+
+    ]
+
+]);
+
+
+/*
+=========================================================
+FUENTE
+=========================================================
+*/
+
+$sheet->getStyle(
+    "A4:E8"
+)->getFont()
+    ->setName("Arial");
+
+
+$sheet->getStyle(
+    "A4:E8"
+)->getFont()
+    ->setSize(10);
 
 
 /*
@@ -484,16 +723,16 @@ ANCHO DE COLUMNAS
 */
 
 $sheet->getColumnDimension("A")
-    ->setWidth(28);
+    ->setWidth(27);
 
 $sheet->getColumnDimension("B")
-    ->setWidth(19);
+    ->setWidth(23);
 
 $sheet->getColumnDimension("C")
-    ->setWidth(15);
+    ->setWidth(27);
 
 $sheet->getColumnDimension("D")
-    ->setWidth(31);
+    ->setWidth(29);
 
 $sheet->getColumnDimension("E")
     ->setWidth(25);
@@ -501,61 +740,83 @@ $sheet->getColumnDimension("E")
 
 /*
 =========================================================
-REFERENCIAS PARA LA GRÃFICA
+REFERENCIAS DE LA GRÃƒÂFICA
 =========================================================
 
-IMPORTANTE:
 Se utilizan concatenaciones para evitar que PHP
 interprete $A, $B, etc. como variables.
 =========================================================
 */
 
 $rangoCategorias =
-    "'Tickets por ingeniero'!" .
-    '$A$5:$A$' .
-    $ultimaFila;
+    "'Tiempos promedio'!" .
+    '$A$5:$A$6';
+
 
 $rangoValores =
-    "'Tickets por ingeniero'!" .
-    '$B$5:$B$' .
-    $ultimaFila;
+    "'Tiempos promedio'!" .
+    '$B$5:$B$6';
+
 
 $referenciaTitulo =
-    "'Tickets por ingeniero'!" .
+    "'Tiempos promedio'!" .
     '$B$4';
 
 
 /*
 =========================================================
-VALORES DE LA GRÃFICA
+DATOS DE LA GRÃƒÂFICA
 =========================================================
 */
 
 $categorias = [
+
     new DataSeriesValues(
+
         "String",
+
         $rangoCategorias,
+
         null,
-        count($ingenieros)
+
+        2
+
     )
+
 ];
+
 
 $valores = [
+
     new DataSeriesValues(
+
         "Number",
+
         $rangoValores,
+
         null,
-        count($ingenieros)
+
+        2
+
     )
+
 ];
 
+
 $etiqueta = [
+
     new DataSeriesValues(
+
         "String",
+
         $referenciaTitulo,
+
         null,
+
         1
+
     )
+
 ];
 
 
@@ -566,43 +827,53 @@ SERIE DE DATOS
 */
 
 $series = new DataSeries(
+
     DataSeries::TYPE_BARCHART,
+
     DataSeries::GROUPING_CLUSTERED,
-    range(
-        0,
-        count($valores) - 1
-    ),
+
+    [0],
+
     $etiqueta,
+
     $categorias,
+
     $valores
+
 );
 
 
 /*
 =========================================================
-DIRECCIÃ“N DE LAS BARRAS
+DIRECCIÃƒâ€œN DE LAS BARRAS
 =========================================================
 */
 
 $series->setPlotDirection(
-    DataSeries::DIRECTION_BAR
+    DataSeries::DIRECTION_COL
 );
 
 
 /*
 =========================================================
-ÃREA DE LA GRÃFICA
+ÃƒÂREA DE LA GRÃƒÂFICA
 =========================================================
 */
 
-$layout = new Layout();
+$layout =
+    new Layout();
 
-$plotArea = new PlotArea(
-    $layout,
-    [
-        $series
-    ]
-);
+
+$plotArea =
+    new PlotArea(
+
+        $layout,
+
+        [
+            $series
+        ]
+
+    );
 
 
 /*
@@ -611,107 +882,142 @@ LEYENDA
 =========================================================
 */
 
-$legend = new Legend(
-    Legend::POSITION_BOTTOM,
-    null,
-    false
-);
+$legend =
+    new Legend(
+
+        Legend::POSITION_BOTTOM,
+
+        null,
+
+        false
+
+    );
 
 
 /*
 =========================================================
-TÃTULO DE LA GRÃFICA
+TÃƒÂTULO DE LA GRÃƒÂFICA
 =========================================================
 */
 
-$tituloGrafica = new Title(
-    "Tickets Cerrados por Ingeniero"
-);
+$tituloGrafica =
+    new Title(
+        "Tiempo Promedio de Respuesta y SoluciÃƒÂ³n"
+    );
 
 
 /*
 =========================================================
-CREAR GRÃFICA
+CREAR GRÃƒÂFICA
 =========================================================
 */
 
 $chart = new Chart(
-    "ticketsIngeniero",
+
+    "tiemposPromedio",
+
     $tituloGrafica,
+
     $legend,
+
     $plotArea,
+
     true
+
 );
 
 
 /*
 =========================================================
-POSICIÃ“N Y TAMAÃ‘O
+POSICIÃƒâ€œN Y TAMAÃƒâ€˜O
 =========================================================
 */
 
-$chart->setTopLeftPosition("G4");
+$chart->setTopLeftPosition(
+    "G4"
+);
 
-$chart->setBottomRightPosition("Q25");
+$chart->setBottomRightPosition(
+    "Q25"
+);
 
 
 /*
 =========================================================
-AGREGAR GRÃFICA A LA HOJA
+AGREGAR GRÃƒÂFICA
 =========================================================
 */
 
-$sheet->addChart($chart);
+$sheet->addChart(
+    $chart
+);
 
 
 /*
 =========================================================
-CONFIGURACIÃ“N FINAL
+CONFIGURACIÃƒâ€œN FINAL
 =========================================================
 */
 
-$sheet->freezePane("A5");
+$sheet->freezePane(
+    "A5"
+);
 
-$sheet->setShowGridlines(false);
+$sheet->setShowGridlines(
+    false
+);
 
-$sheet->setSelectedCell("A1");
+$sheet->setSelectedCell(
+    "A1"
+);
 
 
 /*
 =========================================================
-LIMPIAR CUALQUIER SALIDA PREVIA
+LIMPIAR SALIDA PREVIA
 =========================================================
 */
 
 while (ob_get_level() > 0) {
+
     ob_end_clean();
+
 }
 
 
 /*
 =========================================================
-DESCARGA DEL ARCHIVO
+NOMBRE DEL ARCHIVO
 =========================================================
 */
 
 $fecha =
     date("Y-m-d_H-i-s");
 
+
 $nombreArchivo =
-    "Grafica_Tickets_por_Ingeniero_" .
+    "Grafica_Tiempos_Respuesta_y_Solucion_" .
     $fecha .
     ".xlsx";
 
 
+/*
+=========================================================
+HEADERS
+=========================================================
+*/
+
 header(
     "Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 );
+
 
 header(
     "Content-Disposition: attachment; filename=\"" .
     $nombreArchivo .
     "\""
 );
+
 
 header(
     "Cache-Control: max-age=0"
@@ -725,16 +1031,20 @@ GENERAR ARCHIVO XLSX
 */
 
 $writer =
-    new Xlsx($spreadsheet);
+    new Xlsx(
+        $spreadsheet
+    );
 
 
 /*
 IMPORTANTE:
-Permite que la grÃ¡fica nativa se incluya
-dentro del archivo Excel.
+Incluir la grÃƒÂ¡fica nativa de Excel.
 */
 
-$writer->setIncludeCharts(true);
+$writer->setIncludeCharts(
+    true
+);
+
 
 $writer->save(
     "php://output"

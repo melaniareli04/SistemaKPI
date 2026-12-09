@@ -1,12 +1,12 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 ob_end_clean();
 
 date_default_timezone_set("America/Mexico_City");
@@ -96,7 +96,7 @@ function obtenerDatosMensuales($conexion)
 
 
 /* =========================================================
-   ACTUALIZACIÃ“N AJAX
+   ACTUALIZACIÃƒâ€œN AJAX
    ========================================================= */
 
 if (isset($_GET["actualizar"])) {
@@ -115,7 +115,7 @@ if (isset($_GET["actualizar"])) {
         http_response_code(500);
 
         echo json_encode([
-            "error" => "No fue posible actualizar la grÃ¡fica."
+            "error" => "No fue posible actualizar la grÃƒÂ¡fica."
         ]);
     }
 
@@ -408,7 +408,7 @@ body {
 
 
 /* =========================================================
-   ICONO DE LA GRÃFICA
+   ICONO DE LA GRÃƒÂFICA
    ========================================================= */
 
 .icono-titulo {
@@ -452,7 +452,7 @@ body {
 
 
 /* =========================================================
-   TEXTO DE LA GRÃFICA
+   TEXTO DE LA GRÃƒÂFICA
    ========================================================= */
 
 .texto-titulo {
@@ -575,7 +575,7 @@ body {
 
 
 /* =========================================================
-   GRÃFICA
+   GRÃƒÂFICA
    ========================================================= */
 
 .grafica {
@@ -683,7 +683,7 @@ body {
 
 
 /* =========================================================
-   BOTÃ“N EXPORTAR
+   BOTÃƒâ€œN EXPORTAR
    ========================================================= */
 
 .boton-exportar {
@@ -746,7 +746,7 @@ body {
 
 
 /* =========================================================
-   ACTUALIZACIÃ“N
+   ACTUALIZACIÃƒâ€œN
    ========================================================= */
 
 .actualizacion {
@@ -905,7 +905,7 @@ body {
     }
 
 
-    /* ÃCONO DEL ENCABEZADO EN CELULAR */
+    /* ÃƒÂCONO DEL ENCABEZADO EN CELULAR */
 
     .icono-encabezado {
 
@@ -976,11 +976,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de GestiÃƒÂ³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
+                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
             </p>
 
         </div>
@@ -1010,7 +1010,7 @@ body {
 
 
         <!-- =================================================
-             TITULO DE LA GRÃFICA
+             TITULO DE LA GRÃƒÂFICA
              ================================================= -->
 
         <div class="titulo-grafica">
@@ -1034,7 +1034,7 @@ body {
 
                 <p class="descripcion">
                     Cantidad de tickets registrados durante los
-                    Ãºltimos 12 meses.
+                    ÃƒÂºltimos 12 meses.
                 </p>
 
             </div>
@@ -1066,7 +1066,7 @@ body {
             <div class="indicador">
 
                 <span>
-                    Mes con mÃ¡s solicitudes
+                    Mes con mÃƒÂ¡s solicitudes
                 </span>
 
                 <strong
@@ -1083,7 +1083,7 @@ body {
 
 
         <!-- =================================================
-             GRÃFICA
+             GRÃƒÂFICA
              ================================================= -->
 
         <div
@@ -1103,13 +1103,13 @@ body {
             Descargar Grafica en Excel
         </a>
 
-        <a href="../reportes/graficas.php" class="boton-exportar">
+        <a href="../../reportes/graficas.php" class="boton-exportar">
    Regresar a Graficas
 </a>
 
 
         <!-- =================================================
-             ACTUALIZACIÃ“N
+             ACTUALIZACIÃƒâ€œN
              ================================================= -->
 
         <div
@@ -1133,7 +1133,7 @@ let datos =
 
 
 /* =========================================================
-   DIBUJAR GRÃFICA
+   DIBUJAR GRÃƒÂFICA
    ========================================================= */
 
 function dibujarGrafica(datos) {
@@ -1191,7 +1191,7 @@ function dibujarGrafica(datos) {
 
 
     /* =====================================================
-       VALOR MÃXIMO
+       VALOR MÃƒÂXIMO
        ===================================================== */
 
     const maximo =
@@ -1318,7 +1318,7 @@ function dibujarGrafica(datos) {
 
 
     /* =====================================================
-       HORA DE ACTUALIZACIÃ“N
+       HORA DE ACTUALIZACIÃƒâ€œN
        ===================================================== */
 
     document.getElementById(
@@ -1340,7 +1340,7 @@ dibujarGrafica(datos);
 
 
 /* =========================================================
-   ACTUALIZACIÃ“N AUTOMÃTICA
+   ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
    ========================================================= */
 
 setInterval(async function() {
@@ -1387,7 +1387,7 @@ setInterval(async function() {
     } catch (error) {
 
         console.error(
-            "No se pudo actualizar la grÃ¡fica:",
+            "No se pudo actualizar la grÃƒÂ¡fica:",
             error
         );
 

@@ -3,24 +3,24 @@
 session_start();
 
 /* =========================================================
-   VALIDACIÃ“N DE ACCESO
+   VALIDACIÃƒâ€œN DE ACCESO
 ========================================================= */
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 /* =========================================================
-   BÃšFER DE SALIDA
+   BÃƒÅ¡FER DE SALIDA
 ========================================================= */
 
 ob_start();
 
 
 /* =========================================================
-   CONEXIÃ“N
+   CONEXIÃƒâ€œN
 ========================================================= */
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 
 
 /* =========================================================
@@ -34,7 +34,7 @@ ob_end_clean();
    PHPSPREADSHEET
 ========================================================= */
 
-require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../../vendor/autoload.php";
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -119,7 +119,7 @@ unset($problema);
 
 
 /* =========================================================
-   PROBLEMA MÃS RECURRENTE
+   PROBLEMA MÃƒÂS RECURRENTE
 ========================================================= */
 
 $problemaMayor = "Sin datos";
@@ -160,7 +160,7 @@ $grisBorde = "9DA0A3";
 
 
 /* =========================================================
-   TÃTULO PRINCIPAL
+   TÃƒÂTULO PRINCIPAL
 ========================================================= */
 
 $hoja->mergeCells("A1:E1");
@@ -193,14 +193,14 @@ $hoja->getRowDimension(1)->setRowHeight(28);
 
 
 /* =========================================================
-   SUBTÃTULO
+   SUBTÃƒÂTULO
 ========================================================= */
 
 $hoja->mergeCells("A2:E2");
 
 $hoja->setCellValue(
     "A2",
-    "DistribuciÃ³n de tickets segÃºn el problema registrado"
+    "DistribuciÃƒÂ³n de tickets segÃƒÂºn el problema registrado"
 );
 
 $hoja->getStyle("A2:E2")->getFont()
@@ -300,7 +300,7 @@ foreach ($problemas as $problema) {
 
 
 /* =========================================================
-   ÃšLTIMA FILA
+   ÃƒÅ¡LTIMA FILA
 ========================================================= */
 
 $ultimaFila = $fila - 1;
@@ -384,7 +384,7 @@ $hoja->setCellValue(
 
 $hoja->setCellValue(
     "D6",
-    "Problema mÃ¡s recurrente"
+    "Problema mÃƒÂ¡s recurrente"
 );
 
 $hoja->setCellValue(
@@ -466,7 +466,7 @@ $hoja->getStyle("E8")
 
 
 /* =========================================================
-   ALINEACIÃ“N GENERAL
+   ALINEACIÃƒâ€œN GENERAL
 ========================================================= */
 
 $hoja->getStyle("A4:E8")
@@ -489,13 +489,13 @@ if ($ultimaFila >= 5) {
 
 
 /* =========================================================
-   RANGOS PARA LA GRÃFICA
+   RANGOS PARA LA GRÃƒÂFICA
 ========================================================= */
 
 if (!empty($problemas)) {
 
     /*
-       Las referencias se construyen por concatenaciÃ³n
+       Las referencias se construyen por concatenaciÃƒÂ³n
        para evitar que PHP interprete $A, $B, etc.
        como variables.
     */
@@ -518,7 +518,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       CATEGORÃAS
+       CATEGORÃƒÂAS
     ===================================================== */
 
     $categorias = [
@@ -583,7 +583,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       DIRECCIÃ“N HORIZONTAL
+       DIRECCIÃƒâ€œN HORIZONTAL
     ===================================================== */
 
     $series->setPlotDirection(
@@ -592,7 +592,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       ÃREA DE GRÃFICA
+       ÃƒÂREA DE GRÃƒÂFICA
     ===================================================== */
 
     $plotArea = new PlotArea(
@@ -613,7 +613,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       TÃTULO
+       TÃƒÂTULO
     ===================================================== */
 
     $titulo = new Title(
@@ -622,7 +622,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       CREAR GRÃFICA
+       CREAR GRÃƒÂFICA
     ===================================================== */
 
     $chart = new Chart(
@@ -638,7 +638,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       POSICIÃ“N DE LA GRÃFICA
+       POSICIÃƒâ€œN DE LA GRÃƒÂFICA
     ===================================================== */
 
     $chart->setTopLeftPosition("G4");
@@ -647,7 +647,7 @@ if (!empty($problemas)) {
 
 
     /* =====================================================
-       AGREGAR GRÃFICA
+       AGREGAR GRÃƒÂFICA
     ===================================================== */
 
     $hoja->addChart($chart);
@@ -678,7 +678,7 @@ $hoja->getColumnDimension("F")
 
 
 /* =========================================================
-   COLUMNAS DE LA GRÃFICA
+   COLUMNAS DE LA GRÃƒÂFICA
 ========================================================= */
 
 $hoja->getColumnDimension("G")
@@ -723,7 +723,7 @@ $hoja->freezePane("A5");
 
 
 /* =========================================================
-   OCULTAR CUADRÃCULA
+   OCULTAR CUADRÃƒÂCULA
 ========================================================= */
 
 $hoja->setShowGridlines(false);
@@ -784,7 +784,7 @@ $writer = new Xlsx($spreadsheet);
 
 
 /*
-   Permite incluir la grÃ¡fica nativa
+   Permite incluir la grÃƒÂ¡fica nativa
    dentro del archivo XLSX.
 */
 

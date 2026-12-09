@@ -2,17 +2,17 @@
 
 session_start();
 
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 ob_end_clean();
 
 
 /* =====================================================
-   ACTUALIZACIÃ“N AJAX
+   ACTUALIZACIÃƒâ€œN AJAX
 ===================================================== */
 
 if (isset($_GET["actualizar"]) && $_GET["actualizar"] === "1") {
@@ -135,7 +135,7 @@ if ($totalTickets > 0) {
     <style>
 
         /* =====================================================
-           CONFIGURACIÃ“N GENERAL
+           CONFIGURACIÃƒâ€œN GENERAL
         ===================================================== */
 
         * {
@@ -331,7 +331,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CABECERA DE LA PÃGINA
+           CABECERA DE LA PÃƒÂGINA
         ===================================================== */
 
         .titulo-seccion {
@@ -496,7 +496,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÃ“N DESCARGAR
+           BOTÃƒâ€œN DESCARGAR
         ===================================================== */
 
         .boton-descargar {
@@ -539,7 +539,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÃ“N REGRESAR
+           BOTÃƒâ€œN REGRESAR
         ===================================================== */
 
         .boton-regresar {
@@ -692,7 +692,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÃFICA
+           CONTENEDOR DE GRÃƒÂFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -779,7 +779,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           GRÃFICA DE BARRAS
+           GRÃƒÂFICA DE BARRAS
         ===================================================== */
 
         .grafica {
@@ -896,7 +896,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           ACTUALIZACIÃ“N
+           ACTUALIZACIÃƒâ€œN
         ===================================================== */
 
         .actualizacion {
@@ -1175,11 +1175,11 @@ if ($totalTickets > 0) {
         <div>
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de GestiÃƒÂ³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
+                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
             </p>
 
         </div>
@@ -1208,13 +1208,13 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         TÃTULO Y ACCIONES
+         TÃƒÂTULO Y ACCIONES
     ================================================== -->
 
     <div class="titulo-seccion">
 
 
-        <!-- INFORMACIÃ“N -->
+        <!-- INFORMACIÃƒâ€œN -->
 
         <div class="titulo-informacion">
 
@@ -1273,7 +1273,7 @@ if ($totalTickets > 0) {
                     "
                 >
 
-                Descargar grÃ¡fica
+                Descargar grÃƒÂ¡fica
 
             </a>
 
@@ -1290,11 +1290,11 @@ if ($totalTickets > 0) {
             ?>
 
                 <a
-                    href="../kpi.php"
+                    href="../../kpi.php"
                     class="boton-superior boton-regresar"
                 >
 
-                    â† Regresar
+                    Ã¢â€ Â Regresar
 
                 </a>
 
@@ -1303,7 +1303,7 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="../reportes/graficas.php"
+                    href="../../reportes/graficas.php"
                     class="boton-superior boton-regresar"
                 >
 
@@ -1317,7 +1317,7 @@ if ($totalTickets > 0) {
                         "
                     >
 
-                    Regresar a grÃ¡ficas
+                    Regresar a grÃƒÂ¡ficas
 
                 </a>
 
@@ -1326,7 +1326,7 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="../ingeniero.php"
+                    href="../../ingeniero.php"
                     class="boton-superior boton-regresar"
                 >
 
@@ -1430,23 +1430,23 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         CONTENEDOR DE GRÃFICA
+         CONTENEDOR DE GRÃƒÂFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
 
 
-        <!-- ENCABEZADO DE LA GRÃFICA -->
+        <!-- ENCABEZADO DE LA GRÃƒÂFICA -->
 
         <div class="encabezado-grafica">
 
             <h2>
-                DistribuciÃ³n de tickets
+                DistribuciÃƒÂ³n de tickets
             </h2>
 
             <div class="etiqueta-grafica">
 
-                ActualizaciÃ³n automÃ¡tica
+                ActualizaciÃƒÂ³n automÃƒÂ¡tica
 
             </div>
 
@@ -1454,7 +1454,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             GRÃFICA
+             GRÃƒÂFICA
         ================================================== -->
 
         <div class="grafica">
@@ -1552,7 +1552,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             ACTUALIZACIÃ“N
+             ACTUALIZACIÃƒâ€œN
         ================================================== -->
 
         <div class="actualizacion">
@@ -1561,7 +1561,7 @@ if ($totalTickets > 0) {
                 class="indicador-actualizacion"
             ></span>
 
-            ActualizaciÃ³n automÃ¡tica cada 5 segundos
+            ActualizaciÃƒÂ³n automÃƒÂ¡tica cada 5 segundos
 
         </div>
 
@@ -1573,7 +1573,7 @@ if ($totalTickets > 0) {
 
 
 <!-- =====================================================
-     ACTUALIZACIÃ“N AUTOMÃTICA
+     ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
 ====================================================== -->
 
 <script>
@@ -1696,7 +1696,7 @@ function actualizarGrafica() {
     .catch(error => {
 
         console.error(
-            "No se pudieron actualizar las grÃ¡ficas:",
+            "No se pudieron actualizar las grÃƒÂ¡ficas:",
             error
         );
 

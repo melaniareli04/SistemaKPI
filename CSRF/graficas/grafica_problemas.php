@@ -2,10 +2,10 @@
 
 session_start();
 
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 requerirAdministrador();
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 
 if (ob_get_length()) {
     ob_end_clean();
@@ -40,7 +40,7 @@ function obtenerProblemas($conexion)
 
 
 /* =========================================================
-   ACTUALIZACIÃ“N AJAX
+   ACTUALIZACIÃƒâ€œN AJAX
 ========================================================= */
 
 if (
@@ -152,7 +152,7 @@ if (count($problemas) > 0) {
     <style>
 
         /* =====================================================
-           CONFIGURACIÃ“N GENERAL
+           CONFIGURACIÃƒâ€œN GENERAL
         ===================================================== */
 
         * {
@@ -351,7 +351,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           TÃTULO DE LA SECCIÃ“N
+           TÃƒÂTULO DE LA SECCIÃƒâ€œN
         ===================================================== */
 
         .titulo-seccion {
@@ -578,7 +578,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÃFICA
+           CONTENEDOR DE GRÃƒÂFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -813,7 +813,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           ACTUALIZACIÃ“N
+           ACTUALIZACIÃƒâ€œN
         ===================================================== */
 
         .actualizacion {
@@ -848,7 +848,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           BOTÃ“N EXPORTAR
+           BOTÃƒâ€œN EXPORTAR
         ===================================================== */
 
         .boton-exportar {
@@ -1202,11 +1202,11 @@ if (count($problemas) > 0) {
         <div class="texto-encabezado">
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de GestiÃƒÂ³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPIâ€™s
+                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
             </p>
 
         </div>
@@ -1235,7 +1235,7 @@ if (count($problemas) > 0) {
 
 
     <!-- =================================================
-         TÃTULO
+         TÃƒÂTULO
     ================================================== -->
 
     <div class="titulo-seccion">
@@ -1298,7 +1298,7 @@ if (count($problemas) > 0) {
         <div class="tarjeta">
 
             <h3>
-                Problema mÃ¡s recurrente
+                Problema mÃƒÂ¡s recurrente
             </h3>
 
             <div
@@ -1322,7 +1322,7 @@ if (count($problemas) > 0) {
 
 
     <!-- =================================================
-         GRÃFICA
+         GRÃƒÂFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
@@ -1335,7 +1335,7 @@ if (count($problemas) > 0) {
             </h2>
 
             <div class="etiqueta-grafica">
-                ActualizaciÃ³n automÃ¡tica
+                ActualizaciÃƒÂ³n automÃƒÂ¡tica
             </div>
 
         </div>
@@ -1435,13 +1435,13 @@ if (count($problemas) > 0) {
         </div>
 
 
-        <!-- ACTUALIZACIÃ“N -->
+        <!-- ACTUALIZACIÃƒâ€œN -->
 
         <div class="actualizacion">
 
             <span class="indicador-actualizacion"></span>
 
-            ActualizaciÃ³n automÃ¡tica cada 5 segundos
+            ActualizaciÃƒÂ³n automÃƒÂ¡tica cada 5 segundos
 
         </div>
 
@@ -1452,7 +1452,7 @@ if (count($problemas) > 0) {
             href="../exports/exportar_grafica_problemas.php"
             class="boton-exportar"
         >
-            Descargar grÃ¡fica en Excel
+            Descargar grÃƒÂ¡fica en Excel
         </a>
 
 
@@ -1465,8 +1465,8 @@ if (count($problemas) > 0) {
 
     <div class="regresar">
 
-        <a href="../reportes/graficas.php">
-            â† Regresar a grÃ¡ficas
+        <a href="../../reportes/graficas.php">
+            Ã¢â€ Â Regresar a grÃƒÂ¡ficas
         </a>
 
     </div>
@@ -1476,7 +1476,7 @@ if (count($problemas) > 0) {
 
 
 <!-- =====================================================
-     ACTUALIZACIÃ“N AUTOMÃTICA
+     ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
 ====================================================== -->
 
 <script>
@@ -1651,7 +1651,7 @@ function actualizarGrafica() {
         .catch(error => {
 
             console.error(
-                "Error al actualizar la grÃ¡fica:",
+                "Error al actualizar la grÃƒÂ¡fica:",
                 error
             );
 

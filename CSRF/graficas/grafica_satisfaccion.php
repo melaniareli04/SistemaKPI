@@ -2,19 +2,19 @@
 
 session_start();
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 
 
 /* =========================================================
-   VALIDACIÃ“N DE ACCESO
+   VALIDACIÃƒâ€œN DE ACCESO
 ========================================================= */
 
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 /* =========================================================
-   OBTENER SATISFACCIÃ“N POR ÃREA
+   OBTENER SATISFACCIÃƒâ€œN POR ÃƒÂREA
 ========================================================= */
 
 function obtenerSatisfaccion($conexion)
@@ -79,7 +79,7 @@ function obtenerSatisfaccion($conexion)
 
 
         /* =============================================
-           CLASIFICACIÃ“N
+           CLASIFICACIÃƒâ€œN
         ============================================= */
 
         if ($porcentaje > 80) {
@@ -107,7 +107,7 @@ function obtenerSatisfaccion($conexion)
 
 
 /* =========================================================
-   ACTUALIZACIÃ“N AJAX
+   ACTUALIZACIÃƒâ€œN AJAX
 ========================================================= */
 
 if (
@@ -165,7 +165,7 @@ try {
 
 
 /* =========================================================
-   DATOS PARA LA GRÃFICA
+   DATOS PARA LA GRÃƒÂFICA
 ========================================================= */
 
 $areas = [];
@@ -221,7 +221,7 @@ $porcentajeGeneral =
     >
 
     <title>
-        SatisfacciÃ³n por Ã¡rea
+        SatisfacciÃƒÂ³n por ÃƒÂ¡rea
     </title>
 
 
@@ -235,7 +235,7 @@ $porcentajeGeneral =
     <style>
 
         /* =====================================================
-           CONFIGURACIÃ“N GENERAL
+           CONFIGURACIÃƒâ€œN GENERAL
         ===================================================== */
 
         * {
@@ -406,7 +406,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           BOTÃ“N REGRESAR
+           BOTÃƒâ€œN REGRESAR
         ===================================================== */
 
         .boton-regresar {
@@ -464,7 +464,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           ENCABEZADO DE LA GRÃFICA
+           ENCABEZADO DE LA GRÃƒÂFICA
         ===================================================== */
 
         .encabezado-grafica {
@@ -561,7 +561,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           BOTÃ“N EXPORTAR
+           BOTÃƒâ€œN EXPORTAR
         ===================================================== */
 
         .boton-exportar {
@@ -739,7 +739,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           TARJETA DE GRÃFICA
+           TARJETA DE GRÃƒÂFICA
         ===================================================== */
 
         .tarjeta-grafica {
@@ -777,7 +777,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           CONTENEDOR DE LA GRÃFICA
+           CONTENEDOR DE LA GRÃƒÂFICA
         ===================================================== */
 
         .contenedor-grafica {
@@ -1097,12 +1097,12 @@ $porcentajeGeneral =
             <div class="encabezado-texto">
 
                 <h1>
-                    SatisfacciÃ³n por Ã¡rea
+                    SatisfacciÃƒÂ³n por ÃƒÂ¡rea
                 </h1>
 
                 <p>
-                    Sistema de GestiÃ³n de Solicitudes de AtenciÃ³n
-                    y ObtenciÃ³n de KPIâ€™s
+                    Sistema de GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n
+                    y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
                 </p>
 
             </div>
@@ -1111,10 +1111,10 @@ $porcentajeGeneral =
 
 
         <a
-            href="../reportes/graficas.php"
+            href="../../reportes/graficas.php"
             class="boton-regresar"
         >
-            â† Regresar
+            Ã¢â€ Â Regresar
         </a>
 
     </header>
@@ -1128,7 +1128,7 @@ $porcentajeGeneral =
 
 
         <!-- =================================================
-             TÃTULO + EXPORTAR
+             TÃƒÂTULO + EXPORTAR
         ================================================== -->
 
         <section class="encabezado-grafica">
@@ -1137,7 +1137,7 @@ $porcentajeGeneral =
 
                 <img
                     src="../assets/img/grafico.png"
-                    alt="SatisfacciÃ³n por Ã¡rea"
+                    alt="SatisfacciÃƒÂ³n por ÃƒÂ¡rea"
                 >
 
             </div>
@@ -1146,12 +1146,12 @@ $porcentajeGeneral =
             <div class="texto-titulo">
 
                 <h2>
-                    SatisfacciÃ³n por Ã¡rea
+                    SatisfacciÃƒÂ³n por ÃƒÂ¡rea
                 </h2>
 
                 <p>
                     Porcentaje de tickets cerrados respecto al total
-                    de solicitudes realizadas por cada Ã¡rea.
+                    de solicitudes realizadas por cada ÃƒÂ¡rea.
                 </p>
 
             </div>
@@ -1197,7 +1197,7 @@ $porcentajeGeneral =
                 </div>
 
                 <div class="indicador-descripcion">
-                    Tickets solicitados por las diferentes Ã¡reas.
+                    Tickets solicitados por las diferentes ÃƒÂ¡reas.
                 </div>
 
             </article>
@@ -1226,7 +1226,7 @@ $porcentajeGeneral =
             <article class="indicador">
 
                 <div class="indicador-titulo">
-                    SatisfacciÃ³n general
+                    SatisfacciÃƒÂ³n general
                 </div>
 
                 <div
@@ -1247,13 +1247,13 @@ $porcentajeGeneral =
 
 
         <!-- =================================================
-             GRÃFICA Y TABLA
+             GRÃƒÂFICA Y TABLA
         ================================================== -->
 
         <section class="tarjeta-grafica">
 
             <h3 class="titulo-grafica">
-                Porcentaje de satisfacciÃ³n por Ã¡rea
+                Porcentaje de satisfacciÃƒÂ³n por ÃƒÂ¡rea
             </h3>
 
 
@@ -1279,7 +1279,7 @@ $porcentajeGeneral =
                         <tr>
 
                             <th>
-                                Ãrea
+                                ÃƒÂrea
                             </th>
 
                             <th>
@@ -1291,7 +1291,7 @@ $porcentajeGeneral =
                             </th>
 
                             <th>
-                                SatisfacciÃ³n
+                                SatisfacciÃƒÂ³n
                             </th>
 
                             <th>
@@ -1357,8 +1357,8 @@ $porcentajeGeneral =
 
         <div class="pie">
 
-            Sistema de GestiÃ³n de Solicitudes de AtenciÃ³n
-            y ObtenciÃ³n de KPIâ€™s
+            Sistema de GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n
+            y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
 
         </div>
 
@@ -1376,7 +1376,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           CREAR GRÃFICA
+           CREAR GRÃƒÂFICA
         ===================================================== */
 
         function crearGrafica(datos) {
@@ -1427,7 +1427,7 @@ $porcentajeGeneral =
                             {
 
                                 label:
-                                    "SatisfacciÃ³n (%)",
+                                    "SatisfacciÃƒÂ³n (%)",
 
                                 data:
                                     porcentajes,
@@ -1548,7 +1548,7 @@ $porcentajeGeneral =
 
                                     display: true,
 
-                                    text: "Ãrea",
+                                    text: "ÃƒÂrea",
 
                                     color:
                                         "#032645",
@@ -1752,7 +1752,7 @@ $porcentajeGeneral =
 
 
         /* =====================================================
-           ACTUALIZACIÃ“N AUTOMÃTICA
+           ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
         ===================================================== */
 
         function actualizarGrafica() {
@@ -1799,7 +1799,7 @@ $porcentajeGeneral =
             .catch(function(error) {
 
                 console.error(
-                    "No fue posible actualizar la grÃ¡fica:",
+                    "No fue posible actualizar la grÃƒÂ¡fica:",
                     error
                 );
 
