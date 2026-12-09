@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.php");
@@ -77,7 +77,7 @@ try {
 
     http_response_code(500);
 
-    exit("Ocurrió un error al validar el acceso.");
+    exit("OcurriÃ³ un error al validar el acceso.");
 
 }
 

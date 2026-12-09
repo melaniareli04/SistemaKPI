@@ -20,7 +20,7 @@ $csrfToken =
 
 
 /* =========================================
-   VALIDACIÃ“N DE ACCESO
+   VALIDACIÃƒâ€œN DE ACCESO
    SOLO ADMINISTRADOR
 ========================================= */
 
@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es vÃ¡lida o ha expirado."
+            "La solicitud no es vÃƒÂ¡lida o ha expirado."
         );
     }
 
@@ -94,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $mensaje =
-            "Ingresa un correo electrÃ³nico vÃ¡lido.";
+            "Ingresa un correo electrÃƒÂ³nico vÃƒÂ¡lido.";
 
         $tipoMensaje = "error";
 
@@ -176,7 +176,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             $mensaje =
-                "OcurriÃ³ un error al registrar el ingeniero.";
+                "OcurriÃƒÂ³ un error al registrar el ingeniero.";
 
             $tipoMensaje = "error";
         }
@@ -185,12 +185,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 /* =========================================
-   CONFIGURACIÃ“N DE SESIÃ“N
+   CONFIGURACIÃƒâ€œN DE SESIÃƒâ€œN
 ========================================= */
 
 $tipoUsuario = "Administrador";
 
-$paginaRegresar = "admin.php";
+$paginaRegresar = "../CSRF/admin.php";
 
 ?>
 
@@ -514,7 +514,7 @@ $paginaRegresar = "admin.php";
 
 
         <p>
-            GestiÃ³n de Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
+            GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
         </p>
 
     </div>
@@ -544,9 +544,9 @@ $paginaRegresar = "admin.php";
 
         <a
             class="salir"
-            href="../logout.php"
+            href="../CSRF/logout.php"
         >
-            Cerrar sesiÃ³n
+            Cerrar sesiÃƒÂ³n
         </a>
 
     </div>
@@ -621,7 +621,7 @@ $paginaRegresar = "admin.php";
             <div class="campo">
 
                 <label for="correo">
-                    Correo electrÃ³nico
+                    Correo electrÃƒÂ³nico
                 </label>
 
 

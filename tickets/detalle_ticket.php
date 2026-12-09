@@ -123,7 +123,7 @@ function segundosATime($segundos)
 
 
 /* =========================================================
-   CALCULAR DURACIÃ“N DE UN SEGUIMIENTO
+   CALCULAR DURACIÃƒâ€œN DE UN SEGUIMIENTO
 ========================================================= */
 
 function calcularDuracion($inicio, $fin)
@@ -228,7 +228,7 @@ function obtenerUsuarioIngeniero(
 
 
 /* =========================================================
-   OBTENER INFORMACIÃ“N DEL INGENIERO
+   OBTENER INFORMACIÃƒâ€œN DEL INGENIERO
 ========================================================= */
 
 $ingenieroSesion =
@@ -242,7 +242,7 @@ $nombreIngenieroSesion =
 
 
 /* =========================================================
-   OBTENER NÃšMERO DEL TICKET
+   OBTENER NÃƒÅ¡MERO DEL TICKET
 ========================================================= */
 
 $numeroTicket =
@@ -259,7 +259,7 @@ if ($numeroTicket === "") {
 
 
 /* =========================================================
-   CONSULTAR INFORMACIÃ“N DEL TICKET
+   CONSULTAR INFORMACIÃƒâ€œN DEL TICKET
 ========================================================= */
 
 $sqlTicket = "
@@ -361,7 +361,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $error =
-            "La solicitud no es vÃ¡lida o ha expirado.";
+            "La solicitud no es vÃƒÂ¡lida o ha expirado.";
 
         $accion = "";
 
@@ -386,7 +386,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } elseif (!$idIngeniero) {
 
             $error =
-                "No se encontrÃ³ el ingeniero de la sesiÃ³n.";
+                "No se encontrÃƒÂ³ el ingeniero de la sesiÃƒÂ³n.";
 
         } elseif (
             !in_array(
@@ -561,7 +561,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } elseif (!$idIngeniero) {
 
             $error =
-                "No se encontrÃ³ el ingeniero de la sesiÃ³n.";
+                "No se encontrÃƒÂ³ el ingeniero de la sesiÃƒÂ³n.";
 
         } elseif ($comentarioCierre === "") {
 
@@ -574,7 +574,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ) {
 
             $error =
-                "Este ticket no estÃ¡ asignado a tu usuario.";
+                "Este ticket no estÃƒÂ¡ asignado a tu usuario.";
 
         } elseif (
             !in_array(
@@ -644,7 +644,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ) {
 
                     throw new RuntimeException(
-                        "El ticket ya no estÃ¡ asignado al ingeniero actual."
+                        "El ticket ya no estÃƒÂ¡ asignado al ingeniero actual."
                     );
                 }
 
@@ -654,13 +654,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ) {
 
                     throw new RuntimeException(
-                        "El ticket ya no estÃ¡ en estado de atenciÃ³n."
+                        "El ticket ya no estÃƒÂ¡ en estado de atenciÃƒÂ³n."
                     );
                 }
 
 
                 /* =================================================
-                   CERRAR SEGUIMIENTO DE ATENCIÃ“N
+                   CERRAR SEGUIMIENTO DE ATENCIÃƒâ€œN
                 ================================================= */
 
                 cerrarSeguimientoAnterior(
@@ -728,7 +728,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
                 /* =================================================
-                   CALCULAR TIEMPO REAL DE SOLUCIÃ“N
+                   CALCULAR TIEMPO REAL DE SOLUCIÃƒâ€œN
                 ================================================= */
 
                 $sqlTiempoSolucion = "
@@ -780,7 +780,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
                 /* =================================================
-                   GUARDAR TIEMPO DE SOLUCIÃ“N
+                   GUARDAR TIEMPO DE SOLUCIÃƒâ€œN
                 ================================================= */
 
                 $sqlTiempo = "
@@ -811,7 +811,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
                 /* =================================================
-                   CONFIRMAR TRANSACCIÃ“N
+                   CONFIRMAR TRANSACCIÃƒâ€œN
                 ================================================= */
 
                 $conexion->commit();
@@ -822,7 +822,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
                 /* =================================================
-                   ACTUALIZAR INFORMACIÃ“N DEL TICKET
+                   ACTUALIZAR INFORMACIÃƒâ€œN DEL TICKET
                 ================================================= */
 
                 $stmtTicket->execute([
@@ -866,7 +866,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } elseif (!$idIngeniero) {
 
             $error =
-                "No se encontrÃ³ el ingeniero de la sesiÃ³n.";
+                "No se encontrÃƒÂ³ el ingeniero de la sesiÃƒÂ³n.";
 
         } elseif (
             (int)$ticket["IdIngeniero"] !==
@@ -874,14 +874,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ) {
 
             $error =
-                "Este ticket no estÃ¡ asignado a tu usuario.";
+                "Este ticket no estÃƒÂ¡ asignado a tu usuario.";
 
         } elseif (
             (int)$ticket["IdEstado"] !== 2
         ) {
 
             $error =
-                "Este ticket no estÃ¡ cerrado.";
+                "Este ticket no estÃƒÂ¡ cerrado.";
 
         } else {
 
@@ -1134,7 +1134,7 @@ $idEstadoActual =
 if ($idEstadoActual === 1) {
 
     $estadoActualTexto =
-        "Ticket atendiÃ©ndose";
+        "Ticket atendiÃƒÂ©ndose";
 
     $estadoActualClase =
         "atendiendo";
@@ -1172,17 +1172,17 @@ if ($idEstadoActual === 1) {
 if ($tipoAcceso === "KPI") {
 
     $urlRegreso =
-        "kpi.php";
+        "../CSRF/kpi.php";
 
 } elseif ($tipoAcceso === "Gestion") {
 
     $urlRegreso =
-        "ingeniero.php";
+        "../CSRF/ingeniero.php";
 
 } elseif ($tipoAcceso === "Administrador") {
 
     $urlRegreso =
-        "admin.php";
+        "../CSRF/admin.php";
 
 } else {
 
@@ -1571,7 +1571,7 @@ html {
 
 
 /* =========================================================
-   INFORMACIÃ“N
+   INFORMACIÃƒâ€œN
 ========================================================= */
 
 .info-grid {
@@ -1698,7 +1698,7 @@ html {
 
 
 /* =========================================================
-   DESCRIPCIÃ“N
+   DESCRIPCIÃƒâ€œN
 ========================================================= */
 
 .descripcion-ticket {
@@ -2530,14 +2530,14 @@ html {
 
 
     <!-- =====================================================
-         INFORMACIÃ“N DEL TICKET
+         INFORMACIÃƒâ€œN DEL TICKET
     ====================================================== -->
 
     <div class="seccion">
 
         <h2 class="titulo-seccion">
 
-            InformaciÃ³n del ticket
+            InformaciÃƒÂ³n del ticket
 
         </h2>
 
@@ -2545,7 +2545,7 @@ html {
         <div class="info-grid">
 
 
-            <!-- NÃšMERO -->
+            <!-- NÃƒÅ¡MERO -->
 
             <div class="info-card">
 
@@ -2558,7 +2558,7 @@ html {
                     >
 
                     <span>
-                        NÃºmero de ticket
+                        NÃƒÂºmero de ticket
                     </span>
 
                 </span>
@@ -2611,7 +2611,7 @@ html {
             </div>
 
 
-            <!-- FECHA CREACIÃ“N -->
+            <!-- FECHA CREACIÃƒâ€œN -->
 
             <div class="info-card">
 
@@ -2624,7 +2624,7 @@ html {
                     >
 
                     <span>
-                        Fecha de creaciÃ³n
+                        Fecha de creaciÃƒÂ³n
                     </span>
 
                 </span>
@@ -2669,7 +2669,7 @@ html {
 
                         echo htmlspecialchars(
                             $ticket["Solicitante"]
-                            ?: "Sin informaciÃ³n"
+                            ?: "Sin informaciÃƒÂ³n"
                         );
 
                     ?>
@@ -2679,7 +2679,7 @@ html {
             </div>
 
 
-            <!-- ÃREA -->
+            <!-- ÃƒÂREA -->
 
             <div class="info-card">
 
@@ -2692,7 +2692,7 @@ html {
                     >
 
                     <span>
-                        Ãrea
+                        ÃƒÂrea
                     </span>
 
                 </span>
@@ -2703,7 +2703,7 @@ html {
 
                         echo htmlspecialchars(
                             $ticket["AreaSolicitante"]
-                            ?: "Sin Ã¡rea"
+                            ?: "Sin ÃƒÂ¡rea"
                         );
 
                     ?>
@@ -2771,7 +2771,7 @@ html {
 
                         echo htmlspecialchars(
                             $ticket["Problema"]
-                            ?: "Sin informaciÃ³n"
+                            ?: "Sin informaciÃƒÂ³n"
                         );
 
                     ?>
@@ -2858,13 +2858,13 @@ html {
 
 
         <!-- =================================================
-             DESCRIPCIÃ“N
+             DESCRIPCIÃƒâ€œN
         ================================================== -->
 
         <div class="descripcion-ticket">
 
             <strong>
-                DescripciÃ³n de la solicitud
+                DescripciÃƒÂ³n de la solicitud
             </strong>
 
             <?php
@@ -2872,7 +2872,7 @@ html {
                 echo nl2br(
                     htmlspecialchars(
                         $ticket["Descripcion"]
-                        ?: "Sin descripciÃ³n."
+                        ?: "Sin descripciÃƒÂ³n."
                     )
                 );
 
@@ -3119,7 +3119,7 @@ html {
                         <textarea
                             id="comentario_cierre"
                             name="comentario_cierre"
-                            placeholder="Escribe brevemente cÃ³mo se solucionÃ³ el problema..."
+                            placeholder="Escribe brevemente cÃƒÂ³mo se solucionÃƒÂ³ el problema..."
                             required
                         ></textarea>
 
@@ -3231,7 +3231,7 @@ html {
                     ) {
 
                         $estadoHistorial =
-                            "Ticket atendiÃ©ndose";
+                            "Ticket atendiÃƒÂ©ndose";
 
                         $claseHistorial =
                             "atendiendo";
@@ -3365,7 +3365,7 @@ html {
                                 <div class="timeline-data">
 
                                     <span class="timeline-label">
-                                        FinalizÃ³
+                                        FinalizÃƒÂ³
                                     </span>
 
                                     <strong>
@@ -3391,12 +3391,12 @@ html {
                                 </div>
 
 
-                                <!-- DURACIÃ“N -->
+                                <!-- DURACIÃƒâ€œN -->
 
                                 <div class="timeline-data">
 
                                     <span class="timeline-label">
-                                        DuraciÃ³n
+                                        DuraciÃƒÂ³n
                                     </span>
 
                                     <strong>
@@ -3440,7 +3440,7 @@ html {
                                             echo htmlspecialchars(
                                                 $usuarioMovimiento
                                                 ?: $ticket["Solicitante"]
-                                                ?: "Sin informaciÃ³n"
+                                                ?: "Sin informaciÃƒÂ³n"
                                             );
 
                                             ?>

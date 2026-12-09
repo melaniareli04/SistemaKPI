@@ -1,12 +1,12 @@
-﻿<?php
+<?php
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirAdministrador();
 ob_start();
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 ob_end_clean();
 
 if (!isset($_SESSION["csrf_token"])) {
@@ -1897,7 +1897,7 @@ if ($promedioSegundos !== null) {
             <!-- GESTIÓN DE INGENIEROS -->
 
             <a
-                href="gestion_ingenieros.php"
+                href="../admin/gestion_ingenieros.php"
                 class="boton-modulo"
             >
 
@@ -1930,7 +1930,7 @@ if ($promedioSegundos !== null) {
             <!-- GESTIÓN DE CUENTAS -->
 
             <a
-                href="gestion_cuentas.php"
+                href="../admin/gestion_cuentas.php"
                 class="boton-modulo"
             >
 
@@ -1963,7 +1963,7 @@ if ($promedioSegundos !== null) {
             <!-- CONSULTA DE TICKETS -->
 
             <a
-                href="consulta_tickets.php"
+                href="../tickets/consulta_tickets.php"
                 class="boton-modulo"
             >
 
@@ -2020,7 +2020,7 @@ if ($promedioSegundos !== null) {
             <!-- REPORTES -->
 
             <a
-                href="reportes.php"
+                href="../reportes/reportes.php"
                 class="boton-modulo"
             >
 
@@ -2054,7 +2054,7 @@ if ($promedioSegundos !== null) {
             <!-- GRÁFICAS / KPI -->
 
             <a
-                href="graficas.php"
+                href="../reportes/graficas.php"
                 class="boton-modulo"
             >
 
@@ -2106,7 +2106,7 @@ if ($promedioSegundos !== null) {
 
 
         <form
-            action="importar.php"
+            action="../tickets/importar.php"
             method="POST"
         >
         <input
@@ -2121,7 +2121,7 @@ if ($promedioSegundos !== null) {
                 class="boton-actualizar"
             >
 
-                ↻ &nbsp; Actualizar registros
+                ? &nbsp; Actualizar registros
 
             </button>
 

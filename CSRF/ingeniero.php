@@ -2,12 +2,12 @@
 
 session_start();
 
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirGestion();
 
 ob_start();
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 ob_end_clean();
 
 // DATOS DEL INGENIERO
@@ -383,7 +383,7 @@ function mostrarEstado($ticket)
     }
 
     if ($estado === 1) {
-        return "Ticket atendiéndose";
+        return "Ticket atendiÃ©ndose";
     }
 
     if ($estado === 2) {
@@ -430,7 +430,7 @@ function claseEstado($ticket)
     >
 
     <title>
-        Gestión de Tickets | Sistema KPI
+        GestiÃ³n de Tickets | Sistema KPI
     </title>
 
     <style>
@@ -600,7 +600,7 @@ header p{
 }
 
 #estadoSincronizacion:before{
-    content:"↻";
+    content:"â†»";
     font-size:17px;
     font-weight:bold;
 }
@@ -778,7 +778,7 @@ header p{
 }
 
 .icono-busqueda:before{
-    content:"⌕";
+    content:"âŒ•";
 }
 
 .selector-estado{
@@ -1065,7 +1065,7 @@ tbody tr:hover{
 
             <img
                 src="assets/img/administracion.png"
-                alt="Administración"
+                alt="AdministraciÃ³n"
             >
 
         </div>
@@ -1073,11 +1073,11 @@ tbody tr:hover{
         <div class="encabezado-info">
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
                 |
                 <span class="nombre-ingeniero">
                     <?= htmlspecialchars(
@@ -1100,7 +1100,7 @@ tbody tr:hover{
             alt="Salir"
         >
 
-        Cerrar sesión
+        Cerrar sesiÃ³n
 
     </a>
 
@@ -1109,7 +1109,7 @@ tbody tr:hover{
 <div class="contenedor">
 
     <div id="estadoSincronizacion">
-        Información del sistema lista.
+        InformaciÃ³n del sistema lista.
     </div>
 
     <!-- TARJETAS -->
@@ -1145,7 +1145,7 @@ tbody tr:hover{
         <div class="tarjeta">
 
             <h3>
-                Tiempo promedio de solución
+                Tiempo promedio de soluciÃ³n
             </h3>
 
             <div class="numero">
@@ -1250,7 +1250,7 @@ tbody tr:hover{
                     </th>
 
                     <th>
-                        Área
+                        Ãrea
                     </th>
 
                     <th>
@@ -1270,11 +1270,11 @@ tbody tr:hover{
                     </th>
 
                     <th>
-                        Fecha de creación
+                        Fecha de creaciÃ³n
                     </th>
 
                     <th>
-                        Acción
+                        AcciÃ³n
                     </th>
 
                 </tr>
@@ -1360,7 +1360,7 @@ tbody tr:hover{
 
                                 <?= htmlspecialchars(
                                     $ticket["Area"]
-                                    ?? "Sin área"
+                                    ?? "Sin Ã¡rea"
                                 ) ?>
 
                             </td>
@@ -1452,11 +1452,11 @@ tbody tr:hover{
                                 <a
                                     class="boton"
 
-                                    href="detalle_ticket.php?ticket=<?= urlencode(
+                                    href="../tickets/detalle_ticket.php?ticket=<?= urlencode(
                                         $ticket["NumeroTicket"]
                                     ) ?>"
                                 >
-                                    Gestionar&nbsp; →
+                                    Gestionar&nbsp; â†’
                                 </a>
 
                             </td>
@@ -1478,7 +1478,7 @@ tbody tr:hover{
                         class="sin-resultados"
                     >
                         No se encontraron tickets que
-                        coincidan con la búsqueda.
+                        coincidan con la bÃºsqueda.
                     </td>
 
                 </tr>
@@ -1686,7 +1686,7 @@ document.addEventListener(
             ) {
 
                 estado.textContent =
-                    "La información está actualizada.";
+                    "La informaciÃ³n estÃ¡ actualizada.";
 
                 estado.style.color =
                     "#247A3B";
@@ -1697,7 +1697,7 @@ document.addEventListener(
             sincronizando = true;
 
             estado.textContent =
-                "Verificando actualización automática...";
+                "Verificando actualizaciÃ³n automÃ¡tica...";
 
             estado.style.color =
                 "#667788";
@@ -1740,7 +1740,7 @@ document.addEventListener(
 
                         estado.textContent =
                             datos.mensaje ||
-                            "Información sincronizada automáticamente.";
+                            "InformaciÃ³n sincronizada automÃ¡ticamente.";
 
                         estado.style.color =
                             "#075DA6";
@@ -1750,7 +1750,7 @@ document.addEventListener(
 
                         estado.textContent =
                             datos.mensaje ||
-                            "No se pudo realizar la sincronización automática.";
+                            "No se pudo realizar la sincronizaciÃ³n automÃ¡tica.";
 
                         estado.style.color =
                             "#D32F2F";
@@ -1762,12 +1762,12 @@ document.addEventListener(
                 function (error) {
 
                     console.error(
-                        "Error de sincronización:",
+                        "Error de sincronizaciÃ³n:",
                         error
                     );
 
                     estado.textContent =
-                        "No fue posible realizar la sincronización automática.";
+                        "No fue posible realizar la sincronizaciÃ³n automÃ¡tica.";
 
                     estado.style.color =
                         "#D32F2F";

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 function verificarSesion()
 {
@@ -7,7 +7,7 @@ function verificarSesion()
         !isset($_SESSION["rol"]) ||
         !isset($_SESSION["tipoAcceso"])
     ) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }
@@ -48,7 +48,7 @@ function requerirAdministrador()
     verificarSesion();
 
     if (!esAdministrador()) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }
@@ -58,7 +58,7 @@ function requerirGestion()
     verificarSesion();
 
     if (!esIngenieroGestion()) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }
@@ -68,7 +68,7 @@ function requerirKPI()
     verificarSesion();
 
     if (!esIngenieroKPI()) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }
@@ -78,7 +78,7 @@ function requerirIngeniero()
     verificarSesion();
 
     if (!esIngeniero()) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }
@@ -93,7 +93,7 @@ function requerirAccesoOperativo()
         esIngenieroKPI();
 
     if (!$accesoValido) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }
@@ -103,7 +103,7 @@ function requerirAdministradorOKPI()
     verificarSesion();
 
     if (!esAdministrador() && !esIngenieroKPI()) {
-        header("Location: index.php");
+        header("Location: ../CSRF/index.php");
         exit;
     }
 }

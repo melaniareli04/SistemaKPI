@@ -1,12 +1,12 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/../includes/auth.php";
 
 requerirKPI();
 
 ob_start();
-require_once __DIR__ . "/includes/conexion.php";
+require_once __DIR__ . "/../includes/conexion.php";
 ob_end_clean();
 
 
@@ -32,7 +32,7 @@ function formatoTiempo($segundos)
     $resultado = "";
 
     if ($dias > 0) {
-        $resultado .= $dias . " día";
+        $resultado .= $dias . " dÃ­a";
 
         if ($dias != 1) {
             $resultado .= "s";
@@ -80,7 +80,7 @@ function formatoTiempoSolucion($segundos)
     $resultado = "";
 
     if ($dias > 0) {
-        $resultado .= $dias . " día";
+        $resultado .= $dias . " dÃ­a";
 
         if ($dias != 1) {
             $resultado .= "s";
@@ -1831,12 +1831,12 @@ body {
 
             <img
                 src="assets/img/apagar.png"
-                alt="Cerrar sesión"
+                alt="Cerrar sesiÃ³n"
                 class="icono-salir"
             >
 
             <span>
-                Cerrar Sesión
+                Cerrar SesiÃ³n
             </span>
 
         </a>
@@ -1858,9 +1858,9 @@ body {
     </h2>
 
     <p>
-        Consulta los principales indicadores de atención,
-        tiempos de respuesta, tiempos de solución e historial
-        de los tickets gestionados por el área de Sistemas.
+        Consulta los principales indicadores de atenciÃ³n,
+        tiempos de respuesta, tiempos de soluciÃ³n e historial
+        de los tickets gestionados por el Ã¡rea de Sistemas.
     </p>
 
 </section>
@@ -1921,7 +1921,7 @@ body {
 <!-- INFORMACION KPI -->
 
 <h2 class="titulo-seccion">
-    Información de KPI
+    InformaciÃ³n de KPI
 </h2>
 
 
@@ -1948,7 +1948,7 @@ body {
 
         <p class="descripcion-boton-kpi">
             Consulta los tiempos promedio
-            de atención de los tickets.
+            de atenciÃ³n de los tickets.
         </p>
 
 
@@ -1975,7 +1975,7 @@ body {
 
         <p class="descripcion-boton-kpi">
             Consulta los indicadores
-            de desempeño por ingeniero.
+            de desempeÃ±o por ingeniero.
         </p>
 
 
@@ -2069,11 +2069,11 @@ body {
             <img
                 src="assets/img/hora.png"
                 class="icono-kpi"
-                alt="Tiempo de solución"
+                alt="Tiempo de soluciÃ³n"
             >
 
             <h3>
-                Tiempo promedio de solución
+                Tiempo promedio de soluciÃ³n
             </h3>
 
 
@@ -2151,7 +2151,7 @@ body {
 
             <div class="movimiento">
 
-                No existen ingenieros de Gestión
+                No existen ingenieros de GestiÃ³n
                 registrados para mostrar KPI.
 
             </div>
@@ -2197,7 +2197,7 @@ body {
 
 
                     <p>
-                        Tiempo promedio de solución
+                        Tiempo promedio de soluciÃ³n
                     </p>
 
 
@@ -2404,7 +2404,7 @@ body {
                                             $estado === ""
                                         ) {
                                             $estado =
-                                                "En atención";
+                                                "En atenciÃ³n";
                                         }
 
                                     } elseif (
@@ -2569,7 +2569,7 @@ body {
         <div class="contenedor-busqueda">
 
             <span class="icono-busqueda">
-                🔍
+                ðŸ”
             </span>
 
 
@@ -2577,7 +2577,7 @@ body {
                 type="text"
                 id="busquedaTickets"
                 class="input-busqueda"
-                placeholder="Buscar ticket, solicitante, área, problema o ingeniero..."
+                placeholder="Buscar ticket, solicitante, Ã¡rea, problema o ingeniero..."
                 autocomplete="off"
             >
 
@@ -2635,7 +2635,7 @@ body {
                 </th>
 
                 <th>
-                    Área
+                    Ãrea
                 </th>
 
                 <th>
@@ -2651,11 +2651,11 @@ body {
                 </th>
 
                 <th>
-                    Fecha de creación
+                    Fecha de creaciÃ³n
                 </th>
 
                 <th>
-                    Acción
+                    AcciÃ³n
                 </th>
 
             </tr>
@@ -2708,7 +2708,7 @@ body {
                     if ($idEstado === 1) {
 
                         $estado =
-                            "En atención";
+                            "En atenciÃ³n";
 
                     } elseif (
                         $idEstado === 2
@@ -2760,7 +2760,7 @@ body {
                 }
 
 
-                /* Texto que usará la búsqueda */
+                /* Texto que usarÃ¡ la bÃºsqueda */
 
                 $textoBusqueda = strtolower(
                     ($ticket["NumeroTicket"] ?? "") . " " .
@@ -2772,7 +2772,7 @@ body {
                 );
 
 
-                /* Categoría del filtro */
+                /* CategorÃ­a del filtro */
 
                 if (
                     $idEstado === 2
@@ -2821,7 +2821,7 @@ body {
                         <?= htmlspecialchars(
                             $ticket["Solicitante"]
                             ??
-                            "Sin información",
+                            "Sin informaciÃ³n",
                             ENT_QUOTES,
                             "UTF-8"
                         ) ?>
@@ -2834,7 +2834,7 @@ body {
                         <?= htmlspecialchars(
                             $ticket["Area"]
                             ??
-                            "Sin información",
+                            "Sin informaciÃ³n",
                             ENT_QUOTES,
                             "UTF-8"
                         ) ?>
@@ -2847,7 +2847,7 @@ body {
                         <?= htmlspecialchars(
                             $ticket["Problema"]
                             ??
-                            "Sin información",
+                            "Sin informaciÃ³n",
                             ENT_QUOTES,
                             "UTF-8"
                         ) ?>
@@ -2930,7 +2930,7 @@ body {
                     <td>
 
                         <a
-                            href="detalle_ticket.php?ticket=<?= urlencode(
+                            href="../tickets/detalle_ticket.php?ticket=<?= urlencode(
                                 $ticket["NumeroTicket"]
                             ) ?>"
                             class="btn-ver"
@@ -3142,7 +3142,7 @@ function mostrarHistorial(id, boton)
             "mostrar"
         );
 
-        flecha.textContent = "−";
+        flecha.textContent = "âˆ’";
     }
 }
 
@@ -3178,7 +3178,7 @@ function mostrarTicketHistorial(id, boton)
             "mostrar"
         );
 
-        flecha.textContent = "−";
+        flecha.textContent = "âˆ’";
     }
 }
 

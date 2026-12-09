@@ -42,7 +42,7 @@ if ($filtroIngeniero !== "") {
     $parametros[":ingeniero"] = $filtroIngeniero;
 }
 
-/* ÃƒÂrea */
+/* ÃƒÆ’Ã‚Ârea */
 if ($filtroArea !== "") {
 
     $where[] = "u.Area = :area";
@@ -1052,11 +1052,11 @@ function formatoTiempo($segundos)
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de GestiÃƒÆ’Ã‚Â³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+                Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPI's
             </p>
 
         </div>
@@ -1081,15 +1081,15 @@ function formatoTiempo($segundos)
 
         <a
             class="salir"
-            href="../logout.php"
+            href="../CSRF/logout.php"
         >
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÂ³n"
+                alt="Cerrar sesiÃƒÆ’Ã‚Â³n"
             >
 
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesiÃƒÆ’Ã‚Â³n
 
         </a>
 
@@ -1120,7 +1120,7 @@ function formatoTiempo($segundos)
                     </h2>
 
                     <p>
-                        Consulta informaciÃƒÂ³n detallada y analiza el comportamiento de los tickets.
+                        Consulta informaciÃƒÆ’Ã‚Â³n detallada y analiza el comportamiento de los tickets.
                     </p>
 
                 </div>
@@ -1128,10 +1128,10 @@ function formatoTiempo($segundos)
             </div>
 
             <a
-                href="../admin.php"
+                href="../CSRF/admin.php"
                 class="boton-regresar"
             >
-                Ã¢â€ Â Regresar
+                ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Regresar
             </a>
 
         </div>
@@ -1224,7 +1224,7 @@ function formatoTiempo($segundos)
                 <div class="campo">
 
                     <label for="area">
-                        ÃƒÂrea
+                        ÃƒÆ’Ã‚Ârea
                     </label>
 
                     <select
@@ -1233,7 +1233,7 @@ function formatoTiempo($segundos)
                     >
 
                         <option value="">
-                            Todas las ÃƒÂ¡reas
+                            Todas las ÃƒÆ’Ã‚Â¡reas
                         </option>
 
                         <?php foreach ($areas as $area): ?>
@@ -1352,7 +1352,7 @@ function formatoTiempo($segundos)
                     href="../CSRF/exports/exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
                     class="boton boton-exportar"
                 >
-                    Ã°Å¸â€œÅ  Exportar a Excel
+                    ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Exportar a Excel
                 </a>
 
             </div>
@@ -1375,7 +1375,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                ÃƒÂrea
+                                ÃƒÆ’Ã‚Ârea
                             </th>
 
                             <th>
@@ -1391,7 +1391,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Fecha de creaciÃƒÂ³n
+                                Fecha de creaciÃƒÆ’Ã‚Â³n
                             </th>
 
                             <th>
@@ -1457,7 +1457,7 @@ function formatoTiempo($segundos)
 
                                     <td>
                                         <?= htmlspecialchars(
-                                            $ticket["Solicitante"] ?? "Sin informaciÃƒÂ³n",
+                                            $ticket["Solicitante"] ?? "Sin informaciÃƒÆ’Ã‚Â³n",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1465,7 +1465,7 @@ function formatoTiempo($segundos)
 
                                     <td>
                                         <?= htmlspecialchars(
-                                            $ticket["Area"] ?? "Sin ÃƒÂ¡rea",
+                                            $ticket["Area"] ?? "Sin ÃƒÆ’Ã‚Â¡rea",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1546,7 +1546,7 @@ function formatoTiempo($segundos)
                     </h3>
 
                     <p>
-                        Tickets cerrados y tiempo promedio de soluciÃƒÂ³n.
+                        Tickets cerrados y tiempo promedio de soluciÃƒÆ’Ã‚Â³n.
                     </p>
 
                 </div>
@@ -1571,7 +1571,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Tiempo promedio de soluciÃƒÂ³n
+                                Tiempo promedio de soluciÃƒÆ’Ã‚Â³n
                             </th>
 
                         </tr>
@@ -1589,7 +1589,7 @@ function formatoTiempo($segundos)
                                     colspan="3"
                                     style="text-align:center; padding:30px;"
                                 >
-                                    No hay informaciÃƒÂ³n disponible.
+                                    No hay informaciÃƒÆ’Ã‚Â³n disponible.
                                 </td>
 
                             </tr>

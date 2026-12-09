@@ -12,7 +12,7 @@ ob_end_clean();
 
 
 /* =====================================================
-   ACTUALIZACIÃƒâ€œN AJAX
+   ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N AJAX
 ===================================================== */
 
 if (isset($_GET["actualizar"]) && $_GET["actualizar"] === "1") {
@@ -135,7 +135,7 @@ if ($totalTickets > 0) {
     <style>
 
         /* =====================================================
-           CONFIGURACIÃƒâ€œN GENERAL
+           CONFIGURACIÃƒÆ’Ã¢â‚¬Å“N GENERAL
         ===================================================== */
 
         * {
@@ -331,7 +331,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CABECERA DE LA PÃƒÂGINA
+           CABECERA DE LA PÃƒÆ’Ã‚ÂGINA
         ===================================================== */
 
         .titulo-seccion {
@@ -496,7 +496,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÃƒâ€œN DESCARGAR
+           BOTÃƒÆ’Ã¢â‚¬Å“N DESCARGAR
         ===================================================== */
 
         .boton-descargar {
@@ -539,7 +539,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÃƒâ€œN REGRESAR
+           BOTÃƒÆ’Ã¢â‚¬Å“N REGRESAR
         ===================================================== */
 
         .boton-regresar {
@@ -692,7 +692,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÃƒÂFICA
+           CONTENEDOR DE GRÃƒÆ’Ã‚ÂFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -779,7 +779,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           GRÃƒÂFICA DE BARRAS
+           GRÃƒÆ’Ã‚ÂFICA DE BARRAS
         ===================================================== */
 
         .grafica {
@@ -896,7 +896,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           ACTUALIZACIÃƒâ€œN
+           ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N
         ===================================================== */
 
         .actualizacion {
@@ -1175,11 +1175,11 @@ if ($totalTickets > 0) {
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de GestiÃƒÆ’Ã‚Â³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
+                Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPIÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s
             </p>
 
         </div>
@@ -1208,13 +1208,13 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         TÃƒÂTULO Y ACCIONES
+         TÃƒÆ’Ã‚ÂTULO Y ACCIONES
     ================================================== -->
 
     <div class="titulo-seccion">
 
 
-        <!-- INFORMACIÃƒâ€œN -->
+        <!-- INFORMACIÃƒÆ’Ã¢â‚¬Å“N -->
 
         <div class="titulo-informacion">
 
@@ -1273,7 +1273,7 @@ if ($totalTickets > 0) {
                     "
                 >
 
-                Descargar grÃƒÂ¡fica
+                Descargar grÃƒÆ’Ã‚Â¡fica
 
             </a>
 
@@ -1290,11 +1290,11 @@ if ($totalTickets > 0) {
             ?>
 
                 <a
-                    href="../../kpi.php"
+                    href="../../CSRF/kpi.php"
                     class="boton-superior boton-regresar"
                 >
 
-                    Ã¢â€ Â Regresar
+                    ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Regresar
 
                 </a>
 
@@ -1317,7 +1317,7 @@ if ($totalTickets > 0) {
                         "
                     >
 
-                    Regresar a grÃƒÂ¡ficas
+                    Regresar a grÃƒÆ’Ã‚Â¡ficas
 
                 </a>
 
@@ -1326,7 +1326,7 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="../../ingeniero.php"
+                    href="../../CSRF/ingeniero.php"
                     class="boton-superior boton-regresar"
                 >
 
@@ -1430,23 +1430,23 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         CONTENEDOR DE GRÃƒÂFICA
+         CONTENEDOR DE GRÃƒÆ’Ã‚ÂFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
 
 
-        <!-- ENCABEZADO DE LA GRÃƒÂFICA -->
+        <!-- ENCABEZADO DE LA GRÃƒÆ’Ã‚ÂFICA -->
 
         <div class="encabezado-grafica">
 
             <h2>
-                DistribuciÃƒÂ³n de tickets
+                DistribuciÃƒÆ’Ã‚Â³n de tickets
             </h2>
 
             <div class="etiqueta-grafica">
 
-                ActualizaciÃƒÂ³n automÃƒÂ¡tica
+                ActualizaciÃƒÆ’Ã‚Â³n automÃƒÆ’Ã‚Â¡tica
 
             </div>
 
@@ -1454,7 +1454,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             GRÃƒÂFICA
+             GRÃƒÆ’Ã‚ÂFICA
         ================================================== -->
 
         <div class="grafica">
@@ -1552,7 +1552,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             ACTUALIZACIÃƒâ€œN
+             ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N
         ================================================== -->
 
         <div class="actualizacion">
@@ -1561,7 +1561,7 @@ if ($totalTickets > 0) {
                 class="indicador-actualizacion"
             ></span>
 
-            ActualizaciÃƒÂ³n automÃƒÂ¡tica cada 5 segundos
+            ActualizaciÃƒÆ’Ã‚Â³n automÃƒÆ’Ã‚Â¡tica cada 5 segundos
 
         </div>
 
@@ -1573,7 +1573,7 @@ if ($totalTickets > 0) {
 
 
 <!-- =====================================================
-     ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
+     ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N AUTOMÃƒÆ’Ã‚ÂTICA
 ====================================================== -->
 
 <script>
@@ -1696,7 +1696,7 @@ function actualizarGrafica() {
     .catch(error => {
 
         console.error(
-            "No se pudieron actualizar las grÃƒÂ¡ficas:",
+            "No se pudieron actualizar las grÃƒÆ’Ã‚Â¡ficas:",
             error
         );
 

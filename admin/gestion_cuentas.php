@@ -44,12 +44,12 @@ try {
 
 
 /* =========================================
-   CONFIGURACIÃ“N DE SESIÃ“N
+   CONFIGURACIÃƒâ€œN DE SESIÃƒâ€œN
 ========================================= */
 
-$paginaRegresar = "admin.php";
+$paginaRegresar = "../CSRF/admin.php";
 
-$textoRegresar = "â† Regresar al panel de administrador";
+$textoRegresar = "Ã¢â€ Â Regresar al panel de administrador";
 
 $tipoUsuario = "Administrador";
 
@@ -67,7 +67,7 @@ $tipoUsuario = "Administrador";
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>GestiÃ³n de Cuentas | Sistema KPI</title>
+    <title>GestiÃƒÂ³n de Cuentas | Sistema KPI</title>
 
 
     <style>
@@ -214,7 +214,7 @@ $tipoUsuario = "Administrador";
 
 
         /* =========================================
-           SESIÃ“N
+           SESIÃƒâ€œN
         ========================================= */
 
         .sesion {
@@ -249,7 +249,7 @@ $tipoUsuario = "Administrador";
 
 
         /* =========================================
-           BOTÃ“N CERRAR SESIÃ“N
+           BOTÃƒâ€œN CERRAR SESIÃƒâ€œN
         ========================================= */
 
         .salir {
@@ -454,7 +454,7 @@ $tipoUsuario = "Administrador";
 
 
         /* =========================================
-           BOTÃ“N AGREGAR
+           BOTÃƒâ€œN AGREGAR
         ========================================= */
 
         .boton {
@@ -996,7 +996,7 @@ $tipoUsuario = "Administrador";
 
         <img
             src="../assets/img/agregar-usuario.png"
-            alt="GestiÃ³n de cuentas"
+            alt="GestiÃƒÂ³n de cuentas"
             class="logo"
         >
 
@@ -1004,11 +1004,11 @@ $tipoUsuario = "Administrador";
         <div class="titulo-header">
 
             <h1>
-                GestiÃ³n de Cuentas
+                GestiÃƒÂ³n de Cuentas
             </h1>
 
             <p>
-                Sistema de GestiÃ³n de Solicitudes y KPI's
+                Sistema de GestiÃƒÂ³n de Solicitudes y KPI's
             </p>
 
         </div>
@@ -1016,7 +1016,7 @@ $tipoUsuario = "Administrador";
     </div>
 
 
-    <!-- SESIÃ“N -->
+    <!-- SESIÃƒâ€œN -->
 
     <div class="sesion">
 
@@ -1041,12 +1041,12 @@ $tipoUsuario = "Administrador";
 
         <a
             class="salir"
-            href="../logout.php"
+            href="../CSRF/logout.php"
         >
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃ³n"
+                alt="Cerrar sesiÃƒÂ³n"
             >
 
             Cerrar Sesion
@@ -1080,14 +1080,14 @@ $tipoUsuario = "Administrador";
 
                 <img
                     src="../assets/img/agregar-usuario.png"
-                    alt="GestiÃ³n de cuentas"
+                    alt="GestiÃƒÂ³n de cuentas"
                 >
 
 
                 <div>
 
                     <h2>
-                        GestiÃ³n de Cuentas de Acceso
+                        GestiÃƒÂ³n de Cuentas de Acceso
                     </h2>
 
                     <p>
@@ -1110,7 +1110,7 @@ $tipoUsuario = "Administrador";
         <div class="contenido-panel">
 
 
-            <!-- BOTÃ“N AGREGAR -->
+            <!-- BOTÃƒâ€œN AGREGAR -->
 
             <div class="barra-acciones">
 
@@ -1251,7 +1251,7 @@ $tipoUsuario = "Administrador";
                                     <td>
 
                                         <?= htmlspecialchars(
-                                            $cuenta["TipoAcceso"] ?? "â€”",
+                                            $cuenta["TipoAcceso"] ?? "Ã¢â‚¬â€",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1278,7 +1278,7 @@ $tipoUsuario = "Administrador";
                                         <?php else: ?>
 
                                             <span class="sin-ingeniero">
-                                                â€”
+                                                Ã¢â‚¬â€
                                             </span>
 
                                         <?php endif; ?>
@@ -1351,13 +1351,13 @@ $tipoUsuario = "Administrador";
 <script>
 
 /* =========================================
-   CONFIRMAR ELIMINACIÃ“N
+   CONFIRMAR ELIMINACIÃƒâ€œN
 ========================================= */
 
 function confirmarEliminar() {
 
     return confirm(
-        "Â¿EstÃ¡s segura de que deseas eliminar esta cuenta de acceso?"
+        "Ã‚Â¿EstÃƒÂ¡s segura de que deseas eliminar esta cuenta de acceso?"
     );
 
 }

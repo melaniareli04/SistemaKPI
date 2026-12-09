@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Iniciar sesión | Sistema KPI</title>
+    <title>Iniciar sesiÃ³n | Sistema KPI</title>
 
     <style>
 
@@ -557,14 +557,14 @@
         <div>
             <h1>Sistema KPI</h1>
             <p>
-                Gestión de Solicitudes de Atención y Obtención de KPI's
+                GestiÃ³n de Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
             </p>
         </div>
 
     </div>
     <img
         src="assets/img/logocar.png"
-        alt="Logo de Cartonera Plástica"
+        alt="Logo de Cartonera PlÃ¡stica"
         class="logo-empresa"
     >
 
@@ -577,11 +577,11 @@
 
         <div class="texto-bienvenida">
 
-            <h2>¡Bienvenido!</h2>
+            <h2>Â¡Bienvenido!</h2>
 
             <p>
-                Inicia sesión para acceder al sistema
-                y consultar la información de atención
+                Inicia sesiÃ³n para acceder al sistema
+                y consultar la informaciÃ³n de atenciÃ³n
                 y seguimiento de solicitudes.
             </p>
 
@@ -592,7 +592,7 @@
 
             <div class="escritorio">
 
-                <div class="planta">🪴</div>
+                <div class="planta">ðŸª´</div>
 
                 <div class="laptop">
 
@@ -623,7 +623,7 @@
 
                 </div>
 
-                <div class="libreta">📘</div>
+                <div class="libreta">ðŸ“˜</div>
 
             </div>
 
@@ -639,7 +639,7 @@
 
     <section class="login">
 
-        <h2>Iniciar sesión</h2>
+        <h2>Iniciar sesiÃ³n</h2>
 
         <p class="subtitulo">
             Ingresa tus credenciales para continuar
@@ -676,7 +676,7 @@
             <div class="campo">
 
                 <label for="contrasena">
-                    Contraseña
+                    ContraseÃ±a
                 </label>
 
                 <div class="entrada">
@@ -687,7 +687,7 @@
                         type="password"
                         id="contrasena"
                         name="contrasena"
-                        placeholder="Ingresa tu contraseña"
+                        placeholder="Ingresa tu contraseÃ±a"
                         autocomplete="current-password"
                         required
                     >
@@ -696,10 +696,10 @@
                         type="button"
                         class="ver-password"
                         id="verPassword"
-                        aria-label="Mostrar contraseña"
+                        aria-label="Mostrar contraseÃ±a"
                         aria-pressed="false"
                     >
-                        ◉
+                        â—‰
                     </button>
 
                 </div>
@@ -708,7 +708,7 @@
 
 
             <p class="titulo-modulo">
-                Selecciona tu módulo:
+                Selecciona tu mÃ³dulo:
             </p>
 
 
@@ -747,7 +747,7 @@
 
 
             <button type="submit" class="boton">
-                Iniciar sesión &nbsp; →
+                Iniciar sesiÃ³n &nbsp; â†’
             </button>
 
 
@@ -825,11 +825,11 @@
             this.setAttribute(
                 "aria-label",
                 mostrar
-                    ? "Ocultar contraseña"
-                    : "Mostrar contraseña"
+                    ? "Ocultar contraseÃ±a"
+                    : "Mostrar contraseÃ±a"
             );
             this.textContent =
-                mostrar ? "◎" : "◉";
+                mostrar ? "â—Ž" : "â—‰";
         });
 
     formulario.addEventListener(
@@ -841,7 +841,7 @@
                 event.preventDefault();
 
                 mensaje.textContent =
-                    "Selecciona el módulo al que deseas ingresar.";
+                    "Selecciona el mÃ³dulo al que deseas ingresar.";
 
                 return;
             }

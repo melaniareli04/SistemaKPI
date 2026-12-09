@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es vÃ¡lida o ha expirado."
+            "La solicitud no es vÃƒÂ¡lida o ha expirado."
         );
     }
 
@@ -120,7 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $mensaje =
-            "El rol seleccionado no es vÃ¡lido.";
+            "El rol seleccionado no es vÃƒÂ¡lido.";
 
         $tipoMensaje = "error";
 
@@ -141,7 +141,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ) {
 
             $mensaje =
-                "Selecciona un tipo de acceso vÃ¡lido.";
+                "Selecciona un tipo de acceso vÃƒÂ¡lido.";
 
             $tipoMensaje = "error";
 
@@ -303,7 +303,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             $mensaje =
-                "OcurriÃ³ un error al registrar la cuenta.";
+                "OcurriÃƒÂ³ un error al registrar la cuenta.";
 
             $tipoMensaje = "error";
         }
@@ -312,12 +312,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 /* =========================================
-   CONFIGURACIÃ“N DE SESIÃ“N
+   CONFIGURACIÃƒâ€œN DE SESIÃƒâ€œN
 ========================================= */
 
 $tipoUsuario = "Administrador";
 
-$paginaRegresar = "admin.php";
+$paginaRegresar = "../CSRF/admin.php";
 
 ?>
 
@@ -514,7 +514,7 @@ $paginaRegresar = "admin.php";
         <h1>Sistema KPI</h1>
 
         <p>
-            GestiÃ³n de Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
+            GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
         </p>
 
     </div>
@@ -542,9 +542,9 @@ $paginaRegresar = "admin.php";
 
         <a
             class="salir"
-            href="../logout.php"
+            href="../CSRF/logout.php"
         >
-            Cerrar sesiÃ³n
+            Cerrar sesiÃƒÂ³n
         </a>
 
     </div>
@@ -612,7 +612,7 @@ $paginaRegresar = "admin.php";
             <div class="campo">
 
                 <label for="contrasena">
-                    ContraseÃ±a
+                    ContraseÃƒÂ±a
                 </label>
 
                 <input
@@ -674,7 +674,7 @@ $paginaRegresar = "admin.php";
                     </option>
 
                     <option value="Gestion">
-                        GestiÃ³n
+                        GestiÃƒÂ³n
                     </option>
 
                     <option value="KPI">

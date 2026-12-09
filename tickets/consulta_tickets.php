@@ -9,8 +9,8 @@ require_once __DIR__ . "/../includes/conexion.php";
 
 $paginaRegreso =
     $_SESSION["rol"] === "Administrador"
-        ? "admin.php"
-        : "ingeniero.php";
+        ? "../CSRF/admin.php"
+        : "../CSRF/ingeniero.php";
 
 $sql = "
     SELECT
@@ -393,7 +393,7 @@ try {
 
 
         /* =========================================
-           BOTÃ“N REGRESAR
+           BOTÃƒâ€œN REGRESAR
         ========================================= */
 
         .boton-regresar {
@@ -619,7 +619,7 @@ try {
 
 
         /* =========================================
-           BOTÃ“N DETALLE
+           BOTÃƒâ€œN DETALLE
         ========================================= */
 
         .boton-detalle {
@@ -783,11 +783,11 @@ try {
         <div>
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de GestiÃƒÂ³n
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
+                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
             </p>
 
         </div>
@@ -800,15 +800,15 @@ try {
 
         <a
             class="salir"
-            href="../logout.php"
+            href="../CSRF/logout.php"
         >
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃ³n"
+                alt="Cerrar sesiÃƒÂ³n"
             >
 
-            Cerrar sesiÃ³n
+            Cerrar sesiÃƒÂ³n
 
         </a>
 
@@ -842,7 +842,7 @@ try {
                     </h2>
 
                     <p>
-                        Consulta las solicitudes registradas y revisa su informaciÃ³n detallada.
+                        Consulta las solicitudes registradas y revisa su informaciÃƒÂ³n detallada.
                     </p>
 
                 </div>
@@ -861,7 +861,7 @@ try {
 
                 <p class="descripcion">
 
-                    Consulta el solicitante, Ã¡rea, problema, estado e ingeniero
+                    Consulta el solicitante, ÃƒÂ¡rea, problema, estado e ingeniero
                     asignado de cada solicitud registrada.
 
                 </p>
@@ -872,7 +872,7 @@ try {
                     class="boton-regresar"
                 >
 
-                    â† Regresar
+                    Ã¢â€ Â Regresar
 
                 </a>
 
@@ -906,7 +906,7 @@ try {
                                 </th>
 
                                 <th>
-                                    Ãrea
+                                    ÃƒÂrea
                                 </th>
 
                                 <th>
@@ -922,7 +922,7 @@ try {
                                 </th>
 
                                 <th>
-                                    AcciÃ³n
+                                    AcciÃƒÂ³n
                                 </th>
 
                             </tr>
@@ -943,7 +943,7 @@ try {
                              * de tickets.IdEstado.
                              *
                              * 3 = Abierto
-                             * 1 = AtendiÃ©ndose
+                             * 1 = AtendiÃƒÂ©ndose
                              * 2 = Cerrado
                              */
 
@@ -960,7 +960,7 @@ try {
 
                             } elseif ($idEstado === 1) {
 
-                                $textoEstado = "Ticket atendiÃ©ndose";
+                                $textoEstado = "Ticket atendiÃƒÂ©ndose";
 
                                 $claseEstado = "atendiendo";
 
