@@ -32,7 +32,7 @@ function formatoTiempo($segundos)
     $resultado = "";
 
     if ($dias > 0) {
-        $resultado .= $dias . " dÃ­a";
+        $resultado .= $dias . " día";
 
         if ($dias != 1) {
             $resultado .= "s";
@@ -80,7 +80,7 @@ function formatoTiempoSolucion($segundos)
     $resultado = "";
 
     if ($dias > 0) {
-        $resultado .= $dias . " dÃ­a";
+        $resultado .= $dias . " día";
 
         if ($dias != 1) {
             $resultado .= "s";
@@ -1786,7 +1786,7 @@ body {
         <div class="logo-contenedor">
 
             <img
-                src="assets/img/administracion.png"
+                src="../assets/img/administracion.png"
                 alt="Sistema KPI"
                 class="logo-kpi"
             >
@@ -1830,13 +1830,13 @@ body {
         >
 
             <img
-                src="assets/img/apagar.png"
-                alt="Cerrar sesiÃ³n"
+                src="../assets/img/apagar.png"
+                alt="Cerrar sesión"
                 class="icono-salir"
             >
 
             <span>
-                Cerrar SesiÃ³n
+                Cerrar Sesión
             </span>
 
         </a>
@@ -1858,9 +1858,9 @@ body {
     </h2>
 
     <p>
-        Consulta los principales indicadores de atenciÃ³n,
-        tiempos de respuesta, tiempos de soluciÃ³n e historial
-        de los tickets gestionados por el Ã¡rea de Sistemas.
+        Consulta los principales indicadores de atención,
+        tiempos de respuesta, tiempos de solución e historial
+        de los tickets gestionados por el área de Sistemas.
     </p>
 
 </section>
@@ -1921,7 +1921,7 @@ body {
 <!-- INFORMACION KPI -->
 
 <h2 class="titulo-seccion">
-    InformaciÃ³n de KPI
+    Información de KPI
 </h2>
 
 
@@ -1935,7 +1935,7 @@ body {
     >
 
         <img
-            src="assets/img/cronografo.png"
+            src="../assets/img/cronografo.png"
             alt="Tiempos generados"
             class="icono-menu-kpi"
         >
@@ -1948,7 +1948,7 @@ body {
 
         <p class="descripcion-boton-kpi">
             Consulta los tiempos promedio
-            de atenciÃ³n de los tickets.
+            de atención de los tickets.
         </p>
 
 
@@ -1962,7 +1962,7 @@ body {
     >
 
         <img
-            src="assets/img/kpi.png"
+            src="../assets/img/kpi.png"
             alt="KPI por ingeniero"
             class="icono-menu-kpi"
         >
@@ -1975,7 +1975,7 @@ body {
 
         <p class="descripcion-boton-kpi">
             Consulta los indicadores
-            de desempeÃ±o por ingeniero.
+            de desempeño por ingeniero.
         </p>
 
 
@@ -1989,7 +1989,7 @@ body {
     >
 
         <img
-            src="assets/img/historial-de-pedidos.png"
+            src="../assets/img/historial-de-pedidos.png"
             alt="Historial de tickets"
             class="icono-menu-kpi"
         >
@@ -2043,7 +2043,7 @@ body {
         <div class="card-tiempo">
 
             <img
-                src="assets/img/hora.png"
+                src="../assets/img/hora.png"
                 class="icono-kpi"
                 alt="Tiempo de respuesta"
             >
@@ -2067,13 +2067,13 @@ body {
         <div class="card-tiempo">
 
             <img
-                src="assets/img/hora.png"
+                src="../assets/img/hora.png"
                 class="icono-kpi"
-                alt="Tiempo de soluciÃ³n"
+                alt="Tiempo de solución"
             >
 
             <h3>
-                Tiempo promedio de soluciÃ³n
+                Tiempo promedio de solución
             </h3>
 
 
@@ -2091,7 +2091,7 @@ body {
         <div class="card-tiempo">
 
             <img
-                src="assets/img/hora.png"
+                src="../assets/img/hora.png"
                 class="icono-kpi"
                 alt="Tiempo de espera"
             >
@@ -2151,7 +2151,7 @@ body {
 
             <div class="movimiento">
 
-                No existen ingenieros de GestiÃ³n
+                No existen ingenieros de Gestión
                 registrados para mostrar KPI.
 
             </div>
@@ -2170,7 +2170,7 @@ body {
 
 
                     <img
-                        src="assets/img/empresario.png"
+                        src="../assets/img/empresario.png"
                         class="icono-kpi"
                         alt="Ingeniero"
                     >
@@ -2197,7 +2197,7 @@ body {
 
 
                     <p>
-                        Tiempo promedio de soluciÃ³n
+                        Tiempo promedio de solución
                     </p>
 
 
@@ -2404,7 +2404,7 @@ body {
                                             $estado === ""
                                         ) {
                                             $estado =
-                                                "En atenciÃ³n";
+                                                "En atención";
                                         }
 
                                     } elseif (
@@ -2569,7 +2569,7 @@ body {
         <div class="contenedor-busqueda">
 
             <span class="icono-busqueda">
-                ðŸ”
+                🔍
             </span>
 
 
@@ -2577,7 +2577,7 @@ body {
                 type="text"
                 id="busquedaTickets"
                 class="input-busqueda"
-                placeholder="Buscar ticket, solicitante, Ã¡rea, problema o ingeniero..."
+                placeholder="Buscar ticket, solicitante, área, problema o ingeniero..."
                 autocomplete="off"
             >
 
@@ -2635,7 +2635,7 @@ body {
                 </th>
 
                 <th>
-                    Ãrea
+                    Área
                 </th>
 
                 <th>
@@ -2651,11 +2651,11 @@ body {
                 </th>
 
                 <th>
-                    Fecha de creaciÃ³n
+                    Fecha de creación
                 </th>
 
                 <th>
-                    AcciÃ³n
+                    Acción
                 </th>
 
             </tr>
@@ -2708,7 +2708,7 @@ body {
                     if ($idEstado === 1) {
 
                         $estado =
-                            "En atenciÃ³n";
+                            "En atención";
 
                     } elseif (
                         $idEstado === 2
@@ -2760,7 +2760,7 @@ body {
                 }
 
 
-                /* Texto que usarÃ¡ la bÃºsqueda */
+                /* Texto que usará la búsqueda */
 
                 $textoBusqueda = strtolower(
                     ($ticket["NumeroTicket"] ?? "") . " " .
@@ -2772,7 +2772,7 @@ body {
                 );
 
 
-                /* CategorÃ­a del filtro */
+                /* Categoría del filtro */
 
                 if (
                     $idEstado === 2
@@ -2821,7 +2821,7 @@ body {
                         <?= htmlspecialchars(
                             $ticket["Solicitante"]
                             ??
-                            "Sin informaciÃ³n",
+                            "Sin información",
                             ENT_QUOTES,
                             "UTF-8"
                         ) ?>
@@ -2834,7 +2834,7 @@ body {
                         <?= htmlspecialchars(
                             $ticket["Area"]
                             ??
-                            "Sin informaciÃ³n",
+                            "Sin información",
                             ENT_QUOTES,
                             "UTF-8"
                         ) ?>
@@ -2847,7 +2847,7 @@ body {
                         <?= htmlspecialchars(
                             $ticket["Problema"]
                             ??
-                            "Sin informaciÃ³n",
+                            "Sin información",
                             ENT_QUOTES,
                             "UTF-8"
                         ) ?>
@@ -3142,7 +3142,7 @@ function mostrarHistorial(id, boton)
             "mostrar"
         );
 
-        flecha.textContent = "âˆ’";
+        flecha.textContent = "−";
     }
 }
 
@@ -3178,7 +3178,7 @@ function mostrarTicketHistorial(id, boton)
             "mostrar"
         );
 
-        flecha.textContent = "âˆ’";
+        flecha.textContent = "−";
     }
 }
 

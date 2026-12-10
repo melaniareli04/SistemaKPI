@@ -44,12 +44,12 @@ try {
 
 
 /* =========================================
-   CONFIGURACIÃƒÆ’Ã¢â‚¬Å“N DE SESIÃƒÆ’Ã¢â‚¬Å“N
+   CONFIGURACIÓN DE SESIÓN
 ========================================= */
 
 $paginaRegresar = "../CSRF/admin.php";
 
-$textoRegresar = "ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Regresar al panel de administrador";
+$textoRegresar = "← Regresar al panel de administrador";
 
 $tipoUsuario = "Administrador";
 
@@ -67,7 +67,7 @@ $tipoUsuario = "Administrador";
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>GestiÃƒÆ’Ã‚Â³n de Cuentas | Sistema KPI</title>
+    <title>Gestión de Cuentas | Sistema KPI</title>
 
 
     <style>
@@ -214,7 +214,7 @@ $tipoUsuario = "Administrador";
 
 
         /* =========================================
-           SESIÃƒÆ’Ã¢â‚¬Å“N
+           SESIÓN
         ========================================= */
 
         .sesion {
@@ -249,7 +249,7 @@ $tipoUsuario = "Administrador";
 
 
         /* =========================================
-           BOTÃƒÆ’Ã¢â‚¬Å“N CERRAR SESIÃƒÆ’Ã¢â‚¬Å“N
+           BOTÓN CERRAR SESIÓN
         ========================================= */
 
         .salir {
@@ -454,7 +454,7 @@ $tipoUsuario = "Administrador";
 
 
         /* =========================================
-           BOTÃƒÆ’Ã¢â‚¬Å“N AGREGAR
+           BOTÓN AGREGAR
         ========================================= */
 
         .boton {
@@ -996,7 +996,7 @@ $tipoUsuario = "Administrador";
 
         <img
             src="../assets/img/agregar-usuario.png"
-            alt="GestiÃƒÆ’Ã‚Â³n de cuentas"
+            alt="Gestión de cuentas"
             class="logo"
         >
 
@@ -1004,11 +1004,11 @@ $tipoUsuario = "Administrador";
         <div class="titulo-header">
 
             <h1>
-                GestiÃƒÆ’Ã‚Â³n de Cuentas
+                Gestión de Cuentas
             </h1>
 
             <p>
-                Sistema de GestiÃƒÆ’Ã‚Â³n de Solicitudes y KPI's
+                Sistema de Gestión de Solicitudes y KPI's
             </p>
 
         </div>
@@ -1016,7 +1016,7 @@ $tipoUsuario = "Administrador";
     </div>
 
 
-    <!-- SESIÃƒÆ’Ã¢â‚¬Å“N -->
+    <!-- SESIÓN -->
 
     <div class="sesion">
 
@@ -1046,7 +1046,7 @@ $tipoUsuario = "Administrador";
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÆ’Ã‚Â³n"
+                alt="Cerrar sesión"
             >
 
             Cerrar Sesion
@@ -1080,14 +1080,14 @@ $tipoUsuario = "Administrador";
 
                 <img
                     src="../assets/img/agregar-usuario.png"
-                    alt="GestiÃƒÆ’Ã‚Â³n de cuentas"
+                    alt="Gestión de cuentas"
                 >
 
 
                 <div>
 
                     <h2>
-                        GestiÃƒÆ’Ã‚Â³n de Cuentas de Acceso
+                        Gestión de Cuentas de Acceso
                     </h2>
 
                     <p>
@@ -1110,7 +1110,7 @@ $tipoUsuario = "Administrador";
         <div class="contenido-panel">
 
 
-            <!-- BOTÃƒÆ’Ã¢â‚¬Å“N AGREGAR -->
+            <!-- BOTÓN AGREGAR -->
 
             <div class="barra-acciones">
 
@@ -1251,7 +1251,7 @@ $tipoUsuario = "Administrador";
                                     <td>
 
                                         <?= htmlspecialchars(
-                                            $cuenta["TipoAcceso"] ?? "ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â",
+                                            $cuenta["TipoAcceso"] ?? "—",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1278,7 +1278,7 @@ $tipoUsuario = "Administrador";
                                         <?php else: ?>
 
                                             <span class="sin-ingeniero">
-                                                ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â
+                                                —
                                             </span>
 
                                         <?php endif; ?>

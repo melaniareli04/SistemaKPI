@@ -37,7 +37,7 @@ function obtenerIndicadores($conexion)
             ? round(($ticketsCerrados / $totalTickets) * 100, 1)
             : 0;
 
-        /* ÃƒÆ’Ã‚Ârea con mayor cantidad de solicitudes */
+        /* Área con mayor cantidad de solicitudes */
         $stmt = $conexion->query("
             SELECT 
                 u.Area,
@@ -58,7 +58,7 @@ function obtenerIndicadores($conexion)
             ? $area["Area"]
             : "Sin datos";
 
-        /* Problema mÃƒÆ’Ã‚Â¡s frecuente */
+        /* Problema más frecuente */
         $stmt = $conexion->query("
             SELECT 
                 p.Descripcion,
@@ -129,7 +129,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GrÃƒÆ’Ã‚Â¡ficas y estadÃƒÆ’Ã‚Â­sticas</title>
+    <title>Gráficas y estadísticas</title>
 
     <style>
 
@@ -379,7 +379,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             line-height: 1.4;
         }
 
-        /* CÃƒÆ’Ã‚Â­rculo decorativo mÃƒÆ’Ã‚Â¡s claro */
+        /* Círculo decorativo más claro */
 
         .indicador::after {
             content: "";
@@ -486,7 +486,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
         }
 
         /* =====================================================
-           TARJETA DE GRÃƒÆ’Ã‚ÂFICA
+           TARJETA DE GRÁFICA
         ===================================================== */
 
         .tarjeta-grafica {
@@ -712,8 +712,8 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             <div class="icono-encabezado">
 
                 <img
-                    src="../assets/img/grafico.png"
-                    alt="GrÃƒÆ’Ã‚Â¡ficas y estadÃƒÆ’Ã‚Â­sticas"
+                    src="../../assets/img/grafico.png"
+                    alt="Gráficas y estadísticas"
                 >
 
             </div>
@@ -721,11 +721,11 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             <div class="texto-encabezado">
 
                 <h1>
-                    GrÃƒÆ’Ã‚Â¡ficas y estadÃƒÆ’Ã‚Â­sticas
+                    Gráficas y estadísticas
                 </h1>
 
                 <p>
-                    Sistema de GestiÃƒÆ’Ã‚Â³n de Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPIÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s
+                    Sistema de Gestión de Solicitudes de Atención y Obtención de KPI’s
                 </p>
 
             </div>
@@ -736,7 +736,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             href="../CSRF/admin.php"
             class="boton-regresar"
         >
-            ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Regresar
+            ← Regresar
         </a>
 
     </header>
@@ -845,12 +845,12 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 </div>
 
 
-                <!-- ÃƒÆ’Ã‚ÂREA -->
+                <!-- ÁREA -->
 
                 <div class="indicador">
 
                     <h3>
-                        ÃƒÆ’Ã‚Ârea con mÃƒÆ’Ã‚Â¡s solicitudes
+                        Área con más solicitudes
                     </h3>
 
                     <div
@@ -866,7 +866,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </div>
 
                     <div class="detalle">
-                        ÃƒÆ’Ã‚Ârea que registra la mayor cantidad de tickets.
+                        Área que registra la mayor cantidad de tickets.
                     </div>
 
                 </div>
@@ -886,11 +886,11 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 <div>
 
                     <h2>
-                        EstadÃƒÆ’Ã‚Â­sticas del sistema
+                        Estadísticas del sistema
                     </h2>
 
                     <p>
-                        Consulta diferentes indicadores mediante grÃƒÆ’Ã‚Â¡ficas.
+                        Consulta diferentes indicadores mediante gráficas.
                     </p>
 
                 </div>
@@ -899,7 +899,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     href="../exports/exportar_graficas.php"
                     class="boton-descargar"
                 >
-                    ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Descargar estadÃƒÆ’Ã‚Â­sticas
+                    📊 Descargar estadísticas
                 </a>
 
             </div>
@@ -920,7 +920,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
                     <p>
                         Muestra la cantidad de tickets abiertos,
-                        en atenciÃƒÆ’Ã‚Â³n y cerrados.
+                        en atención y cerrados.
                     </p>
 
                     <a
@@ -929,7 +929,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/ticket-estado.png"
+                            src="../../assets/img/ticket-estado.png"
                             alt=""
                         >
 
@@ -942,16 +942,16 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 </div>
 
 
-                <!-- 2. TICKETS POR ÃƒÆ’Ã‚ÂREA -->
+                <!-- 2. TICKETS POR ÁREA -->
 
                 <div class="tarjeta-grafica">
 
                     <h3>
-                        Tickets por ÃƒÆ’Ã‚Â¡rea
+                        Tickets por área
                     </h3>
 
                     <p>
-                        Permite identificar las ÃƒÆ’Ã‚Â¡reas que generan
+                        Permite identificar las áreas que generan
                         una mayor cantidad de solicitudes.
                     </p>
 
@@ -961,12 +961,12 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/alfiler.png"
+                            src="../../assets/img/alfiler.png"
                             alt=""
                         >
 
                         <span>
-                            Tickets por ÃƒÆ’Ã‚Ârea
+                            Tickets por Área
                         </span>
 
                     </a>
@@ -984,7 +984,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
                     <p>
                         Presenta los tipos de problemas registrados
-                        y permite identificar los mÃƒÆ’Ã‚Â¡s frecuentes.
+                        y permite identificar los más frecuentes.
                     </p>
 
                     <a
@@ -993,7 +993,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/problema.png"
+                            src="../../assets/img/problema.png"
                             alt=""
                         >
 
@@ -1025,7 +1025,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/empresario.png"
+                            src="../../assets/img/empresario.png"
                             alt=""
                         >
 
@@ -1057,7 +1057,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/calendario.png"
+                            src="../../assets/img/calendario.png"
                             alt=""
                         >
 
@@ -1075,7 +1075,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 <div class="tarjeta-grafica">
 
                     <h3>
-                        Tiempo promedio de respuesta y soluciÃƒÆ’Ã‚Â³n
+                        Tiempo promedio de respuesta y solución
                     </h3>
 
                     <p>
@@ -1089,7 +1089,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/hora.png"
+                            src="../../assets/img/hora.png"
                             alt=""
                         >
 
@@ -1112,7 +1112,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
                     <p>
                         Permite analizar mensualmente los tickets
-                        abiertos, en atenciÃƒÆ’Ã‚Â³n y cerrados.
+                        abiertos, en atención y cerrados.
                     </p>
 
                     <a
@@ -1121,7 +1121,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/mes.png"
+                            src="../../assets/img/mes.png"
                             alt=""
                         >
 
@@ -1134,17 +1134,17 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 </div>
 
 
-                <!-- 8. SATISFACCIÃƒÆ’Ã¢â‚¬Å“N POR ÃƒÆ’Ã‚ÂREA -->
+                <!-- 8. SATISFACCIÓN POR ÁREA -->
 
                 <div class="tarjeta-grafica">
 
                     <h3>
-                        SatisfacciÃƒÆ’Ã‚Â³n por ÃƒÆ’Ã‚Â¡rea
+                        Satisfacción por área
                     </h3>
 
                     <p>
                         Muestra el porcentaje de solicitudes cerradas
-                        respecto al total de tickets de cada ÃƒÆ’Ã‚Â¡rea.
+                        respecto al total de tickets de cada área.
                     </p>
 
                     <a
@@ -1153,12 +1153,12 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     >
 
                         <img
-                            src="../assets/img/grafico.png"
+                            src="../../assets/img/grafico.png"
                             alt=""
                         >
 
                         <span>
-                            Porcentajes Tickets Atendidos por ÃƒÆ’Ã‚Ârea
+                            Porcentajes Tickets Atendidos por Área
                         </span>
 
                     </a>
@@ -1201,7 +1201,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 } catch (error) {
 
                     console.error(
-                        "Respuesta no vÃƒÆ’Ã‚Â¡lida:",
+                        "Respuesta no válida:",
                         texto
                     );
 
@@ -1254,7 +1254,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 }
 
 
-                /* ÃƒÆ’Ã‚Ârea */
+                /* Área */
 
                 const area =
                     document.getElementById("areaMayor");

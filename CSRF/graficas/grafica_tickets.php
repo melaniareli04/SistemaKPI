@@ -12,7 +12,7 @@ ob_end_clean();
 
 
 /* =====================================================
-   ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N AJAX
+   ACTUALIZACIÓN AJAX
 ===================================================== */
 
 if (isset($_GET["actualizar"]) && $_GET["actualizar"] === "1") {
@@ -135,7 +135,7 @@ if ($totalTickets > 0) {
     <style>
 
         /* =====================================================
-           CONFIGURACIÃƒÆ’Ã¢â‚¬Å“N GENERAL
+           CONFIGURACIÓN GENERAL
         ===================================================== */
 
         * {
@@ -331,7 +331,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CABECERA DE LA PÃƒÆ’Ã‚ÂGINA
+           CABECERA DE LA PÁGINA
         ===================================================== */
 
         .titulo-seccion {
@@ -496,7 +496,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÃƒÆ’Ã¢â‚¬Å“N DESCARGAR
+           BOTÓN DESCARGAR
         ===================================================== */
 
         .boton-descargar {
@@ -539,7 +539,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           BOTÃƒÆ’Ã¢â‚¬Å“N REGRESAR
+           BOTÓN REGRESAR
         ===================================================== */
 
         .boton-regresar {
@@ -692,7 +692,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÃƒÆ’Ã‚ÂFICA
+           CONTENEDOR DE GRÁFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -779,7 +779,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           GRÃƒÆ’Ã‚ÂFICA DE BARRAS
+           GRÁFICA DE BARRAS
         ===================================================== */
 
         .grafica {
@@ -896,7 +896,7 @@ if ($totalTickets > 0) {
 
 
         /* =====================================================
-           ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N
+           ACTUALIZACIÓN
         ===================================================== */
 
         .actualizacion {
@@ -1165,7 +1165,7 @@ if ($totalTickets > 0) {
         <div class="icono-encabezado">
 
             <img
-                src="../assets/img/boleto.png"
+                src="../../assets/img/boleto.png"
                 alt="Tickets"
             >
 
@@ -1175,11 +1175,11 @@ if ($totalTickets > 0) {
         <div>
 
             <h1>
-                Sistema de GestiÃƒÆ’Ã‚Â³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPIÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s
+                Solicitudes de Atención y Obtención de KPI’s
             </p>
 
         </div>
@@ -1208,13 +1208,13 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         TÃƒÆ’Ã‚ÂTULO Y ACCIONES
+         TÍTULO Y ACCIONES
     ================================================== -->
 
     <div class="titulo-seccion">
 
 
-        <!-- INFORMACIÃƒÆ’Ã¢â‚¬Å“N -->
+        <!-- INFORMACIÓN -->
 
         <div class="titulo-informacion">
 
@@ -1224,7 +1224,7 @@ if ($totalTickets > 0) {
             <div class="icono-titulo">
 
                 <img
-                    src="../assets/img/boleto.png"
+                    src="../../assets/img/boleto.png"
                     alt="Tickets por estado"
                 >
 
@@ -1264,7 +1264,7 @@ if ($totalTickets > 0) {
             >
 
                 <img
-                    src="../assets/img/sobresalir (1).png"
+                    src="../../assets/img/sobresalir (1).png"
                     alt=""
                     style="
                         width:21px;
@@ -1273,7 +1273,7 @@ if ($totalTickets > 0) {
                     "
                 >
 
-                Descargar grÃƒÆ’Ã‚Â¡fica
+                Descargar gráfica
 
             </a>
 
@@ -1294,7 +1294,7 @@ if ($totalTickets > 0) {
                     class="boton-superior boton-regresar"
                 >
 
-                    ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Regresar
+                    ← Regresar
 
                 </a>
 
@@ -1308,7 +1308,7 @@ if ($totalTickets > 0) {
                 >
 
                     <img
-                        src="../assets/img/boleto.png"
+                        src="../../assets/img/boleto.png"
                         alt=""
                         style="
                             width:20px;
@@ -1317,7 +1317,7 @@ if ($totalTickets > 0) {
                         "
                     >
 
-                    Regresar a grÃƒÆ’Ã‚Â¡ficas
+                    Regresar a gráficas
 
                 </a>
 
@@ -1331,7 +1331,7 @@ if ($totalTickets > 0) {
                 >
 
                     <img
-                        src="../assets/img/boleto.png"
+                        src="../../assets/img/boleto.png"
                         alt=""
                         style="
                             width:20px;
@@ -1430,23 +1430,23 @@ if ($totalTickets > 0) {
 
 
     <!-- =================================================
-         CONTENEDOR DE GRÃƒÆ’Ã‚ÂFICA
+         CONTENEDOR DE GRÁFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
 
 
-        <!-- ENCABEZADO DE LA GRÃƒÆ’Ã‚ÂFICA -->
+        <!-- ENCABEZADO DE LA GRÁFICA -->
 
         <div class="encabezado-grafica">
 
             <h2>
-                DistribuciÃƒÆ’Ã‚Â³n de tickets
+                Distribución de tickets
             </h2>
 
             <div class="etiqueta-grafica">
 
-                ActualizaciÃƒÆ’Ã‚Â³n automÃƒÆ’Ã‚Â¡tica
+                Actualización automática
 
             </div>
 
@@ -1454,7 +1454,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             GRÃƒÆ’Ã‚ÂFICA
+             GRÁFICA
         ================================================== -->
 
         <div class="grafica">
@@ -1552,7 +1552,7 @@ if ($totalTickets > 0) {
 
 
         <!-- =================================================
-             ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N
+             ACTUALIZACIÓN
         ================================================== -->
 
         <div class="actualizacion">
@@ -1561,7 +1561,7 @@ if ($totalTickets > 0) {
                 class="indicador-actualizacion"
             ></span>
 
-            ActualizaciÃƒÆ’Ã‚Â³n automÃƒÆ’Ã‚Â¡tica cada 5 segundos
+            Actualización automática cada 5 segundos
 
         </div>
 
@@ -1573,7 +1573,7 @@ if ($totalTickets > 0) {
 
 
 <!-- =====================================================
-     ACTUALIZACIÃƒÆ’Ã¢â‚¬Å“N AUTOMÃƒÆ’Ã‚ÂTICA
+     ACTUALIZACIÓN AUTOMÁTICA
 ====================================================== -->
 
 <script>
@@ -1696,7 +1696,7 @@ function actualizarGrafica() {
     .catch(error => {
 
         console.error(
-            "No se pudieron actualizar las grÃƒÆ’Ã‚Â¡ficas:",
+            "No se pudieron actualizar las gráficas:",
             error
         );
 

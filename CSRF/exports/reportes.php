@@ -42,7 +42,7 @@ if ($filtroIngeniero !== "") {
     $parametros[":ingeniero"] = $filtroIngeniero;
 }
 
-/* ÃƒÆ’Ã‚Ârea */
+/* Área */
 if ($filtroArea !== "") {
 
     $where[] = "u.Area = :area";
@@ -1044,7 +1044,7 @@ function formatoTiempo($segundos)
     <div class="encabezado-principal">
 
         <img
-            src="../assets/img/reporte.png"
+            src="../../assets/img/reporte.png"
             alt="Reportes"
             class="logo"
         >
@@ -1052,11 +1052,11 @@ function formatoTiempo($segundos)
         <div>
 
             <h1>
-                Sistema de GestiÃƒÆ’Ã‚Â³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
             </p>
 
         </div>
@@ -1085,11 +1085,11 @@ function formatoTiempo($segundos)
         >
 
             <img
-                src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÆ’Ã‚Â³n"
+                src="../../assets/img/apagar.png"
+                alt="Cerrar sesión"
             >
 
-            Cerrar sesiÃƒÆ’Ã‚Â³n
+            Cerrar sesión
 
         </a>
 
@@ -1109,7 +1109,7 @@ function formatoTiempo($segundos)
             <div class="titulo-reporte">
 
                 <img
-                    src="../assets/img/reporte.png"
+                    src="../../assets/img/reporte.png"
                     alt="Reportes"
                 >
 
@@ -1120,7 +1120,7 @@ function formatoTiempo($segundos)
                     </h2>
 
                     <p>
-                        Consulta informaciÃƒÆ’Ã‚Â³n detallada y analiza el comportamiento de los tickets.
+                        Consulta información detallada y analiza el comportamiento de los tickets.
                     </p>
 
                 </div>
@@ -1131,7 +1131,7 @@ function formatoTiempo($segundos)
                 href="../CSRF/admin.php"
                 class="boton-regresar"
             >
-                ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Regresar
+                ← Regresar
             </a>
 
         </div>
@@ -1224,7 +1224,7 @@ function formatoTiempo($segundos)
                 <div class="campo">
 
                     <label for="area">
-                        ÃƒÆ’Ã‚Ârea
+                        Área
                     </label>
 
                     <select
@@ -1233,7 +1233,7 @@ function formatoTiempo($segundos)
                     >
 
                         <option value="">
-                            Todas las ÃƒÆ’Ã‚Â¡reas
+                            Todas las áreas
                         </option>
 
                         <?php foreach ($areas as $area): ?>
@@ -1352,7 +1352,7 @@ function formatoTiempo($segundos)
                     href="exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
                     class="boton boton-exportar"
                 >
-                    ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Exportar a Excel
+                    📊 Exportar a Excel
                 </a>
 
             </div>
@@ -1375,7 +1375,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                ÃƒÆ’Ã‚Ârea
+                                Área
                             </th>
 
                             <th>
@@ -1391,7 +1391,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Fecha de creaciÃƒÆ’Ã‚Â³n
+                                Fecha de creación
                             </th>
 
                             <th>
@@ -1457,7 +1457,7 @@ function formatoTiempo($segundos)
 
                                     <td>
                                         <?= htmlspecialchars(
-                                            $ticket["Solicitante"] ?? "Sin informaciÃƒÆ’Ã‚Â³n",
+                                            $ticket["Solicitante"] ?? "Sin información",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1465,7 +1465,7 @@ function formatoTiempo($segundos)
 
                                     <td>
                                         <?= htmlspecialchars(
-                                            $ticket["Area"] ?? "Sin ÃƒÆ’Ã‚Â¡rea",
+                                            $ticket["Area"] ?? "Sin área",
                                             ENT_QUOTES,
                                             "UTF-8"
                                         ) ?>
@@ -1546,7 +1546,7 @@ function formatoTiempo($segundos)
                     </h3>
 
                     <p>
-                        Tickets cerrados y tiempo promedio de soluciÃƒÆ’Ã‚Â³n.
+                        Tickets cerrados y tiempo promedio de solución.
                     </p>
 
                 </div>
@@ -1571,7 +1571,7 @@ function formatoTiempo($segundos)
                             </th>
 
                             <th>
-                                Tiempo promedio de soluciÃƒÆ’Ã‚Â³n
+                                Tiempo promedio de solución
                             </th>
 
                         </tr>
@@ -1589,7 +1589,7 @@ function formatoTiempo($segundos)
                                     colspan="3"
                                     style="text-align:center; padding:30px;"
                                 >
-                                    No hay informaciÃƒÆ’Ã‚Â³n disponible.
+                                    No hay información disponible.
                                 </td>
 
                             </tr>

@@ -4,7 +4,7 @@ session_start();
 
 /*
 =========================================================
-VALIDACIÃƒâ€œN DE ACCESO
+VALIDACIÓN DE ACCESO
 =========================================================
 */
 require_once __DIR__ . "/../../includes/auth.php";
@@ -13,7 +13,7 @@ requerirAdministrador();
 
 /*
 =========================================================
-CONEXIÃƒâ€œN A LA BASE DE DATOS
+CONEXIÓN A LA BASE DE DATOS
 =========================================================
 */
 
@@ -56,7 +56,7 @@ function obtenerDatosMensuales($conexion)
 {
     /*
     -----------------------------------------------------
-    PERIODO DE LOS ÃƒÅ¡LTIMOS 12 MESES
+    PERIODO DE LOS ÚLTIMOS 12 MESES
     -----------------------------------------------------
     */
 
@@ -232,7 +232,7 @@ try {
 
 /*
 =========================================================
-CÃƒÂLCULOS DEL RESUMEN
+CÁLCULOS DEL RESUMEN
 =========================================================
 */
 
@@ -315,7 +315,7 @@ $gris = "9DA0A3";
 
 /*
 =========================================================
-TÃƒÂTULO
+TÍTULO
 =========================================================
 */
 
@@ -370,7 +370,7 @@ $sheet->getRowDimension(1)
 
 /*
 =========================================================
-SUBTÃƒÂTULO
+SUBTÍTULO
 =========================================================
 */
 
@@ -378,7 +378,7 @@ $sheet->mergeCells("A2:E2");
 
 $sheet->setCellValue(
     "A2",
-    "Cantidad de tickets registrados durante los ÃƒÂºltimos 12 meses"
+    "Cantidad de tickets registrados durante los últimos 12 meses"
 );
 
 
@@ -604,7 +604,7 @@ $sheet->setCellValue(
 
 $sheet->setCellValue(
     "D6",
-    "Mes con mÃƒÂ¡s solicitudes"
+    "Mes con más solicitudes"
 );
 
 $sheet->setCellValue(
@@ -765,7 +765,7 @@ $sheet->getColumnDimension("E")
 
 /*
 =========================================================
-REFERENCIAS DE LA GRÃƒÂFICA
+REFERENCIAS DE LA GRÁFICA
 =========================================================
 
 IMPORTANTE:
@@ -776,7 +776,7 @@ No se utilizan rangos como:
 
 dentro de cadenas con comillas dobles.
 
-Se utiliza concatenaciÃƒÂ³n para evitar que PHP
+Se utiliza concatenación para evitar que PHP
 interprete $A, $B, etc. como variables.
 =========================================================
 */
@@ -800,7 +800,7 @@ $referenciaTitulo =
 
 /*
 =========================================================
-DATOS DE LA GRÃƒÂFICA
+DATOS DE LA GRÁFICA
 =========================================================
 */
 
@@ -883,7 +883,7 @@ $series = new DataSeries(
 
 /*
 =========================================================
-DIRECCIÃƒâ€œN DE LA GRÃƒÂFICA
+DIRECCIÓN DE LA GRÁFICA
 =========================================================
 */
 
@@ -894,7 +894,7 @@ $series->setPlotDirection(
 
 /*
 =========================================================
-ÃƒÂREA DE LA GRÃƒÂFICA
+ÁREA DE LA GRÁFICA
 =========================================================
 */
 
@@ -934,7 +934,7 @@ $legend =
 
 /*
 =========================================================
-TÃƒÂTULO DE LA GRÃƒÂFICA
+TÍTULO DE LA GRÁFICA
 =========================================================
 */
 
@@ -946,7 +946,7 @@ $tituloGrafica =
 
 /*
 =========================================================
-CREAR GRÃƒÂFICA
+CREAR GRÁFICA
 =========================================================
 */
 
@@ -967,7 +967,7 @@ $chart = new Chart(
 
 /*
 =========================================================
-POSICIÃƒâ€œN DE LA GRÃƒÂFICA
+POSICIÓN DE LA GRÁFICA
 =========================================================
 */
 
@@ -982,7 +982,7 @@ $chart->setBottomRightPosition(
 
 /*
 =========================================================
-AGREGAR GRÃƒÂFICA A LA HOJA
+AGREGAR GRÁFICA A LA HOJA
 =========================================================
 */
 
@@ -993,7 +993,7 @@ $sheet->addChart(
 
 /*
 =========================================================
-CONFIGURACIÃƒâ€œN FINAL
+CONFIGURACIÓN FINAL
 =========================================================
 */
 
@@ -1076,7 +1076,7 @@ $writer =
 
 /*
 IMPORTANTE:
-Incluir la grÃƒÂ¡fica nativa dentro del XLSX.
+Incluir la gráfica nativa dentro del XLSX.
 */
 
 $writer->setIncludeCharts(

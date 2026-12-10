@@ -8,7 +8,7 @@ ob_end_clean();
 
 
 /* =====================================================
-   VALIDACIÃƒâ€œN DE SESIÃƒâ€œN
+   VALIDACIÓN DE SESIÓN
 ===================================================== */
 
 require_once __DIR__ . "/../../includes/auth.php";
@@ -17,7 +17,7 @@ requerirAdministrador();
 
 
 /* =====================================================
-   CONSULTA DE TICKETS POR ÃƒÂREA
+   CONSULTA DE TICKETS POR ÁREA
 ===================================================== */
 
 $sql = "
@@ -39,7 +39,7 @@ $areas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
 /* =====================================================
-   TOTAL DE TICKETS POR ÃƒÂREA
+   TOTAL DE TICKETS POR ÁREA
 ===================================================== */
 
 $totalTicketsArea = 0;
@@ -52,7 +52,7 @@ foreach ($areas as $area) {
 
 
 /* =====================================================
-   ÃƒÂREA CON MAYOR CANTIDAD
+   ÁREA CON MAYOR CANTIDAD
 ===================================================== */
 
 $areaMayor = "Sin datos";
@@ -85,14 +85,14 @@ if (!empty($areas)) {
     >
 
     <title>
-        Tickets por ÃƒÂ¡rea
+        Tickets por área
     </title>
 
 
     <style>
 
         /* =====================================================
-           CONFIGURACIÃƒâ€œN GENERAL
+           CONFIGURACIÓN GENERAL
         ===================================================== */
 
         * {
@@ -288,7 +288,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           CABECERA DE LA PÃƒÂGINA
+           CABECERA DE LA PÁGINA
         ===================================================== */
 
         .titulo-seccion {
@@ -325,7 +325,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           INFORMACIÃƒâ€œN DEL TÃƒÂTULO
+           INFORMACIÓN DEL TÍTULO
         ===================================================== */
 
         .titulo-informacion {
@@ -341,7 +341,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           ICONO DEL TÃƒÂTULO
+           ICONO DEL TÍTULO
         ===================================================== */
 
         .icono-titulo {
@@ -485,7 +485,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           BOTÃƒâ€œN DESCARGAR
+           BOTÓN DESCARGAR
         ===================================================== */
 
         .boton-descargar {
@@ -528,7 +528,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           BOTÃƒâ€œN REGRESAR
+           BOTÓN REGRESAR
         ===================================================== */
 
         .boton-regresar {
@@ -681,7 +681,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÃƒÂFICA
+           CONTENEDOR DE GRÁFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -708,7 +708,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           ENCABEZADO DE GRÃƒÂFICA
+           ENCABEZADO DE GRÁFICA
         ===================================================== */
 
         .encabezado-grafica {
@@ -772,7 +772,7 @@ if (!empty($areas)) {
 
 
         /* =====================================================
-           GRÃƒÂFICA DE BARRAS
+           GRÁFICA DE BARRAS
         ===================================================== */
 
         .grafica {
@@ -1125,7 +1125,7 @@ if (!empty($areas)) {
         <div class="icono-encabezado">
 
             <img
-                src="../assets/img/alfiler.png"
+                src="../../assets/img/alfiler.png"
                 alt="Tickets"
             >
 
@@ -1135,11 +1135,11 @@ if (!empty($areas)) {
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
+                Solicitudes de Atención y Obtención de KPI’s
             </p>
 
         </div>
@@ -1168,13 +1168,13 @@ if (!empty($areas)) {
 
 
     <!-- =================================================
-         TÃƒÂTULO Y ACCIONES
+         TÍTULO Y ACCIONES
     ================================================== -->
 
     <div class="titulo-seccion">
 
 
-        <!-- INFORMACIÃƒâ€œN -->
+        <!-- INFORMACIÓN -->
 
         <div class="titulo-informacion">
 
@@ -1184,8 +1184,8 @@ if (!empty($areas)) {
             <div class="icono-titulo">
 
                 <img
-                    src="../assets/img/alfiler.png"
-                    alt="Tickets por ÃƒÂ¡rea"
+                    src="../../assets/img/alfiler.png"
+                    alt="Tickets por área"
                 >
 
             </div>
@@ -1196,12 +1196,12 @@ if (!empty($areas)) {
             <div class="contenido-titulo">
 
                 <h2>
-                    Tickets por ÃƒÂ¡rea
+                    Tickets por área
                 </h2>
 
                 <p>
                     Visualiza la cantidad de tickets registrados
-                    en cada ÃƒÂ¡rea y permite identificar cuÃƒÂ¡l presenta
+                    en cada área y permite identificar cuál presenta
                     mayor recurrencia.
                 </p>
 
@@ -1225,11 +1225,11 @@ if (!empty($areas)) {
             >
 
                 <img
-                    src="../assets/img/sobresalir (1).png"
+                    src="../../assets/img/sobresalir (1).png"
                     alt=""
                 >
 
-                Descargar grÃƒÂ¡fica
+                Descargar gráfica
 
             </a>
 
@@ -1241,7 +1241,7 @@ if (!empty($areas)) {
                 class="boton-superior boton-regresar"
             >
 
-                Ã¢â€ Â Regresar
+                ← Regresar
 
             </a>
 
@@ -1258,14 +1258,14 @@ if (!empty($areas)) {
     <div class="resumen">
 
 
-        <!-- ÃƒÂREA CON MAYOR RECURRENCIA -->
+        <!-- ÁREA CON MAYOR RECURRENCIA -->
 
         <div class="tarjeta">
 
             <div>
 
                 <h3>
-                    ÃƒÂrea con mayor recurrencia
+                    Área con mayor recurrencia
                 </h3>
 
                 <div class="numero">
@@ -1283,14 +1283,14 @@ if (!empty($areas)) {
         </div>
 
 
-        <!-- TICKETS DEL ÃƒÂREA -->
+        <!-- TICKETS DEL ÁREA -->
 
         <div class="tarjeta">
 
             <div>
 
                 <h3>
-                    Tickets del ÃƒÂ¡rea con mayor recurrencia
+                    Tickets del área con mayor recurrencia
                 </h3>
 
                 <div class="numero">
@@ -1308,23 +1308,23 @@ if (!empty($areas)) {
 
 
     <!-- =================================================
-         CONTENEDOR DE GRÃƒÂFICA
+         CONTENEDOR DE GRÁFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
 
 
-        <!-- ENCABEZADO DE GRÃƒÂFICA -->
+        <!-- ENCABEZADO DE GRÁFICA -->
 
         <div class="encabezado-grafica">
 
             <h2>
-                DistribuciÃƒÂ³n de tickets por ÃƒÂ¡rea
+                Distribución de tickets por área
             </h2>
 
             <div class="etiqueta-grafica">
 
-                InformaciÃƒÂ³n actual
+                Información actual
 
             </div>
 
@@ -1332,7 +1332,7 @@ if (!empty($areas)) {
 
 
         <!-- =================================================
-             GRÃƒÂFICA
+             GRÁFICA
         ================================================== -->
 
         <div class="grafica">
@@ -1441,7 +1441,7 @@ if (!empty($areas)) {
                     "
                 >
 
-                    No hay informaciÃƒÂ³n de ÃƒÂ¡reas disponible.
+                    No hay información de áreas disponible.
 
                 </div>
 

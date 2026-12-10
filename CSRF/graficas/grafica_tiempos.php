@@ -87,7 +87,7 @@ $sql = "
 ";
 
 /* =========================================================
-   ACTUALIZACIÃƒâ€œN AJAX
+   ACTUALIZACIÓN AJAX
    ========================================================= */
 
 if (
@@ -153,7 +153,7 @@ $datosJSON = json_encode(
     content="width=device-width, initial-scale=1.0"
 >
 
-<title>Tiempo de respuesta y soluciÃƒÂ³n</title>
+<title>Tiempo de respuesta y solución</title>
 
 
 <style>
@@ -1028,7 +1028,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="../assets/img/cronografo.png"
+                src="../../assets/img/cronografo.png"
                 alt="Empresario"
             >
 
@@ -1038,11 +1038,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
+                Solicitudes de Atención y Obtención de KPI’s
             </p>
 
         </div>
@@ -1085,8 +1085,8 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="../assets/img/cronografo.png"
-                    alt="Tiempo de respuesta y soluciÃƒÂ³n"
+                    src="../../assets/img/cronografo.png"
+                    alt="Tiempo de respuesta y solución"
                 >
 
             </div>
@@ -1095,14 +1095,14 @@ body {
             <div class="texto-titulo">
 
                 <h2>
-                    Tiempo promedio de respuesta y soluciÃƒÂ³n
+                    Tiempo promedio de respuesta y solución
                 </h2>
 
                 <p class="descripcion">
 
                     Consulta el tiempo promedio que transcurre
-                    desde la creaciÃƒÂ³n de una solicitud hasta su
-                    primera atenciÃƒÂ³n y su resoluciÃƒÂ³n.
+                    desde la creación de una solicitud hasta su
+                    primera atención y su resolución.
 
                 </p>
 
@@ -1154,12 +1154,12 @@ body {
             </div>
 
 
-            <!-- TIEMPO DE SOLUCIÃƒâ€œN -->
+            <!-- TIEMPO DE SOLUCIÓN -->
 
             <div class="indicador">
 
                 <h3>
-                    Tiempo promedio de soluciÃƒÂ³n
+                    Tiempo promedio de solución
                 </h3>
 
                 <div
@@ -1193,20 +1193,20 @@ body {
 
 
         <!-- =================================================
-             TARJETA DE GRÃƒÂFICA
+             TARJETA DE GRÁFICA
              ================================================= -->
 
         <div class="tarjeta-grafica">
 
 
             <h2>
-                ComparaciÃƒÂ³n de tiempos
+                Comparación de tiempos
             </h2>
 
 
             <p class="descripcion">
 
-                ComparaciÃƒÂ³n de los promedios registrados
+                Comparación de los promedios registrados
                 en la base de datos.
 
             </p>
@@ -1269,7 +1269,7 @@ body {
 
 
             <!-- =============================================
-                 TIEMPO DE SOLUCIÃƒâ€œN
+                 TIEMPO DE SOLUCIÓN
                  ============================================= -->
 
             <div class="fila-grafica">
@@ -1279,7 +1279,7 @@ body {
 
                     <span class="nombre-tiempo">
 
-                        Tiempo de soluciÃƒÂ³n
+                        Tiempo de solución
 
                     </span>
 
@@ -1329,7 +1329,7 @@ body {
                 id="actualizacion"
             >
 
-                InformaciÃƒÂ³n consultada desde la base de datos.
+                Información consultada desde la base de datos.
 
             </div>
 
@@ -1349,7 +1349,7 @@ body {
                 class="regresar"
             >
 
-                Ã¢â€ Â Regresar a grÃƒÂ¡ficas
+                ← Regresar a gráficas
 
             </a>
 
@@ -1359,7 +1359,7 @@ body {
                 class="regresar"
             >
 
-                Descargar grÃƒÂ¡fica en Excel
+                Descargar gráfica en Excel
 
             </a>
 
@@ -1380,7 +1380,7 @@ let datosIniciales =
 
 
 /* =========================================================
-   DIBUJAR GRÃƒÂFICA
+   DIBUJAR GRÁFICA
    ========================================================= */
 
 function dibujarGrafica(datos)
@@ -1450,7 +1450,7 @@ function dibujarGrafica(datos)
 
 
     /* =====================================================
-       CALCULAR ESCALA COMÃƒÅ¡N
+       CALCULAR ESCALA COMÚN
        ===================================================== */
 
     const valores = [
@@ -1502,13 +1502,13 @@ function dibujarGrafica(datos)
 
 
     /* =====================================================
-       ACTUALIZACIÃƒâ€œN
+       ACTUALIZACIÓN
        ===================================================== */
 
     document.getElementById(
         "actualizacion"
     ).textContent =
-        "ÃƒÅ¡ltima actualizaciÃƒÂ³n: " +
+        "Última actualización: " +
         new Date().toLocaleTimeString(
             "es-MX"
         );
@@ -1526,7 +1526,7 @@ dibujarGrafica(
 
 
 /* =========================================================
-   ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
+   ACTUALIZACIÓN AUTOMÁTICA
    ========================================================= */
 
 setInterval(async function()
@@ -1572,7 +1572,7 @@ setInterval(async function()
     } catch (error) {
 
         console.error(
-            "Error al actualizar la grÃƒÂ¡fica:",
+            "Error al actualizar la gráfica:",
             error
         );
 

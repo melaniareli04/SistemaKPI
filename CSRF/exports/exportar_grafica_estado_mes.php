@@ -11,7 +11,7 @@ require_once __DIR__ . "/../../includes/auth.php";
 requerirAdministrador();
 
 /* =========================================================
-   EVITAR QUE conexion.php ENVÃƒÂE TEXTO AL EXCEL
+   EVITAR QUE conexion.php ENVÍE TEXTO AL EXCEL
 ========================================================= */
 
 ob_start();
@@ -43,7 +43,7 @@ use PhpOffice\PhpSpreadsheet\Chart\DataSeriesValues;
 
 
 /* =========================================================
-   CONFIGURACIÃƒâ€œN
+   CONFIGURACIÓN
 ========================================================= */
 
 date_default_timezone_set("America/Mexico_City");
@@ -68,7 +68,7 @@ $meses = [
 try {
 
     /* =====================================================
-       OBTENER PERIODO DE LOS ÃƒÅ¡LTIMOS 12 MESES
+       OBTENER PERIODO DE LOS ÚLTIMOS 12 MESES
     ===================================================== */
 
     $fechaInicio = new DateTime("first day of this month");
@@ -348,7 +348,7 @@ try {
 
 
     /* =====================================================
-       TÃƒÂTULO
+       TÍTULO
     ===================================================== */
 
     $hoja->mergeCells("A1:D1");
@@ -406,7 +406,7 @@ try {
 
 
     /* =====================================================
-       SUBTÃƒÂTULO
+       SUBTÍTULO
     ===================================================== */
 
     $hoja->mergeCells("A2:D2");
@@ -416,7 +416,7 @@ try {
 
         "A2",
 
-        "DistribuciÃƒÂ³n mensual de tickets segÃƒÂºn su estado"
+        "Distribución mensual de tickets según su estado"
 
     );
 
@@ -471,7 +471,7 @@ try {
 
     $hoja->setCellValue("B4", "Abiertos");
 
-    $hoja->setCellValue("C4", "En atenciÃƒÂ³n");
+    $hoja->setCellValue("C4", "En atención");
 
     $hoja->setCellValue("D4", "Cerrados");
 
@@ -700,7 +700,7 @@ try {
 
         "F7",
 
-        "Tickets en atenciÃƒÂ³n"
+        "Tickets en atención"
 
     );
 
@@ -826,7 +826,7 @@ try {
 
 
     /* =====================================================
-       REFERENCIAS DEL GRÃƒÂFICO
+       REFERENCIAS DEL GRÁFICO
     ===================================================== */
 
     /*
@@ -895,7 +895,7 @@ try {
 
 
     /* =====================================================
-       CATEGORÃƒÂAS
+       CATEGORÍAS
     ===================================================== */
 
     $categorias = [
@@ -1007,7 +1007,7 @@ try {
 
 
     /* =====================================================
-       SERIE PRINCIPAL DEL GRÃƒÂFICO
+       SERIE PRINCIPAL DEL GRÁFICO
     ===================================================== */
 
     $series = new DataSeries(
@@ -1051,7 +1051,7 @@ try {
 
 
     /* =====================================================
-       ÃƒÂREA DEL GRÃƒÂFICO
+       ÁREA DEL GRÁFICO
     ===================================================== */
 
     $plotArea = new PlotArea(
@@ -1083,7 +1083,7 @@ try {
 
 
     /* =====================================================
-       TÃƒÂTULO
+       TÍTULO
     ===================================================== */
 
     $title = new Title(
@@ -1094,7 +1094,7 @@ try {
 
 
     /* =====================================================
-       CREAR GRÃƒÂFICO
+       CREAR GRÁFICO
     ===================================================== */
 
     $chart = new Chart(
@@ -1119,7 +1119,7 @@ try {
 
 
     /* =====================================================
-       POSICIÃƒâ€œN DEL GRÃƒÂFICO
+       POSICIÓN DEL GRÁFICO
     ===================================================== */
 
     $chart->setTopLeftPosition("I4");
@@ -1150,7 +1150,7 @@ try {
 
 
     /* =====================================================
-       CONFIGURACIÃƒâ€œN FINAL
+       CONFIGURACIÓN FINAL
     ===================================================== */
 
     $hoja->freezePane("A5");
@@ -1230,7 +1230,7 @@ try {
     /*
        IMPORTANTE:
 
-       Esta lÃƒÂ­nea permite que el grÃƒÂ¡fico nativo
+       Esta línea permite que el gráfico nativo
        se incluya dentro del archivo .xlsx.
     */
 
@@ -1265,7 +1265,7 @@ try {
 
         "No fue posible generar el archivo de Excel. " .
 
-        "Verifica la configuraciÃƒÂ³n de PhpSpreadsheet."
+        "Verifica la configuración de PhpSpreadsheet."
 
     );
 }

@@ -4,7 +4,7 @@ session_start();
 
 /*
 =========================================================
-VALIDACIÃƒâ€œN DE ACCESO
+VALIDACIÓN DE ACCESO
 =========================================================
 */
 require_once __DIR__ . "/../../includes/auth.php";
@@ -12,7 +12,7 @@ require_once __DIR__ . "/../../includes/auth.php";
 requerirAdministrador();
 /*
 =========================================================
-CONEXIÃƒâ€œN A LA BASE DE DATOS
+CONEXIÓN A LA BASE DE DATOS
 =========================================================
 */
 
@@ -82,7 +82,7 @@ $ingenieros = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 /*
 =========================================================
-CÃƒÂLCULOS
+CÁLCULOS
 =========================================================
 */
 
@@ -155,7 +155,7 @@ $gris = "9DA0A3";
 
 /*
 =========================================================
-TÃƒÂTULO
+TÍTULO
 =========================================================
 */
 
@@ -193,7 +193,7 @@ $sheet->getRowDimension(1)->setRowHeight(30);
 
 /*
 =========================================================
-SUBTÃƒÂTULO
+SUBTÍTULO
 =========================================================
 */
 
@@ -380,7 +380,7 @@ $sheet->setCellValue(
 
 $sheet->setCellValue(
     "D6",
-    "Ingeniero con mÃƒÂ¡s cierres"
+    "Ingeniero con más cierres"
 );
 
 $sheet->setCellValue(
@@ -501,7 +501,7 @@ $sheet->getColumnDimension("E")
 
 /*
 =========================================================
-REFERENCIAS PARA LA GRÃƒÂFICA
+REFERENCIAS PARA LA GRÁFICA
 =========================================================
 
 IMPORTANTE:
@@ -527,7 +527,7 @@ $referenciaTitulo =
 
 /*
 =========================================================
-VALORES DE LA GRÃƒÂFICA
+VALORES DE LA GRÁFICA
 =========================================================
 */
 
@@ -580,7 +580,7 @@ $series = new DataSeries(
 
 /*
 =========================================================
-DIRECCIÃƒâ€œN DE LAS BARRAS
+DIRECCIÓN DE LAS BARRAS
 =========================================================
 */
 
@@ -591,7 +591,7 @@ $series->setPlotDirection(
 
 /*
 =========================================================
-ÃƒÂREA DE LA GRÃƒÂFICA
+ÁREA DE LA GRÁFICA
 =========================================================
 */
 
@@ -620,7 +620,7 @@ $legend = new Legend(
 
 /*
 =========================================================
-TÃƒÂTULO DE LA GRÃƒÂFICA
+TÍTULO DE LA GRÁFICA
 =========================================================
 */
 
@@ -631,7 +631,7 @@ $tituloGrafica = new Title(
 
 /*
 =========================================================
-CREAR GRÃƒÂFICA
+CREAR GRÁFICA
 =========================================================
 */
 
@@ -646,7 +646,7 @@ $chart = new Chart(
 
 /*
 =========================================================
-POSICIÃƒâ€œN Y TAMAÃƒâ€˜O
+POSICIÓN Y TAMAÑO
 =========================================================
 */
 
@@ -657,7 +657,7 @@ $chart->setBottomRightPosition("Q25");
 
 /*
 =========================================================
-AGREGAR GRÃƒÂFICA A LA HOJA
+AGREGAR GRÁFICA A LA HOJA
 =========================================================
 */
 
@@ -666,7 +666,7 @@ $sheet->addChart($chart);
 
 /*
 =========================================================
-CONFIGURACIÃƒâ€œN FINAL
+CONFIGURACIÓN FINAL
 =========================================================
 */
 
@@ -730,7 +730,7 @@ $writer =
 
 /*
 IMPORTANTE:
-Permite que la grÃƒÂ¡fica nativa se incluya
+Permite que la gráfica nativa se incluya
 dentro del archivo Excel.
 */
 

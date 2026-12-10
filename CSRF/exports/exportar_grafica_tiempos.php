@@ -4,7 +4,7 @@ session_start();
 
 /*
 =========================================================
-VALIDACIÃƒâ€œN DE ACCESO
+VALIDACIÓN DE ACCESO
 =========================================================
 */
 require_once __DIR__ . "/../../includes/auth.php";
@@ -15,7 +15,7 @@ requerirAdministrador();
 
 /*
 =========================================================
-CONEXIÃƒâ€œN A LA BASE DE DATOS
+CONEXIÓN A LA BASE DE DATOS
 =========================================================
 */
 
@@ -50,7 +50,7 @@ use PhpOffice\PhpSpreadsheet\Chart\Title;
 
 /*
 =========================================================
-FUNCIÃƒâ€œN PARA CONVERTIR SEGUNDOS
+FUNCIÓN PARA CONVERTIR SEGUNDOS
 =========================================================
 */
 
@@ -206,7 +206,7 @@ $solucionFormato =
 
 /*
 =========================================================
-CÃƒÂLCULOS DEL RESUMEN
+CÁLCULOS DEL RESUMEN
 =========================================================
 */
 
@@ -230,7 +230,7 @@ if ($respuesta !== null && $solucion !== null) {
             $solucion;
 
         $nombreMayorTiempo =
-            "Tiempo de soluciÃƒÂ³n";
+            "Tiempo de solución";
 
     }
 
@@ -248,7 +248,7 @@ if ($respuesta !== null && $solucion !== null) {
         $solucion;
 
     $nombreMayorTiempo =
-        "Tiempo de soluciÃƒÂ³n";
+        "Tiempo de solución";
 
 }
 
@@ -293,7 +293,7 @@ $gris = "9DA0A3";
 
 /*
 =========================================================
-TÃƒÂTULO
+TÍTULO
 =========================================================
 */
 
@@ -301,7 +301,7 @@ $sheet->mergeCells("A1:E1");
 
 $sheet->setCellValue(
     "A1",
-    "Tiempo Promedio de Respuesta y SoluciÃƒÂ³n"
+    "Tiempo Promedio de Respuesta y Solución"
 );
 
 
@@ -348,7 +348,7 @@ $sheet->getRowDimension(1)
 
 /*
 =========================================================
-SUBTÃƒÂTULO
+SUBTÍTULO
 =========================================================
 */
 
@@ -356,7 +356,7 @@ $sheet->mergeCells("A2:E2");
 
 $sheet->setCellValue(
     "A2",
-    "ComparaciÃƒÂ³n de los tiempos promedio registrados en la base de datos"
+    "Comparación de los tiempos promedio registrados en la base de datos"
 );
 
 
@@ -490,13 +490,13 @@ $sheet->setCellValue(
 
 /*
 =========================================================
-DATOS DE SOLUCIÃƒâ€œN
+DATOS DE SOLUCIÓN
 =========================================================
 */
 
 $sheet->setCellValue(
     "A6",
-    "Tiempo de soluciÃƒÂ³n"
+    "Tiempo de solución"
 );
 
 
@@ -583,7 +583,7 @@ $sheet->setCellValue(
 
 $sheet->setCellValue(
     "D6",
-    "Registros de soluciÃƒÂ³n"
+    "Registros de solución"
 );
 
 $sheet->setCellValue(
@@ -740,7 +740,7 @@ $sheet->getColumnDimension("E")
 
 /*
 =========================================================
-REFERENCIAS DE LA GRÃƒÂFICA
+REFERENCIAS DE LA GRÁFICA
 =========================================================
 
 Se utilizan concatenaciones para evitar que PHP
@@ -765,7 +765,7 @@ $referenciaTitulo =
 
 /*
 =========================================================
-DATOS DE LA GRÃƒÂFICA
+DATOS DE LA GRÁFICA
 =========================================================
 */
 
@@ -845,7 +845,7 @@ $series = new DataSeries(
 
 /*
 =========================================================
-DIRECCIÃƒâ€œN DE LAS BARRAS
+DIRECCIÓN DE LAS BARRAS
 =========================================================
 */
 
@@ -856,7 +856,7 @@ $series->setPlotDirection(
 
 /*
 =========================================================
-ÃƒÂREA DE LA GRÃƒÂFICA
+ÁREA DE LA GRÁFICA
 =========================================================
 */
 
@@ -896,19 +896,19 @@ $legend =
 
 /*
 =========================================================
-TÃƒÂTULO DE LA GRÃƒÂFICA
+TÍTULO DE LA GRÁFICA
 =========================================================
 */
 
 $tituloGrafica =
     new Title(
-        "Tiempo Promedio de Respuesta y SoluciÃƒÂ³n"
+        "Tiempo Promedio de Respuesta y Solución"
     );
 
 
 /*
 =========================================================
-CREAR GRÃƒÂFICA
+CREAR GRÁFICA
 =========================================================
 */
 
@@ -929,7 +929,7 @@ $chart = new Chart(
 
 /*
 =========================================================
-POSICIÃƒâ€œN Y TAMAÃƒâ€˜O
+POSICIÓN Y TAMAÑO
 =========================================================
 */
 
@@ -944,7 +944,7 @@ $chart->setBottomRightPosition(
 
 /*
 =========================================================
-AGREGAR GRÃƒÂFICA
+AGREGAR GRÁFICA
 =========================================================
 */
 
@@ -955,7 +955,7 @@ $sheet->addChart(
 
 /*
 =========================================================
-CONFIGURACIÃƒâ€œN FINAL
+CONFIGURACIÓN FINAL
 =========================================================
 */
 
@@ -1038,7 +1038,7 @@ $writer =
 
 /*
 IMPORTANTE:
-Incluir la grÃƒÂ¡fica nativa de Excel.
+Incluir la gráfica nativa de Excel.
 */
 
 $writer->setIncludeCharts(

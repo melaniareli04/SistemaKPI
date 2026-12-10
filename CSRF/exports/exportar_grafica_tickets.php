@@ -3,20 +3,20 @@
 session_start();
 
 /* =========================================================
-   VALIDACIÃƒâ€œN DE ACCESO
+   VALIDACIÓN DE ACCESO
 ========================================================= */
 require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 /* =========================================================
-   BÃƒÅ¡FER DE SALIDA
+   BÚFER DE SALIDA
 ========================================================= */
 
 ob_start();
 
 
 /* =========================================================
-   CONEXIÃƒâ€œN
+   CONEXIÓN
 ========================================================= */
 
 require_once __DIR__ . "/../../includes/conexion.php";
@@ -132,7 +132,7 @@ $grisBorde = "9DA0A3";
 
 
 /* =========================================================
-   TÃƒÂTULO PRINCIPAL
+   TÍTULO PRINCIPAL
 ========================================================= */
 
 $hoja->mergeCells("A1:E1");
@@ -165,14 +165,14 @@ $hoja->getRowDimension(1)->setRowHeight(28);
 
 
 /* =========================================================
-   SUBTÃƒÂTULO
+   SUBTÍTULO
 ========================================================= */
 
 $hoja->mergeCells("A2:E2");
 
 $hoja->setCellValue(
     "A2",
-    "DistribuciÃƒÂ³n actual de tickets segÃƒÂºn su estado"
+    "Distribución actual de tickets según su estado"
 );
 
 $hoja->getStyle("A2:E2")->getFont()
@@ -409,7 +409,7 @@ $hoja->getStyle("E8")
 
 
 /* =========================================================
-   ALINEACIÃƒâ€œN GENERAL
+   ALINEACIÓN GENERAL
 ========================================================= */
 
 $hoja->getStyle("A4:E8")
@@ -427,11 +427,11 @@ $hoja->getStyle("B5:C6")
 
 
 /* =========================================================
-   RANGOS PARA LA GRÃƒÂFICA
+   RANGOS PARA LA GRÁFICA
 ========================================================= */
 
 /*
-   Se construyen mediante concatenaciÃƒÂ³n para evitar
+   Se construyen mediante concatenación para evitar
    que PHP interprete $A, $B, etc. como variables.
 */
 
@@ -449,7 +449,7 @@ $referenciaTitulo =
 
 
 /* =========================================================
-   CATEGORÃƒÂAS
+   CATEGORÍAS
 ========================================================= */
 
 $categorias = [
@@ -511,7 +511,7 @@ $series = new DataSeries(
 
 
 /* =========================================================
-   DIRECCIÃƒâ€œN DE LA GRÃƒÂFICA
+   DIRECCIÓN DE LA GRÁFICA
 ========================================================= */
 
 $series->setPlotDirection(
@@ -520,7 +520,7 @@ $series->setPlotDirection(
 
 
 /* =========================================================
-   ÃƒÂREA DE GRÃƒÂFICA
+   ÁREA DE GRÁFICA
 ========================================================= */
 
 $plotArea = new PlotArea(
@@ -541,16 +541,16 @@ $legend = new Legend(
 
 
 /* =========================================================
-   TÃƒÂTULO DE LA GRÃƒÂFICA
+   TÍTULO DE LA GRÁFICA
 ========================================================= */
 
 $titulo = new Title(
-    "DistribuciÃƒÂ³n de Tickets por Estado"
+    "Distribución de Tickets por Estado"
 );
 
 
 /* =========================================================
-   CREAR GRÃƒÂFICA
+   CREAR GRÁFICA
 ========================================================= */
 
 $chart = new Chart(
@@ -566,7 +566,7 @@ $chart = new Chart(
 
 
 /* =========================================================
-   POSICIÃƒâ€œN DE LA GRÃƒÂFICA
+   POSICIÓN DE LA GRÁFICA
 ========================================================= */
 
 $chart->setTopLeftPosition("G4");
@@ -575,7 +575,7 @@ $chart->setBottomRightPosition("Q25");
 
 
 /* =========================================================
-   AGREGAR GRÃƒÂFICA A LA HOJA
+   AGREGAR GRÁFICA A LA HOJA
 ========================================================= */
 
 $hoja->addChart($chart);
@@ -645,7 +645,7 @@ $hoja->freezePane("A5");
 
 
 /* =========================================================
-   OCULTAR CUADRÃƒÂCULA
+   OCULTAR CUADRÍCULA
 ========================================================= */
 
 $hoja->setShowGridlines(false);
@@ -706,7 +706,7 @@ $writer = new Xlsx($spreadsheet);
 
 
 /*
-   Permite incluir la grÃƒÂ¡fica nativa
+   Permite incluir la gráfica nativa
    dentro del archivo Excel.
 */
 

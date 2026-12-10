@@ -96,7 +96,7 @@ function obtenerDatosMensuales($conexion)
 
 
 /* =========================================================
-   ACTUALIZACIÃƒâ€œN AJAX
+   ACTUALIZACIÓN AJAX
    ========================================================= */
 
 if (isset($_GET["actualizar"])) {
@@ -115,7 +115,7 @@ if (isset($_GET["actualizar"])) {
         http_response_code(500);
 
         echo json_encode([
-            "error" => "No fue posible actualizar la grÃƒÂ¡fica."
+            "error" => "No fue posible actualizar la gráfica."
         ]);
     }
 
@@ -408,7 +408,7 @@ body {
 
 
 /* =========================================================
-   ICONO DE LA GRÃƒÂFICA
+   ICONO DE LA GRÁFICA
    ========================================================= */
 
 .icono-titulo {
@@ -452,7 +452,7 @@ body {
 
 
 /* =========================================================
-   TEXTO DE LA GRÃƒÂFICA
+   TEXTO DE LA GRÁFICA
    ========================================================= */
 
 .texto-titulo {
@@ -575,7 +575,7 @@ body {
 
 
 /* =========================================================
-   GRÃƒÂFICA
+   GRÁFICA
    ========================================================= */
 
 .grafica {
@@ -683,7 +683,7 @@ body {
 
 
 /* =========================================================
-   BOTÃƒâ€œN EXPORTAR
+   BOTÓN EXPORTAR
    ========================================================= */
 
 .boton-exportar {
@@ -746,7 +746,7 @@ body {
 
 
 /* =========================================================
-   ACTUALIZACIÃƒâ€œN
+   ACTUALIZACIÓN
    ========================================================= */
 
 .actualizacion {
@@ -905,7 +905,7 @@ body {
     }
 
 
-    /* ÃƒÂCONO DEL ENCABEZADO EN CELULAR */
+    /* ÍCONO DEL ENCABEZADO EN CELULAR */
 
     .icono-encabezado {
 
@@ -966,7 +966,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="../assets/img/calendario.png"
+                src="../../assets/img/calendario.png"
                 alt="Empresario"
             >
 
@@ -976,11 +976,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
+                Solicitudes de Atención y Obtención de KPI’s
             </p>
 
         </div>
@@ -1010,7 +1010,7 @@ body {
 
 
         <!-- =================================================
-             TITULO DE LA GRÃƒÂFICA
+             TITULO DE LA GRÁFICA
              ================================================= -->
 
         <div class="titulo-grafica">
@@ -1019,7 +1019,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="../assets/img/calendario.png"
+                    src="../../assets/img/calendario.png"
                     alt="Tickets recibidos por mes"
                 >
 
@@ -1034,7 +1034,7 @@ body {
 
                 <p class="descripcion">
                     Cantidad de tickets registrados durante los
-                    ÃƒÂºltimos 12 meses.
+                    últimos 12 meses.
                 </p>
 
             </div>
@@ -1066,7 +1066,7 @@ body {
             <div class="indicador">
 
                 <span>
-                    Mes con mÃƒÂ¡s solicitudes
+                    Mes con más solicitudes
                 </span>
 
                 <strong
@@ -1083,7 +1083,7 @@ body {
 
 
         <!-- =================================================
-             GRÃƒÂFICA
+             GRÁFICA
              ================================================= -->
 
         <div
@@ -1109,7 +1109,7 @@ body {
 
 
         <!-- =================================================
-             ACTUALIZACIÃƒâ€œN
+             ACTUALIZACIÓN
              ================================================= -->
 
         <div
@@ -1133,7 +1133,7 @@ let datos =
 
 
 /* =========================================================
-   DIBUJAR GRÃƒÂFICA
+   DIBUJAR GRÁFICA
    ========================================================= */
 
 function dibujarGrafica(datos) {
@@ -1191,7 +1191,7 @@ function dibujarGrafica(datos) {
 
 
     /* =====================================================
-       VALOR MÃƒÂXIMO
+       VALOR MÁXIMO
        ===================================================== */
 
     const maximo =
@@ -1318,7 +1318,7 @@ function dibujarGrafica(datos) {
 
 
     /* =====================================================
-       HORA DE ACTUALIZACIÃƒâ€œN
+       HORA DE ACTUALIZACIÓN
        ===================================================== */
 
     document.getElementById(
@@ -1340,7 +1340,7 @@ dibujarGrafica(datos);
 
 
 /* =========================================================
-   ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
+   ACTUALIZACIÓN AUTOMÁTICA
    ========================================================= */
 
 setInterval(async function() {
@@ -1387,7 +1387,7 @@ setInterval(async function() {
     } catch (error) {
 
         console.error(
-            "No se pudo actualizar la grÃƒÂ¡fica:",
+            "No se pudo actualizar la gráfica:",
             error
         );
 

@@ -95,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es vÃƒÂ¡lida o ha expirado."
+            "La solicitud no es válida o ha expirado."
         );
     }
 
@@ -109,7 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } elseif ($correo !== "" && !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
 
-        $error = "El correo electrÃƒÂ³nico no tiene un formato vÃƒÂ¡lido.";
+        $error = "El correo electrónico no tiene un formato válido.";
 
     } else {
 
@@ -286,7 +286,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        /* SESIÃƒâ€œN */
+        /* SESIÓN */
 
         .sesion {
 
@@ -697,18 +697,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <img
             src="../assets/img/discusion.png"
-            alt="GestiÃƒÂ³n"
+            alt="Gestión"
             class="logo"
         >
 
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
             </p>
 
         </div>
@@ -750,10 +750,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÂ³n"
+                alt="Cerrar sesión"
             >
 
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesión
 
         </a>
 
@@ -782,7 +782,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </h2>
 
                 <p>
-                    Modifica la informaciÃƒÂ³n del ingeniero seleccionado.
+                    Modifica la información del ingeniero seleccionado.
                 </p>
 
             </div>
@@ -868,7 +868,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="campo">
 
                     <label for="correo">
-                        Correo electrÃƒÂ³nico
+                        Correo electrónico
                     </label>
 
                     <input
@@ -894,7 +894,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="boton regresar"
                     >
 
-                        Ã¢â€ Â Regresar
+                        ← Regresar
 
                     </a>
 
@@ -904,7 +904,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="boton guardar"
                     >
 
-                        Ã¢Å“â€œ Guardar cambios
+                        ✓ Guardar cambios
 
                     </button>
 

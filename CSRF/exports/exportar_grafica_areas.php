@@ -27,7 +27,7 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 
 /* =========================================================
-   OBTENER TICKETS POR ÃƒÂREA
+   OBTENER TICKETS POR ÁREA
 ========================================================= */
 
 try {
@@ -68,7 +68,7 @@ if (empty($areas)) {
 
     http_response_code(404);
 
-    exit("No existen tickets con ÃƒÂ¡rea registrada.");
+    exit("No existen tickets con área registrada.");
 }
 
 
@@ -103,7 +103,7 @@ $spreadsheet = new Spreadsheet();
 
 $hoja = $spreadsheet->getActiveSheet();
 
-$hoja->setTitle("Tickets por ÃƒÂrea");
+$hoja->setTitle("Tickets por Área");
 
 
 /* =========================================================
@@ -119,14 +119,14 @@ $grisBorde = "9DA0A3";
 
 
 /* =========================================================
-   TÃƒÂTULO PRINCIPAL
+   TÍTULO PRINCIPAL
 ========================================================= */
 
 $hoja->mergeCells("A1:E1");
 
 $hoja->setCellValue(
     "A1",
-    "Tickets por ÃƒÂrea"
+    "Tickets por Área"
 );
 
 $hoja->getStyle("A1:E1")->getFill()
@@ -148,14 +148,14 @@ $hoja->getRowDimension(1)->setRowHeight(28);
 
 
 /* =========================================================
-   SUBTÃƒÂTULO / PERIODO
+   SUBTÍTULO / PERIODO
 ========================================================= */
 
 $hoja->mergeCells("A2:E2");
 
 $hoja->setCellValue(
     "A2",
-    "DistribuciÃƒÂ³n de tickets registrados segÃƒÂºn el ÃƒÂ¡rea del solicitante"
+    "Distribución de tickets registrados según el área del solicitante"
 );
 
 $hoja->getStyle("A2:E2")->getFont()
@@ -175,7 +175,7 @@ $hoja->getRowDimension(2)->setRowHeight(22);
    ENCABEZADOS DE LA TABLA
 ========================================================= */
 
-$hoja->setCellValue("A4", "ÃƒÂrea");
+$hoja->setCellValue("A4", "Área");
 $hoja->setCellValue("B4", "Cantidad de Tickets");
 $hoja->setCellValue("C4", "Porcentaje");
 
@@ -232,7 +232,7 @@ foreach ($areas as $area) {
 
 
 /* =========================================================
-   ÃƒÅ¡LTIMA FILA
+   ÚLTIMA FILA
 ========================================================= */
 
 $ultimaFila = $fila - 1;
@@ -286,7 +286,7 @@ $hoja->getStyle("E4")->getAlignment()
 
 $hoja->setCellValue(
     "D5",
-    "ÃƒÂrea con mayor recurrencia"
+    "Área con mayor recurrencia"
 );
 
 $hoja->setCellValue(
@@ -296,7 +296,7 @@ $hoja->setCellValue(
 
 $hoja->setCellValue(
     "D6",
-    "Tickets del ÃƒÂ¡rea principal"
+    "Tickets del área principal"
 );
 
 $hoja->setCellValue(
@@ -306,7 +306,7 @@ $hoja->setCellValue(
 
 $hoja->setCellValue(
     "D7",
-    "Total de tickets con ÃƒÂ¡rea"
+    "Total de tickets con área"
 );
 
 $hoja->setCellValue(
@@ -342,7 +342,7 @@ $hoja->getStyle("E5:E7")->getAlignment()
 
 
 /* =========================================================
-   ALINEACIÃƒâ€œN GENERAL
+   ALINEACIÓN GENERAL
 ========================================================= */
 
 $hoja->getStyle("A4:E" . $ultimaFila)
@@ -355,33 +355,33 @@ $hoja->getStyle("B5:C" . $ultimaFila)
 
 
 /* =========================================================
-   CONFIGURAR DATOS PARA LA GRÃƒÂFICA
+   CONFIGURAR DATOS PARA LA GRÁFICA
 ========================================================= */
 
 /*
    IMPORTANTE:
    Las referencias de Excel se construyen mediante
-   concatenaciÃƒÂ³n para evitar que PHP interprete
+   concatenación para evitar que PHP interprete
    $A, $B, etc. como variables.
 */
 
 $rangoCategorias =
-    "'Tickets por ÃƒÂrea'!" .
+    "'Tickets por Área'!" .
     '$A$5:$A$' .
     $ultimaFila;
 
 $rangoValores =
-    "'Tickets por ÃƒÂrea'!" .
+    "'Tickets por Área'!" .
     '$B$5:$B$' .
     $ultimaFila;
 
 $referenciaTitulo =
-    "'Tickets por ÃƒÂrea'!" .
+    "'Tickets por Área'!" .
     '$B$4';
 
 
 /* =========================================================
-   CATEGORÃƒÂAS
+   CATEGORÍAS
 ========================================================= */
 
 $categorias = [
@@ -443,7 +443,7 @@ $series = new DataSeries(
 
 
 /* =========================================================
-   DIRECCIÃƒâ€œN DE LA GRÃƒÂFICA
+   DIRECCIÓN DE LA GRÁFICA
 ========================================================= */
 
 $series->setPlotDirection(
@@ -452,7 +452,7 @@ $series->setPlotDirection(
 
 
 /* =========================================================
-   ÃƒÂREA DE GRÃƒÂFICA
+   ÁREA DE GRÁFICA
 ========================================================= */
 
 $plotArea = new PlotArea(
@@ -473,16 +473,16 @@ $legend = new Legend(
 
 
 /* =========================================================
-   TÃƒÂTULO DE LA GRÃƒÂFICA
+   TÍTULO DE LA GRÁFICA
 ========================================================= */
 
 $titulo = new Title(
-    "Tickets por ÃƒÂrea"
+    "Tickets por Área"
 );
 
 
 /* =========================================================
-   CREAR GRÃƒÂFICA
+   CREAR GRÁFICA
 ========================================================= */
 
 $chart = new Chart(
@@ -498,7 +498,7 @@ $chart = new Chart(
 
 
 /* =========================================================
-   POSICIÃƒâ€œN DE LA GRÃƒÂFICA
+   POSICIÓN DE LA GRÁFICA
 ========================================================= */
 
 $chart->setTopLeftPosition("G4");
@@ -507,7 +507,7 @@ $chart->setBottomRightPosition("Q25");
 
 
 /* =========================================================
-   AGREGAR GRÃƒÂFICA
+   AGREGAR GRÁFICA
 ========================================================= */
 
 $hoja->addChart($chart);
@@ -547,7 +547,7 @@ $hoja->freezePane("A5");
 
 
 /* =========================================================
-   CONFIGURACIÃƒâ€œN DE LA HOJA
+   CONFIGURACIÓN DE LA HOJA
 ========================================================= */
 
 $hoja->setShowGridlines(false);
@@ -609,7 +609,7 @@ $writer = new Xlsx($spreadsheet);
 
 /*
    IMPORTANTE:
-   Permite que la grÃƒÂ¡fica se incluya
+   Permite que la gráfica se incluya
    dentro del archivo XLSX.
 */
 

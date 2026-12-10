@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es vÃƒÆ’Ã‚Â¡lida o ha expirado."
+            "La solicitud no es válida o ha expirado."
         );
     }
 
@@ -120,7 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $mensaje =
-            "El rol seleccionado no es vÃƒÆ’Ã‚Â¡lido.";
+            "El rol seleccionado no es válido.";
 
         $tipoMensaje = "error";
 
@@ -141,7 +141,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ) {
 
             $mensaje =
-                "Selecciona un tipo de acceso vÃƒÆ’Ã‚Â¡lido.";
+                "Selecciona un tipo de acceso válido.";
 
             $tipoMensaje = "error";
 
@@ -303,7 +303,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             $mensaje =
-                "OcurriÃƒÆ’Ã‚Â³ un error al registrar la cuenta.";
+                "Ocurrió un error al registrar la cuenta.";
 
             $tipoMensaje = "error";
         }
@@ -312,7 +312,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 /* =========================================
-   CONFIGURACIÃƒÆ’Ã¢â‚¬Å“N DE SESIÃƒÆ’Ã¢â‚¬Å“N
+   CONFIGURACIÓN DE SESIÓN
 ========================================= */
 
 $tipoUsuario = "Administrador";
@@ -514,7 +514,7 @@ $paginaRegresar = "../CSRF/admin.php";
         <h1>Sistema KPI</h1>
 
         <p>
-            GestiÃƒÆ’Ã‚Â³n de Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPI's
+            Gestión de Solicitudes de Atención y Obtención de KPI's
         </p>
 
     </div>
@@ -544,7 +544,7 @@ $paginaRegresar = "../CSRF/admin.php";
             class="salir"
             href="../CSRF/logout.php"
         >
-            Cerrar sesiÃƒÆ’Ã‚Â³n
+            Cerrar sesión
         </a>
 
     </div>
@@ -612,7 +612,7 @@ $paginaRegresar = "../CSRF/admin.php";
             <div class="campo">
 
                 <label for="contrasena">
-                    ContraseÃƒÆ’Ã‚Â±a
+                    Contraseña
                 </label>
 
                 <input
@@ -674,7 +674,7 @@ $paginaRegresar = "../CSRF/admin.php";
                     </option>
 
                     <option value="Gestion">
-                        GestiÃƒÆ’Ã‚Â³n
+                        Gestión
                     </option>
 
                     <option value="KPI">

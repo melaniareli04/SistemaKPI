@@ -13,7 +13,7 @@ require_once __DIR__ . "/../includes/conexion.php";
 
 
 /* =========================================
-   PÃƒÂGINA DE REGRESO
+   PÁGINA DE REGRESO
 ========================================= */
 
 $paginaRegresar = "../CSRF/admin.php";
@@ -64,7 +64,7 @@ try {
     >
 
     <title>
-        GestiÃƒÂ³n de Ingenieros | Sistema KPI
+        Gestión de Ingenieros | Sistema KPI
     </title>
 
 
@@ -189,7 +189,7 @@ try {
 
 
         /* =========================================
-           SESIÃƒâ€œN
+           SESIÓN
         ========================================= */
 
         .sesion {
@@ -224,7 +224,7 @@ try {
 
 
         /* =========================================
-           CERRAR SESIÃƒâ€œN
+           CERRAR SESIÓN
         ========================================= */
 
         .salir {
@@ -390,7 +390,7 @@ try {
 
 
         /* =========================================
-           BOTÃƒâ€œN REGRESAR
+           BOTÓN REGRESAR
         ========================================= */
 
         .boton-regresar {
@@ -491,7 +491,7 @@ try {
 
 
         /* =========================================
-           BOTÃƒâ€œN AGREGAR
+           BOTÓN AGREGAR
         ========================================= */
 
         .boton-agregar {
@@ -779,7 +779,7 @@ try {
 
         <img
             src="../assets/img/discusion.png"
-            alt="GestiÃƒÂ³n"
+            alt="Gestión"
             class="logo"
         >
 
@@ -787,11 +787,11 @@ try {
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
             </p>
 
         </div>
@@ -799,7 +799,7 @@ try {
     </div>
 
 
-    <!-- SESIÃƒâ€œN -->
+    <!-- SESIÓN -->
 
     <div class="sesion">
 
@@ -828,10 +828,10 @@ try {
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÂ³n"
+                alt="Cerrar sesión"
             >
 
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesión
 
         </a>
 
@@ -860,14 +860,14 @@ try {
 
                 <img
                     src="../assets/img/discusion.png"
-                    alt="GestiÃƒÂ³n de ingenieros"
+                    alt="Gestión de ingenieros"
                 >
 
 
                 <div>
 
                     <h2>
-                        GestiÃƒÂ³n de Ingenieros
+                        Gestión de Ingenieros
                     </h2>
 
                     <p>
@@ -888,7 +888,7 @@ try {
                 class="boton-regresar"
             >
 
-                Ã¢â€ Â Regresar
+                ← Regresar
 
             </a>
 
@@ -908,7 +908,7 @@ try {
 
                 <p class="descripcion">
 
-                    En esta secciÃƒÂ³n puedes consultar los ingenieros
+                    En esta sección puedes consultar los ingenieros
                     registrados y agregar nuevos integrantes al sistema.
 
                 </p>
@@ -982,7 +982,7 @@ try {
                                 </th>
 
                                 <th>
-                                    Correo electrÃƒÂ³nico
+                                    Correo electrónico
                                 </th>
 
                             </tr>

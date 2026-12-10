@@ -393,7 +393,7 @@ try {
 
 
         /* =========================================
-           BOTÃƒâ€œN REGRESAR
+           BOTÓN REGRESAR
         ========================================= */
 
         .boton-regresar {
@@ -619,7 +619,7 @@ try {
 
 
         /* =========================================
-           BOTÃƒâ€œN DETALLE
+           BOTÓN DETALLE
         ========================================= */
 
         .boton-detalle {
@@ -783,11 +783,11 @@ try {
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
             </p>
 
         </div>
@@ -805,10 +805,10 @@ try {
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÂ³n"
+                alt="Cerrar sesión"
             >
 
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesión
 
         </a>
 
@@ -842,7 +842,7 @@ try {
                     </h2>
 
                     <p>
-                        Consulta las solicitudes registradas y revisa su informaciÃƒÂ³n detallada.
+                        Consulta las solicitudes registradas y revisa su información detallada.
                     </p>
 
                 </div>
@@ -861,7 +861,7 @@ try {
 
                 <p class="descripcion">
 
-                    Consulta el solicitante, ÃƒÂ¡rea, problema, estado e ingeniero
+                    Consulta el solicitante, área, problema, estado e ingeniero
                     asignado de cada solicitud registrada.
 
                 </p>
@@ -872,7 +872,7 @@ try {
                     class="boton-regresar"
                 >
 
-                    Ã¢â€ Â Regresar
+                    ← Regresar
 
                 </a>
 
@@ -906,7 +906,7 @@ try {
                                 </th>
 
                                 <th>
-                                    ÃƒÂrea
+                                    Área
                                 </th>
 
                                 <th>
@@ -922,7 +922,7 @@ try {
                                 </th>
 
                                 <th>
-                                    AcciÃƒÂ³n
+                                    Acción
                                 </th>
 
                             </tr>
@@ -943,7 +943,7 @@ try {
                              * de tickets.IdEstado.
                              *
                              * 3 = Abierto
-                             * 1 = AtendiÃƒÂ©ndose
+                             * 1 = Atendiéndose
                              * 2 = Cerrado
                              */
 
@@ -960,7 +960,7 @@ try {
 
                             } elseif ($idEstado === 1) {
 
-                                $textoEstado = "Ticket atendiÃƒÂ©ndose";
+                                $textoEstado = "Ticket atendiéndose";
 
                                 $claseEstado = "atendiendo";
 

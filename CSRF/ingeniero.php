@@ -383,7 +383,7 @@ function mostrarEstado($ticket)
     }
 
     if ($estado === 1) {
-        return "Ticket atendiÃƒÆ’Ã‚Â©ndose";
+        return "Ticket atendiéndose";
     }
 
     if ($estado === 2) {
@@ -430,7 +430,7 @@ function claseEstado($ticket)
     >
 
     <title>
-        GestiÃƒÆ’Ã‚Â³n de Tickets | Sistema KPI
+        Gestión de Tickets | Sistema KPI
     </title>
 
     <style>
@@ -600,7 +600,7 @@ header p{
 }
 
 #estadoSincronizacion:before{
-    content:"ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»";
+    content:"↻";
     font-size:17px;
     font-weight:bold;
 }
@@ -778,7 +778,7 @@ header p{
 }
 
 .icono-busqueda:before{
-    content:"ÃƒÂ¢Ã…â€™Ã¢â‚¬Â¢";
+    content:"⌕";
 }
 
 .selector-estado{
@@ -1064,8 +1064,8 @@ tbody tr:hover{
         <div class="icono-administracion">
 
             <img
-                src="assets/img/administracion.png"
-                alt="AdministraciÃƒÆ’Ã‚Â³n"
+                src="../assets/img/administracion.png"
+                alt="Administración"
             >
 
         </div>
@@ -1073,11 +1073,11 @@ tbody tr:hover{
         <div class="encabezado-info">
 
             <h1>
-                Sistema de GestiÃƒÆ’Ã‚Â³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÆ’Ã‚Â³n y ObtenciÃƒÆ’Ã‚Â³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
                 |
                 <span class="nombre-ingeniero">
                     <?= htmlspecialchars(
@@ -1096,11 +1096,11 @@ tbody tr:hover{
     >
 
         <img
-            src="assets/img/apagar.png"
+            src="../assets/img/apagar.png"
             alt="Salir"
         >
 
-        Cerrar sesiÃƒÆ’Ã‚Â³n
+        Cerrar sesión
 
     </a>
 
@@ -1109,7 +1109,7 @@ tbody tr:hover{
 <div class="contenedor">
 
     <div id="estadoSincronizacion">
-        InformaciÃƒÆ’Ã‚Â³n del sistema lista.
+        Información del sistema lista.
     </div>
 
     <!-- TARJETAS -->
@@ -1145,7 +1145,7 @@ tbody tr:hover{
         <div class="tarjeta">
 
             <h3>
-                Tiempo promedio de soluciÃƒÆ’Ã‚Â³n
+                Tiempo promedio de solución
             </h3>
 
             <div class="numero">
@@ -1250,7 +1250,7 @@ tbody tr:hover{
                     </th>
 
                     <th>
-                        ÃƒÆ’Ã‚Ârea
+                        Área
                     </th>
 
                     <th>
@@ -1270,11 +1270,11 @@ tbody tr:hover{
                     </th>
 
                     <th>
-                        Fecha de creaciÃƒÆ’Ã‚Â³n
+                        Fecha de creación
                     </th>
 
                     <th>
-                        AcciÃƒÆ’Ã‚Â³n
+                        Acción
                     </th>
 
                 </tr>
@@ -1360,7 +1360,7 @@ tbody tr:hover{
 
                                 <?= htmlspecialchars(
                                     $ticket["Area"]
-                                    ?? "Sin ÃƒÆ’Ã‚Â¡rea"
+                                    ?? "Sin área"
                                 ) ?>
 
                             </td>
@@ -1456,7 +1456,7 @@ tbody tr:hover{
                                         $ticket["NumeroTicket"]
                                     ) ?>"
                                 >
-                                    Gestionar&nbsp; ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢
+                                    Gestionar&nbsp; →
                                 </a>
 
                             </td>
@@ -1478,7 +1478,7 @@ tbody tr:hover{
                         class="sin-resultados"
                     >
                         No se encontraron tickets que
-                        coincidan con la bÃƒÆ’Ã‚Âºsqueda.
+                        coincidan con la búsqueda.
                     </td>
 
                 </tr>

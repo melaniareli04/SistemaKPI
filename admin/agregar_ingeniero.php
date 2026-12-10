@@ -20,7 +20,7 @@ $csrfToken =
 
 
 /* =========================================
-   VALIDACIÃƒâ€œN DE ACCESO
+   VALIDACIÓN DE ACCESO
    SOLO ADMINISTRADOR
 ========================================= */
 
@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         http_response_code(403);
 
         exit(
-            "La solicitud no es vÃƒÂ¡lida o ha expirado."
+            "La solicitud no es válida o ha expirado."
         );
     }
 
@@ -94,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $mensaje =
-            "Ingresa un correo electrÃƒÂ³nico vÃƒÂ¡lido.";
+            "Ingresa un correo electrónico válido.";
 
         $tipoMensaje = "error";
 
@@ -176,7 +176,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             $mensaje =
-                "OcurriÃƒÂ³ un error al registrar el ingeniero.";
+                "Ocurrió un error al registrar el ingeniero.";
 
             $tipoMensaje = "error";
         }
@@ -185,7 +185,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 /* =========================================
-   CONFIGURACIÃƒâ€œN DE SESIÃƒâ€œN
+   CONFIGURACIÓN DE SESIÓN
 ========================================= */
 
 $tipoUsuario = "Administrador";
@@ -514,7 +514,7 @@ $paginaRegresar = "../CSRF/admin.php";
 
 
         <p>
-            GestiÃƒÂ³n de Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+            Gestión de Solicitudes de Atención y Obtención de KPI's
         </p>
 
     </div>
@@ -546,7 +546,7 @@ $paginaRegresar = "../CSRF/admin.php";
             class="salir"
             href="../CSRF/logout.php"
         >
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesión
         </a>
 
     </div>
@@ -621,7 +621,7 @@ $paginaRegresar = "../CSRF/admin.php";
             <div class="campo">
 
                 <label for="correo">
-                    Correo electrÃƒÂ³nico
+                    Correo electrónico
                 </label>
 
 

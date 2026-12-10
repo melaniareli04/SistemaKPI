@@ -168,8 +168,8 @@ try {
     );
 
     die(
-        "No fue posible obtener la informaciÃƒÂ³n de la grÃƒÂ¡fica. " .
-        "Verifica la conexiÃƒÂ³n con la base de datos."
+        "No fue posible obtener la información de la gráfica. " .
+        "Verifica la conexión con la base de datos."
     );
 }
 
@@ -877,7 +877,7 @@ body {
         <div class="icono-encabezado">
 
             <img
-                src="../assets/img/mes.png"
+                src="../../assets/img/mes.png"
                 alt="Administrador"
             >
 
@@ -886,11 +886,11 @@ body {
         <div class="texto-header">
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
+                Solicitudes de Atención y Obtención de KPI’s
             </p>
 
         </div>
@@ -925,7 +925,7 @@ body {
             <div class="icono-titulo">
 
                 <img
-                    src="../assets/img/mes.png"
+                    src="../../assets/img/mes.png"
                     alt="Tickets por estado y mes"
                 >
 
@@ -942,9 +942,9 @@ body {
 
                     Analiza el comportamiento mensual de las
                     solicitudes registradas en el sistema,
-                    identificando cuÃƒÂ¡ntas se encuentran abiertas,
-                    en atenciÃƒÂ³n y cerradas. La informaciÃƒÂ³n
-                    corresponde a los ÃƒÂºltimos 12 meses.
+                    identificando cuántas se encuentran abiertas,
+                    en atención y cerradas. La información
+                    corresponde a los últimos 12 meses.
 
                 </p>
 
@@ -991,7 +991,7 @@ body {
             <div class="indicador">
 
                 <h3>
-                    Tickets en atenciÃƒÂ³n
+                    Tickets en atención
                 </h3>
 
                 <div class="valor atencion">
@@ -1027,7 +1027,7 @@ body {
             <div class="titulo-grafica-interior">
 
                 <h2>
-                    DistribuciÃƒÂ³n mensual de tickets
+                    Distribución mensual de tickets
                 </h2>
 
                 <p>
@@ -1058,7 +1058,7 @@ body {
                 class="regresar"
             >
 
-                Descargar grÃƒÂ¡fica en Excel
+                Descargar gráfica en Excel
 
             </a>
 
@@ -1068,7 +1068,7 @@ body {
                 class="regresar"
             >
 
-                Ã¢â€ Â Regresar a las grÃƒÂ¡ficas
+                ← Regresar a las gráficas
 
             </a>
 
@@ -1126,7 +1126,7 @@ new Chart(contexto, {
             },
 
             {
-                label: "En atenciÃƒÂ³n",
+                label: "En atención",
 
                 data: datosAtencion,
 

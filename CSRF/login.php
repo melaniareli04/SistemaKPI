@@ -77,7 +77,7 @@ try {
 
     http_response_code(500);
 
-    exit("OcurriÃ³ un error al validar el acceso.");
+    exit("Ocurrió un error al validar el acceso.");
 
 }
 

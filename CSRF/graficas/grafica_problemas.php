@@ -40,7 +40,7 @@ function obtenerProblemas($conexion)
 
 
 /* =========================================================
-   ACTUALIZACIÃƒâ€œN AJAX
+   ACTUALIZACIÓN AJAX
 ========================================================= */
 
 if (
@@ -152,7 +152,7 @@ if (count($problemas) > 0) {
     <style>
 
         /* =====================================================
-           CONFIGURACIÃƒâ€œN GENERAL
+           CONFIGURACIÓN GENERAL
         ===================================================== */
 
         * {
@@ -351,7 +351,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           TÃƒÂTULO DE LA SECCIÃƒâ€œN
+           TÍTULO DE LA SECCIÓN
         ===================================================== */
 
         .titulo-seccion {
@@ -578,7 +578,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           CONTENEDOR DE GRÃƒÂFICA
+           CONTENEDOR DE GRÁFICA
         ===================================================== */
 
         .grafica-contenedor {
@@ -813,7 +813,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           ACTUALIZACIÃƒâ€œN
+           ACTUALIZACIÓN
         ===================================================== */
 
         .actualizacion {
@@ -848,7 +848,7 @@ if (count($problemas) > 0) {
 
 
         /* =====================================================
-           BOTÃƒâ€œN EXPORTAR
+           BOTÓN EXPORTAR
         ===================================================== */
 
         .boton-exportar {
@@ -1192,7 +1192,7 @@ if (count($problemas) > 0) {
         <div class="icono-encabezado">
 
             <img
-                src="../assets/img/problema.png"
+                src="../../assets/img/problema.png"
                 alt="Tickets por problema"
             >
 
@@ -1202,11 +1202,11 @@ if (count($problemas) > 0) {
         <div class="texto-encabezado">
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPIÃ¢â‚¬â„¢s
+                Solicitudes de Atención y Obtención de KPI’s
             </p>
 
         </div>
@@ -1235,7 +1235,7 @@ if (count($problemas) > 0) {
 
 
     <!-- =================================================
-         TÃƒÂTULO
+         TÍTULO
     ================================================== -->
 
     <div class="titulo-seccion">
@@ -1245,7 +1245,7 @@ if (count($problemas) > 0) {
         <div class="icono-titulo">
 
             <img
-                src="../assets/img/problema.png"
+                src="../../assets/img/problema.png"
                 alt="Tickets por problema"
             >
 
@@ -1298,7 +1298,7 @@ if (count($problemas) > 0) {
         <div class="tarjeta">
 
             <h3>
-                Problema mÃƒÂ¡s recurrente
+                Problema más recurrente
             </h3>
 
             <div
@@ -1322,7 +1322,7 @@ if (count($problemas) > 0) {
 
 
     <!-- =================================================
-         GRÃƒÂFICA
+         GRÁFICA
     ================================================== -->
 
     <div class="grafica-contenedor">
@@ -1335,7 +1335,7 @@ if (count($problemas) > 0) {
             </h2>
 
             <div class="etiqueta-grafica">
-                ActualizaciÃƒÂ³n automÃƒÂ¡tica
+                Actualización automática
             </div>
 
         </div>
@@ -1435,13 +1435,13 @@ if (count($problemas) > 0) {
         </div>
 
 
-        <!-- ACTUALIZACIÃƒâ€œN -->
+        <!-- ACTUALIZACIÓN -->
 
         <div class="actualizacion">
 
             <span class="indicador-actualizacion"></span>
 
-            ActualizaciÃƒÂ³n automÃƒÂ¡tica cada 5 segundos
+            Actualización automática cada 5 segundos
 
         </div>
 
@@ -1452,7 +1452,7 @@ if (count($problemas) > 0) {
             href="../exports/exportar_grafica_problemas.php"
             class="boton-exportar"
         >
-            Descargar grÃƒÂ¡fica en Excel
+            Descargar gráfica en Excel
         </a>
 
 
@@ -1466,7 +1466,7 @@ if (count($problemas) > 0) {
     <div class="regresar">
 
         <a href="../graficas.php">
-            Ã¢â€ Â Regresar a grÃƒÂ¡ficas
+            ← Regresar a gráficas
         </a>
 
     </div>
@@ -1476,7 +1476,7 @@ if (count($problemas) > 0) {
 
 
 <!-- =====================================================
-     ACTUALIZACIÃƒâ€œN AUTOMÃƒÂTICA
+     ACTUALIZACIÓN AUTOMÁTICA
 ====================================================== -->
 
 <script>
@@ -1651,7 +1651,7 @@ function actualizarGrafica() {
         .catch(error => {
 
             console.error(
-                "Error al actualizar la grÃƒÂ¡fica:",
+                "Error al actualizar la gráfica:",
                 error
             );
 

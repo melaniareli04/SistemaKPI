@@ -18,7 +18,7 @@ $csrfToken =
 
 
 /* =========================================
-   VALIDACIÃƒâ€œN DE ACCESO
+   VALIDACIÓN DE ACCESO
 ========================================= */
 
 require_once __DIR__ . "/../includes/auth.php";
@@ -160,7 +160,7 @@ try {
             http_response_code(403);
 
             exit(
-                "La solicitud no es vÃƒÂ¡lida o ha expirado."
+                "La solicitud no es válida o ha expirado."
             );
         }
 
@@ -618,18 +618,18 @@ try {
 
         <img
             src="../assets/img/discusion.png"
-            alt="GestiÃƒÂ³n"
+            alt="Gestión"
             class="logo"
         >
 
         <div>
 
             <h1>
-                Sistema de GestiÃƒÂ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃƒÂ³n y ObtenciÃƒÂ³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
             </p>
 
         </div>
@@ -664,10 +664,10 @@ try {
 
             <img
                 src="../assets/img/apagar.png"
-                alt="Cerrar sesiÃƒÂ³n"
+                alt="Cerrar sesión"
             >
 
-            Cerrar sesiÃƒÂ³n
+            Cerrar sesión
 
         </a>
 
@@ -695,7 +695,7 @@ try {
 
 
             <div class="icono">
-                Ã°Å¸â€”â€˜Ã¯Â¸Â
+                🗑️
             </div>
 
 
@@ -715,12 +715,12 @@ try {
 
                 <p class="mensaje">
 
-                    Ã‚Â¿EstÃƒÂ¡s segura de que deseas eliminar
+                    ¿Estás segura de que deseas eliminar
                     este ingeniero del sistema?
 
                     <br><br>
 
-                    Esta acciÃƒÂ³n no se puede deshacer.
+                    Esta acción no se puede deshacer.
 
                 </p>
 
@@ -756,7 +756,7 @@ try {
                             class="boton eliminar"
                         >
 
-                            SÃƒÂ­, eliminar
+                            Sí, eliminar
 
                         </button>
 
@@ -779,7 +779,7 @@ try {
 
                     <br><br>
 
-                    Para conservar la informaciÃƒÂ³n relacionada
+                    Para conservar la información relacionada
                     con los tickets, primero deben mantenerse
                     los registros asociados.
 
@@ -793,7 +793,7 @@ try {
                         class="boton cancelar"
                     >
 
-                        Ã¢â€ Â Regresar
+                        ← Regresar
 
                     </a>
 
