@@ -1097,7 +1097,7 @@ body {
              ================================================= -->
 
         <a
-            href="../exports/exportar_grafica_mensual.php"
+            href="../reportes/exports/exportar_grafica_mensual.php"
             class="boton-exportar"
         >
             Descargar Grafica en Excel

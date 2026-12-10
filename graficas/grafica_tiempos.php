@@ -1355,7 +1355,7 @@ body {
 
 
             <a
-                href="../exports/exportar_grafica_tiempos.php"
+                href="../reportes/exports/exportar_grafica_tiempos.php"
                 class="regresar"
             >
 

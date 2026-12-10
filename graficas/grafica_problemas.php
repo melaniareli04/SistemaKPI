@@ -1449,7 +1449,7 @@ if (count($problemas) > 0) {
         <!-- EXPORTAR -->
 
         <a
-            href="../exports/exportar_grafica_problemas.php"
+            href="../reportes/exports/exportar_grafica_problemas.php"
             class="boton-exportar"
         >
             Descargar grÃƒÂ¡fica en Excel

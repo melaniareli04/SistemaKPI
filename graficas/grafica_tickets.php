@@ -1259,7 +1259,7 @@ if ($totalTickets > 0) {
             <!-- DESCARGAR -->
 
             <a
-                href="../exports/exportar_grafica_tickets.php"
+                href="../reportes/exports/exportar_grafica_tickets.php"
                 class="boton-superior boton-descargar"
             >
 

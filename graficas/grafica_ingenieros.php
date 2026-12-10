@@ -700,7 +700,7 @@ if (
 
 
         <a
-            href="../exports/exportar_grafica_ingenieros.php"
+            href="../reportes/exports/exportar_grafica_ingenieros.php"
             class="boton-exportar"
         >
             ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Exportar grÃƒÆ’Ã‚Â¡fica

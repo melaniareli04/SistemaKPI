@@ -1349,7 +1349,7 @@ function formatoTiempo($segundos)
             <div class="acciones-tabla">
 
                 <a
-                    href="../CSRF/exports/exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
+                    href="exports/exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
                     class="boton boton-exportar"
                 >
                     ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Exportar a Excel

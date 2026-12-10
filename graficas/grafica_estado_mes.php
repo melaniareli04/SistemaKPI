@@ -1054,7 +1054,7 @@ body {
         <div class="botones">
 
             <a
-                href="../exports/exportar_grafica_estado_mes.php"
+                href="../reportes/exports/exportar_grafica_estado_mes.php"
                 class="regresar"
             >
 

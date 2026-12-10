@@ -1158,7 +1158,7 @@ $porcentajeGeneral =
 
 
             <a
-                href="../exports/exportar_grafica_satisfaccion.php"
+                href="../reportes/exports/exportar_grafica_satisfaccion.php"
                 class="boton-exportar"
             >
 

@@ -1220,7 +1220,7 @@ if (!empty($areas)) {
             <!-- DESCARGAR -->
 
             <a
-                href="../exports/exportar_grafica_areas.php"
+                href="../reportes/exports/exportar_grafica_areas.php"
                 class="boton-superior boton-descargar"
             >
 
