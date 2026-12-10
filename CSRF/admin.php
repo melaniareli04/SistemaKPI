@@ -2106,7 +2106,7 @@ if ($promedioSegundos !== null) {
 
 
         <form
-            action="../tickets/importar.php"
+            action="../sincronizacion/importar.php"
             method="POST"
         >
         <input
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         estado.style.color = "#667788";
 
-        fetch("importar.php?automatico=1", {
+        fetch("../sincronizacion/importar.php?automatico=1", {
             method: "GET",
             cache: "no-store",
             headers: {
