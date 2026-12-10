@@ -1111,7 +1111,7 @@ $porcentajeGeneral =
 
 
         <a
-            href="../../reportes/graficas.php"
+            href="../graficas.php"
             class="boton-regresar"
         >
             Ã¢â€ Â Regresar
@@ -1158,7 +1158,7 @@ $porcentajeGeneral =
 
 
             <a
-                href="../reportes/exports/exportar_grafica_satisfaccion.php"
+                href="../exports/exportar_grafica_satisfaccion.php"
                 class="boton-exportar"
             >
 

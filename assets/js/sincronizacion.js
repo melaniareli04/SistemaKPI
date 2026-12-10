@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
         estado.style.color =
             "#667788";
 
-        fetch("../sincronizacion/importar.php?automatico=1", {
+        fetch("../includes/importar.php?automatico=1", {
             method: "GET",
             cache: "no-store",
             headers: {

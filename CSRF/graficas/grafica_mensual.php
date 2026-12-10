@@ -1097,13 +1097,13 @@ body {
              ================================================= -->
 
         <a
-            href="../reportes/exports/exportar_grafica_mensual.php"
+            href="../exports/exportar_grafica_mensual.php"
             class="boton-exportar"
         >
             Descargar Grafica en Excel
         </a>
 
-        <a href="../../reportes/graficas.php" class="boton-exportar">
+        <a href="../graficas.php" class="boton-exportar">
    Regresar a Graficas
 </a>
 

@@ -1452,7 +1452,7 @@ tbody tr:hover{
                                 <a
                                     class="boton"
 
-                                    href="../tickets/detalle_ticket.php?ticket=<?= urlencode(
+                                    href="../admin/detalle_ticket.php?ticket=<?= urlencode(
                                         $ticket["NumeroTicket"]
                                     ) ?>"
                                 >
@@ -1492,8 +1492,8 @@ tbody tr:hover{
 </div>
 
 
-<script src="../assets/app/sincronizacion.js"></script>
-<script src="../assets/app/tickets.js"></script>
+<script src="../assets/js/sincronizacion.js"></script>
+<script src="../assets/js/tickets.js"></script>
 
 
 

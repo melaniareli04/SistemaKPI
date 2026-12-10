@@ -1963,7 +1963,7 @@ if ($promedioSegundos !== null) {
             <!-- CONSULTA DE TICKETS -->
 
             <a
-                href="../tickets/consulta_tickets.php"
+                href="../admin/consulta_tickets.php"
                 class="boton-modulo"
             >
 
@@ -2020,7 +2020,7 @@ if ($promedioSegundos !== null) {
             <!-- REPORTES -->
 
             <a
-                href="../reportes/reportes.php"
+                href="../CSRF/exports/reportes.php"
                 class="boton-modulo"
             >
 
@@ -2054,7 +2054,7 @@ if ($promedioSegundos !== null) {
             <!-- GRÃFICAS / KPI -->
 
             <a
-                href="../reportes/graficas.php"
+                href="../CSRF/graficas/graficas.php"
                 class="boton-modulo"
             >
 
@@ -2106,7 +2106,7 @@ if ($promedioSegundos !== null) {
 
 
         <form
-            action="../sincronizacion/importar.php"
+            action="../includes/importar.php"
             method="POST"
         >
         <input
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         estado.style.color = "#667788";
 
-        fetch("../sincronizacion/importar.php?automatico=1", {
+        fetch("../includes/importar.php?automatico=1", {
             method: "GET",
             cache: "no-store",
             headers: {

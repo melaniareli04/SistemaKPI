@@ -1449,7 +1449,7 @@ if (count($problemas) > 0) {
         <!-- EXPORTAR -->
 
         <a
-            href="../reportes/exports/exportar_grafica_problemas.php"
+            href="../exports/exportar_grafica_problemas.php"
             class="boton-exportar"
         >
             Descargar grÃƒÂ¡fica en Excel
@@ -1465,7 +1465,7 @@ if (count($problemas) > 0) {
 
     <div class="regresar">
 
-        <a href="../../reportes/graficas.php">
+        <a href="../graficas.php">
             Ã¢â€ Â Regresar a grÃƒÂ¡ficas
         </a>
 

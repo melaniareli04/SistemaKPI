@@ -1,13 +1,13 @@
 <?php
 
 session_start();
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
 ob_start();
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 
 if (ob_get_length()) {
     ob_clean();
@@ -1349,7 +1349,7 @@ function formatoTiempo($segundos)
             <div class="acciones-tabla">
 
                 <a
-                    href="exports/exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
+                    href="exportar_reporte.php?estado=<?= urlencode($filtroEstado) ?>&ingeniero=<?= urlencode($filtroIngeniero) ?>&area=<?= urlencode($filtroArea) ?>"
                     class="boton boton-exportar"
                 >
                     ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Exportar a Excel

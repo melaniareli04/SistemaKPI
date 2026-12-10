@@ -4,11 +4,11 @@ session_start();
 
 // VALIDACION DE ACCESO 
 
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 
 requerirAdministrador();
 
-require_once __DIR__ . "/../includes/conexion.php";
+require_once __DIR__ . "/../../includes/conexion.php";
 // OBTENER INDICADORES 
 
 function obtenerIndicadores($conexion)
@@ -896,7 +896,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                 </div>
 
                 <a
-                    href="exports/exportar_graficas.php"
+                    href="../exports/exportar_graficas.php"
                     class="boton-descargar"
                 >
                     ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Descargar estadÃƒÆ’Ã‚Â­sticas
@@ -924,7 +924,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_tickets.php"
+                        href="grafica_tickets.php"
                         class="boton-grafica"
                     >
 
@@ -956,7 +956,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_areas.php"
+                        href="grafica_areas.php"
                         class="boton-grafica"
                     >
 
@@ -988,7 +988,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_problemas.php"
+                        href="grafica_problemas.php"
                         class="boton-grafica"
                     >
 
@@ -1020,7 +1020,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_ingenieros.php"
+                        href="grafica_ingenieros.php"
                         class="boton-grafica"
                     >
 
@@ -1052,7 +1052,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_mensual.php"
+                        href="grafica_mensual.php"
                         class="boton-grafica"
                     >
 
@@ -1084,7 +1084,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_tiempos.php"
+                        href="grafica_tiempos.php"
                         class="boton-grafica"
                     >
 
@@ -1116,7 +1116,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_estado_mes.php"
+                        href="grafica_estado_mes.php"
                         class="boton-grafica"
                     >
 
@@ -1148,7 +1148,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
                     </p>
 
                     <a
-                        href="../graficas/grafica_satisfaccion.php"
+                        href="grafica_satisfaccion.php"
                         class="boton-grafica"
                     >
 

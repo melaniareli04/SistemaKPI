@@ -760,7 +760,7 @@ $paginaRegresar = "../CSRF/admin.php";
 </main>
 
 
-<script src="../assets/app/cuentas.js"></script>
+<script src="../assets/js/cuentas.js"></script>
 
 
 </body>

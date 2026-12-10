@@ -144,7 +144,7 @@ if (
     $_SESSION["rol"] === "Ingeniero" &&
     $_SESSION["tipoAcceso"] === "KPI"
 ) {
-    $regresar = "../../reportes/graficas.php";
+    $regresar = "../graficas.php";
 }
 
 ?>
@@ -700,7 +700,7 @@ if (
 
 
         <a
-            href="../reportes/exports/exportar_grafica_ingenieros.php"
+            href="../exports/exportar_grafica_ingenieros.php"
             class="boton-exportar"
         >
             ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Exportar grÃƒÆ’Ã‚Â¡fica

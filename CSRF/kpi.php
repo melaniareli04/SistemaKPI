@@ -2930,7 +2930,7 @@ body {
                     <td>
 
                         <a
-                            href="../tickets/detalle_ticket.php?ticket=<?= urlencode(
+                            href="../admin/detalle_ticket.php?ticket=<?= urlencode(
                                 $ticket["NumeroTicket"]
                             ) ?>"
                             class="btn-ver"
