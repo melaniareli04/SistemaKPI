@@ -1492,7 +1492,8 @@ tbody tr:hover{
 </div>
 
 
-<script src="../assets/js/app.js"></script>
+<script src="../assets/app/sincronizacion.js"></script>
+<script src="../assets/app/tickets.js"></script>
 
 
 

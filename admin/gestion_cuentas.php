@@ -1348,7 +1348,7 @@ $tipoUsuario = "Administrador";
 </main>
 
 
-<script src="../assets/js/app.js"></script>
+
 
 
 </body>

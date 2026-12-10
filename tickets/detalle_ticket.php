@@ -3510,7 +3510,7 @@ html {
 </div>
 
 
-<script src="../assets/js/app.js"></script>
+<script src="../assets/app/detalle_ticket.js"></script>
 
 
 </body>
