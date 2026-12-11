@@ -492,12 +492,13 @@ header{
     justify-content:space-between;
     gap:25px;
     padding:22px 4%;
-    color:#fff;
+    color:#032645;
     background:
         linear-gradient(
             120deg,
-            #032645 0%,
-            #075DA6 48%,
+            #E7F3FE 0%,
+            #BADDFC 45%,
+            #8EC8FA 75%,
             #369DF7 100%
         );
     box-shadow:0 6px 24px rgba(3,38,69,.20);
@@ -545,12 +546,12 @@ header:after{
     align-items:center;
     justify-content:center;
     flex-shrink:0;
-    border:1px solid rgba(255,255,255,.18);
+    border:1px solid rgba(7,93,166,.12);
     border-radius:15px;
-    background:rgba(255,255,255,.12);
+    background:rgba(255,255,255,.72);
     box-shadow:
-        0 8px 18px rgba(3,38,69,.20),
-        inset 0 1px 0 rgba(255,255,255,.15);
+        0 8px 18px rgba(7,93,166,.10),
+        inset 0 1px 0 rgba(255,255,255,.85);
     backdrop-filter:blur(5px);
 }
 
@@ -575,11 +576,11 @@ header p{
     margin:7px 0 0;
     font-size:13px;
     line-height:1.4;
-    color:rgba(255,255,255,.88);
+    color:#075DA6;
 }
 
 .nombre-ingeniero{
-    color:#8EDFFF;
+    color:#032645;
     font-weight:700;
 }
 
