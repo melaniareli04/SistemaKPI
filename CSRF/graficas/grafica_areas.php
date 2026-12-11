@@ -1237,7 +1237,7 @@ if (!empty($areas)) {
             <!-- REGRESAR -->
 
             <a
-                href="../graficas.php"
+                href="graficas.php"
                 class="boton-superior boton-regresar"
             >
 

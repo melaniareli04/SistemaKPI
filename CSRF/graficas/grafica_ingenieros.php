@@ -138,13 +138,13 @@ foreach ($datos as &$fila) {
 /* =========================================================
    BOTÓN REGRESAR
    ========================================================= */
-$regresar = "../../CSRF/admin.php";
+$regresar = "../admin.php";
 
 if (
     $_SESSION["rol"] === "Ingeniero" &&
     $_SESSION["tipoAcceso"] === "KPI"
 ) {
-    $regresar = "../graficas.php";
+    $regresar = "graficas.php";
 }
 
 ?>

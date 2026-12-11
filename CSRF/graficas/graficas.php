@@ -733,7 +733,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
         </div>
 
         <a
-            href="../CSRF/admin.php"
+            href="../admin.php"
             class="boton-regresar"
         >
             ← Regresar

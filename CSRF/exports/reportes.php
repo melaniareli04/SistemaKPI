@@ -1081,7 +1081,7 @@ function formatoTiempo($segundos)
 
         <a
             class="salir"
-            href="../CSRF/logout.php"
+            href="../logout.php"
         >
 
             <img
@@ -1128,7 +1128,7 @@ function formatoTiempo($segundos)
             </div>
 
             <a
-                href="../CSRF/admin.php"
+                href="../admin.php"
                 class="boton-regresar"
             >
                 ← Regresar

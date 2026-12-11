@@ -1465,7 +1465,7 @@ if (count($problemas) > 0) {
 
     <div class="regresar">
 
-        <a href="../graficas.php">
+        <a href="graficas.php">
             ← Regresar a gráficas
         </a>
 

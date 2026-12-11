@@ -1345,7 +1345,7 @@ body {
 
 
             <a
-                href="../graficas.php"
+                href="graficas.php"
                 class="regresar"
             >
 

@@ -1290,7 +1290,7 @@ if ($totalTickets > 0) {
             ?>
 
                 <a
-                    href="../../CSRF/kpi.php"
+                    href="../kpi.php"
                     class="boton-superior boton-regresar"
                 >
 
@@ -1303,7 +1303,7 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="../graficas.php"
+                    href="graficas.php"
                     class="boton-superior boton-regresar"
                 >
 
@@ -1326,7 +1326,7 @@ if ($totalTickets > 0) {
 
 
                 <a
-                    href="../../CSRF/ingeniero.php"
+                    href="../ingeniero.php"
                     class="boton-superior boton-regresar"
                 >
 

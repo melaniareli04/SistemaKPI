@@ -1103,7 +1103,7 @@ body {
             Descargar Grafica en Excel
         </a>
 
-        <a href="../graficas.php" class="boton-exportar">
+        <a href="graficas.php" class="boton-exportar">
    Regresar a Graficas
 </a>
 

@@ -2020,7 +2020,7 @@ if ($promedioSegundos !== null) {
             <!-- REPORTES -->
 
             <a
-                href="../CSRF/exports/reportes.php"
+                href="exports/reportes.php"
                 class="boton-modulo"
             >
 
@@ -2054,7 +2054,7 @@ if ($promedioSegundos !== null) {
             <!-- GRÁFICAS / KPI -->
 
             <a
-                href="../CSRF/graficas/graficas.php"
+                href="graficas/graficas.php"
                 class="boton-modulo"
             >
 

@@ -1111,7 +1111,7 @@ $porcentajeGeneral =
 
 
         <a
-            href="../graficas.php"
+            href="graficas.php"
             class="boton-regresar"
         >
             ← Regresar
