@@ -383,7 +383,7 @@ function mostrarEstado($ticket)
     }
 
     if ($estado === 1) {
-        return "Ticket atendiÃ©ndose";
+        return "Ticket atendiéndose";
     }
 
     if ($estado === 2) {
@@ -430,7 +430,7 @@ function claseEstado($ticket)
     >
 
     <title>
-        GestiÃ³n de Tickets | Sistema KPI
+        Gestión de Tickets | Sistema KPI
     </title>
 
     <style>
@@ -652,7 +652,7 @@ header p{
 }
 
 #estadoSincronizacion:before{
-    content:"â†»";
+    content:"↻";
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -888,7 +888,7 @@ header p{
 }
 
 .icono-busqueda:before{
-    content:"âŒ•";
+    content:"⌕";
 }
 
 .selector-estado{
@@ -1212,7 +1212,7 @@ tbody tr:last-child td{
 
             <img
                 src="../assets/img/administracion.png"
-                alt="AdministraciÃ³n"
+                alt="Administración"
             >
 
         </div>
@@ -1220,11 +1220,11 @@ tbody tr:last-child td{
         <div class="encabezado-info">
 
             <h1>
-                Sistema de GestiÃ³n
+                Sistema de Gestión
             </h1>
 
             <p>
-                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
+                Solicitudes de Atención y Obtención de KPI's
                 |
                 <span class="nombre-ingeniero">
                     <?= htmlspecialchars(
@@ -1247,7 +1247,7 @@ tbody tr:last-child td{
             alt="Salir"
         >
 
-        Cerrar sesiÃ³n
+        Cerrar sesión
 
     </a>
 
@@ -1256,7 +1256,7 @@ tbody tr:last-child td{
 <div class="contenedor">
 
     <div id="estadoSincronizacion">
-        InformaciÃ³n del sistema lista.
+        Información del sistema lista.
     </div>
 
     <!-- TARJETAS -->
@@ -1292,7 +1292,7 @@ tbody tr:last-child td{
         <div class="tarjeta">
 
             <h3>
-                Tiempo promedio de soluciÃ³n
+                Tiempo promedio de solución
             </h3>
 
             <div class="numero">
@@ -1397,7 +1397,7 @@ tbody tr:last-child td{
                     </th>
 
                     <th>
-                        Ãrea
+                        Área
                     </th>
 
                     <th>
@@ -1417,11 +1417,11 @@ tbody tr:last-child td{
                     </th>
 
                     <th>
-                        Fecha de creaciÃ³n
+                        Fecha de creación
                     </th>
 
                     <th>
-                        AcciÃ³n
+                        Acción
                     </th>
 
                 </tr>
@@ -1507,7 +1507,7 @@ tbody tr:last-child td{
 
                                 <?= htmlspecialchars(
                                     $ticket["Area"]
-                                    ?? "Sin Ã¡rea"
+                                    ?? "Sin Área"
                                 ) ?>
 
                             </td>
@@ -1603,7 +1603,7 @@ tbody tr:last-child td{
                                         $ticket["NumeroTicket"]
                                     ) ?>"
                                 >
-                                    Gestionar&nbsp; â†’
+                                    Gestionar&nbsp; →
                                 </a>
 
                             </td>
@@ -1625,7 +1625,7 @@ tbody tr:last-child td{
                         class="sin-resultados"
                     >
                         No se encontraron tickets que
-                        coincidan con la bÃºsqueda.
+                        coincidan con la búsqueda.
                     </td>
 
                 </tr>
