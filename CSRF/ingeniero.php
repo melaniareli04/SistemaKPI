@@ -383,7 +383,7 @@ function mostrarEstado($ticket)
     }
 
     if ($estado === 1) {
-        return "Ticket atendiéndose";
+        return "Ticket atendiÃ©ndose";
     }
 
     if ($estado === 2) {
@@ -430,7 +430,7 @@ function claseEstado($ticket)
     >
 
     <title>
-        Gestión de Tickets | Sistema KPI
+        GestiÃ³n de Tickets | Sistema KPI
     </title>
 
     <style>
@@ -492,13 +492,12 @@ header{
     justify-content:space-between;
     gap:25px;
     padding:22px 4%;
-    color:#032645;
+    color:#fff;
     background:
         linear-gradient(
             120deg,
-            #E7F3FE 0%,
-            #BADDFC 45%,
-            #8EC8FA 75%,
+            #032645 0%,
+            #075DA6 48%,
             #369DF7 100%
         );
     box-shadow:0 6px 24px rgba(3,38,69,.20);
@@ -546,12 +545,12 @@ header:after{
     align-items:center;
     justify-content:center;
     flex-shrink:0;
-    border:1px solid rgba(7,93,166,.12);
+    border:1px solid rgba(255,255,255,.18);
     border-radius:15px;
-    background:rgba(255,255,255,.72);
+    background:rgba(255,255,255,.12);
     box-shadow:
-        0 8px 18px rgba(7,93,166,.10),
-        inset 0 1px 0 rgba(255,255,255,.85);
+        0 8px 18px rgba(3,38,69,.20),
+        inset 0 1px 0 rgba(255,255,255,.15);
     backdrop-filter:blur(5px);
 }
 
@@ -576,11 +575,11 @@ header p{
     margin:7px 0 0;
     font-size:13px;
     line-height:1.4;
-    color:#075DA6;
+    color:rgba(255,255,255,.88);
 }
 
 .nombre-ingeniero{
-    color:#032645;
+    color:#8EDFFF;
     font-weight:700;
 }
 
@@ -653,7 +652,7 @@ header p{
 }
 
 #estadoSincronizacion:before{
-    content:"↻";
+    content:"â†»";
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -683,9 +682,9 @@ header p{
     min-width:0;
     padding:21px 21px 20px;
     border:1px solid var(--borde);
-    border-radius:15px;
-    background:rgba(255,255,255,.96);
-    box-shadow:0 7px 22px rgba(3,38,69,.07);
+    border-radius:14px;
+    background:#FFFFFF;
+    box-shadow:0 6px 20px rgba(3,38,69,.08);
     overflow:hidden;
     transition:
         transform .2s ease,
@@ -700,11 +699,7 @@ header p{
     top:0;
     width:100%;
     height:4px;
-    background:linear-gradient(
-        90deg,
-        var(--azul),
-        var(--azul2)
-    );
+    background:linear-gradient(90deg,#075DA6,#369DF7);
 }
 
 .tarjeta:after{
@@ -762,9 +757,9 @@ header p{
     min-width:0;
     padding:21px;
     border:1px solid var(--borde);
-    border-radius:15px;
-    background:#fff;
-    box-shadow:0 7px 22px rgba(3,38,69,.06);
+    border-radius:14px;
+    background:#FFFFFF;
+    box-shadow:0 6px 20px rgba(3,38,69,.08);
     overflow:hidden;
     transition:
         transform .2s ease,
@@ -779,11 +774,7 @@ header p{
     top:0;
     bottom:0;
     width:4px;
-    background:linear-gradient(
-        180deg,
-        var(--azul2),
-        var(--azul)
-    );
+    background:linear-gradient(180deg,#369DF7,#075DA6);
 }
 
 .modulo:hover{
@@ -815,11 +806,7 @@ header p{
     padding:10px 15px;
     border:1px solid rgba(54,157,247,.25);
     border-radius:10px;
-    background:linear-gradient(
-        135deg,
-        var(--azul2),
-        var(--azul)
-    );
+    background:linear-gradient(135deg,#369DF7,#075DA6);
     color:#fff;
     text-decoration:none;
     font-size:13px;
@@ -854,8 +841,8 @@ header p{
     padding:13px;
     border:1px solid var(--borde);
     border-radius:14px;
-    background:#fff;
-    box-shadow:0 5px 18px rgba(3,38,69,.06);
+    background:#FFFFFF;
+    box-shadow:0 6px 20px rgba(3,38,69,.08);
 }
 
 .busqueda{
@@ -901,7 +888,7 @@ header p{
 }
 
 .icono-busqueda:before{
-    content:"⌕";
+    content:"âŒ•";
 }
 
 .selector-estado{
@@ -1089,11 +1076,7 @@ tbody tr:last-child td{
     padding:8px 13px;
     border:1px solid rgba(54,157,247,.25);
     border-radius:9px;
-    background:linear-gradient(
-        135deg,
-        var(--azul2),
-        var(--azul)
-    );
+    background:linear-gradient(135deg,#369DF7,#075DA6);
     color:#fff;
     text-decoration:none;
     font-size:12px;
@@ -1229,7 +1212,7 @@ tbody tr:last-child td{
 
             <img
                 src="../assets/img/administracion.png"
-                alt="Administración"
+                alt="AdministraciÃ³n"
             >
 
         </div>
@@ -1237,11 +1220,11 @@ tbody tr:last-child td{
         <div class="encabezado-info">
 
             <h1>
-                Sistema de Gestión
+                Sistema de GestiÃ³n
             </h1>
 
             <p>
-                Solicitudes de Atención y Obtención de KPI's
+                Solicitudes de AtenciÃ³n y ObtenciÃ³n de KPI's
                 |
                 <span class="nombre-ingeniero">
                     <?= htmlspecialchars(
@@ -1264,7 +1247,7 @@ tbody tr:last-child td{
             alt="Salir"
         >
 
-        Cerrar sesión
+        Cerrar sesiÃ³n
 
     </a>
 
@@ -1273,7 +1256,7 @@ tbody tr:last-child td{
 <div class="contenedor">
 
     <div id="estadoSincronizacion">
-        Información del sistema lista.
+        InformaciÃ³n del sistema lista.
     </div>
 
     <!-- TARJETAS -->
@@ -1309,7 +1292,7 @@ tbody tr:last-child td{
         <div class="tarjeta">
 
             <h3>
-                Tiempo promedio de solución
+                Tiempo promedio de soluciÃ³n
             </h3>
 
             <div class="numero">
@@ -1414,7 +1397,7 @@ tbody tr:last-child td{
                     </th>
 
                     <th>
-                        Área
+                        Ãrea
                     </th>
 
                     <th>
@@ -1434,11 +1417,11 @@ tbody tr:last-child td{
                     </th>
 
                     <th>
-                        Fecha de creación
+                        Fecha de creaciÃ³n
                     </th>
 
                     <th>
-                        Acción
+                        AcciÃ³n
                     </th>
 
                 </tr>
@@ -1524,7 +1507,7 @@ tbody tr:last-child td{
 
                                 <?= htmlspecialchars(
                                     $ticket["Area"]
-                                    ?? "Sin área"
+                                    ?? "Sin Ã¡rea"
                                 ) ?>
 
                             </td>
@@ -1620,7 +1603,7 @@ tbody tr:last-child td{
                                         $ticket["NumeroTicket"]
                                     ) ?>"
                                 >
-                                    Gestionar&nbsp; →
+                                    Gestionar&nbsp; â†’
                                 </a>
 
                             </td>
@@ -1642,7 +1625,7 @@ tbody tr:last-child td{
                         class="sin-resultados"
                     >
                         No se encontraron tickets que
-                        coincidan con la búsqueda.
+                        coincidan con la bÃºsqueda.
                     </td>
 
                 </tr>

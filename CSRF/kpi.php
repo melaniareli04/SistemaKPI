@@ -463,9 +463,9 @@ body {
     padding: 15px 34px;
 
     background: linear-gradient(
-        110deg,
-        #075DA6 0%,
-        #167BC4 55%,
+        120deg,
+        #032645 0%,
+        #075DA6 48%,
         #369DF7 100%
     );
 
@@ -480,7 +480,7 @@ body {
     gap: 20px;
 
     box-shadow:
-        0 4px 12px rgba(3,38,69,.15);
+        0 6px 24px rgba(3,38,69,.20);
 }
 
 
@@ -686,23 +686,25 @@ body {
 
     max-width: 1200px;
 
-    margin: 35px auto 50px;
+    margin: 34px auto 52px;
 }
 
 
 /* PRESENTACION */
 .presentacion {
 
-    background: white;
+    background: #FFFFFF;
 
-    padding: 25px;
+    padding: 24px;
 
     border-radius: 14px;
 
-    box-shadow:
-        0 4px 14px rgba(0,0,0,.08);
+    border: 1px solid #DCEEFF;
 
-    margin-bottom: 25px;
+    box-shadow:
+        0 6px 20px rgba(3,38,69,.08);
+
+    margin-bottom: 24px;
 }
 
 
@@ -753,14 +755,14 @@ body {
 
 .card-resumen {
 
-    background: white;
+    background: #FFFFFF;
 
-    padding: 25px;
+    padding: 22px;
 
     border-radius: 14px;
 
     box-shadow:
-        0 4px 14px rgba(0,0,0,.08);
+        0 6px 20px rgba(3,38,69,.08);
 
     border-left:
         6px solid #369DF7;
@@ -820,11 +822,11 @@ body {
     padding: 24px 20px;
 
     border:
-        1px solid #BADDFC;
+        1px solid #DCEEFF;
 
-    border-radius: 12px;
+    border-radius: 14px;
 
-    background: white;
+    background: #FFFFFF;
 
     color: #075DA6;
 
@@ -841,7 +843,7 @@ body {
     text-align: center;
 
     box-shadow:
-        0 4px 14px rgba(0,0,0,.08);
+        0 6px 20px rgba(3,38,69,.08);
 
     transition:
         transform .2s ease,
@@ -854,14 +856,14 @@ body {
 .boton-seccion:hover {
 
     transform:
-        translateY(-4px);
+        translateY(-3px);
 
-    background: #F7FBFF;
+    background: #F8FBFF;
 
     border-color: #8EC8FA;
 
     box-shadow:
-        0 8px 20px rgba(3,38,69,.12);
+        0 9px 22px rgba(3,38,69,.12);
 }
 
 
@@ -1029,16 +1031,18 @@ body {
 
 .card-tiempo {
 
-    background: #F7FBFF;
+    background: #F8FBFF;
 
     border:
-        1px solid #BADDFC;
+        1px solid #DCEEFF;
 
-    border-radius: 12px;
+    border-radius: 14px;
 
     padding: 22px;
 
-    transition: .2s;
+    box-shadow: 0 6px 20px rgba(3,38,69,.08);
+
+    transition: .2s ease;
 }
 
 
@@ -1101,16 +1105,18 @@ body {
 
 .card-ingeniero {
 
-    background: #F7FBFF;
+    background: #F8FBFF;
 
     border:
-        1px solid #BADDFC;
+        1px solid #DCEEFF;
 
-    border-radius: 12px;
+    border-radius: 14px;
 
     padding: 22px;
 
-    transition: .2s;
+    box-shadow: 0 6px 20px rgba(3,38,69,.08);
+
+    transition: .2s ease;
 }
 
 
@@ -1235,7 +1241,7 @@ body {
 
 
 .boton-ticket:hover {
-    background: #F7FBFF;
+    background: #F8FBFF;
 }
 
 
@@ -1269,7 +1275,7 @@ body {
 
     margin-bottom: 12px;
 
-    background: #F7FBFF;
+    background: #F8FBFF;
 
     border:
         1px solid #BADDFC;
@@ -1515,16 +1521,20 @@ body {
 
 .tabla-contenedor {
 
-    background: white;
+    width: 100%;
 
-    padding: 25px;
+    padding: 22px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #DCEEFF;
 
     border-radius: 14px;
 
-    box-shadow:
-        0 4px 14px rgba(0,0,0,.08);
+    box-shadow: 0 6px 20px rgba(3,38,69,.08);
 
     overflow-x: auto;
+
 }
 
 
@@ -1534,21 +1544,60 @@ body {
 
     min-width: 900px;
 
-    border-collapse: collapse;
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #DCEEFF;
+
+    border-radius: 12px;
+
+    background: #FFFFFF;
+
 }
 
 
 .tabla-tickets th {
 
-    padding: 13px;
+    padding: 14px 13px;
 
-    background: #075DA6;
+    background: linear-gradient(
+        135deg,
+        #032645 0%,
+        #075DA6 55%,
+        #369DF7 100%
+    );
 
-    color: white;
+    color: #FFFFFF;
 
     text-align: left;
 
-    font-size: 14px;
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    border: none;
+
+    white-space: nowrap;
+
+}
+
+
+.tabla-tickets th:first-child {
+
+    border-top-left-radius: 11px;
+
+}
+
+
+.tabla-tickets th:last-child {
+
+    border-top-right-radius: 11px;
+
 }
 
 
@@ -1556,36 +1605,79 @@ body {
 
     padding: 13px;
 
-    border-bottom:
-        1px solid #BADDFC;
+    background: #FFFFFF;
 
     color: #253B50;
 
-    font-size: 14px;
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    border-bottom: 1px solid #E7F3FE;
+
+    vertical-align: middle;
+
+}
+
+
+.tabla-tickets tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+.tabla-tickets tbody tr {
+
+    transition:
+        background .18s ease,
+        box-shadow .18s ease;
+
 }
 
 
 .tabla-tickets tr:hover td {
-    background: #F7FBFF;
+
+    background: #F8FBFF;
+
 }
 
-/* NOMBRE DEL INGENIERO  */
 
-.nombre-ingeniero-tabla {
+.tabla-tickets td:first-child {
 
     color: #075DA6;
 
     font-weight: 700;
 
+}
+
+
+/* NOMBRE DEL INGENIERO */
+
+.nombre-ingeniero-tabla {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    max-width: 190px;
+
+    padding: 5px 9px;
+
     background: #E7F3FE;
 
-    border-radius: 6px;
+    border: 1px solid #BADDFC;
 
-    padding: 5px 8px;
+    border-radius: 7px;
 
-    display: inline-block;
+    color: #075DA6;
+
+    font-size: 12px;
+
+    font-weight: 700;
 
     white-space: nowrap;
+
 }
 
 
@@ -1593,53 +1685,86 @@ body {
 
     color: #8A94A0;
 
+    font-size: 12px;
+
     font-style: italic;
 
-    font-size: 13px;
 }
 
 
-/* MENSAJE SIN RESUKTADOS  */
+/* FILA SIN RESULTADOS */
 
 .fila-sin-resultados td {
 
-    text-align: center;
+    padding: 35px 20px !important;
 
-    padding: 30px !important;
+    text-align: center;
 
     color: #7A8794;
 
     font-style: italic;
 
     background: #FAFCFE;
+
 }
+
 
 /* BOTON VER */
 
 .btn-ver {
 
-    display: inline-block;
+    display: inline-flex;
 
-    padding: 7px 12px;
+    align-items: center;
 
-    background: #369DF7;
+    justify-content: center;
 
-    color: white;
+    min-width: 72px;
 
-    border-radius: 7px;
+    padding: 8px 13px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #369DF7,
+        #075DA6
+    );
+
+    color: #FFFFFF;
 
     text-decoration: none;
 
-    font-size: 13px;
+    font-size: 12.5px;
 
-    font-weight: bold;
+    font-weight: 700;
 
-    transition: .2s;
+    line-height: 1;
+
+    box-shadow: 0 4px 10px rgba(7,93,166,.16);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+
 }
 
 
 .btn-ver:hover {
-    background: #075DA6;
+
+    background: linear-gradient(
+        135deg,
+        #075DA6,
+        #032645
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 15px rgba(7,93,166,.24);
+
 }
 
 /* REPONSIVE  */
