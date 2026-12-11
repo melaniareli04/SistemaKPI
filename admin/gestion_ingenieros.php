@@ -70,697 +70,663 @@ try {
 
     <style>
 
-        :root {
-
-            --azul: #369DF7;
-            --azul-oscuro: #075DA6;
-            --azul-claro: #8EC8FA;
-            --azul-suave: #BADDFC;
-            --azul-profundo: #032645;
-
-            --fondo: #E7F3FE;
-
-            --blanco: #FFFFFF;
-
-            --gris: #536879;
-
-            --borde: #D7EAF8;
-
-        }
-
-
-        * {
-
-            box-sizing: border-box;
-
-        }
-
-
-        body {
-
-            margin: 0;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            color: var(--azul-profundo);
-
-            background: var(--fondo);
-
-        }
-
-
-        /* =========================================
-           ENCABEZADO
-        ========================================= */
-
-        header {
-
-            background:
-                linear-gradient(
-                    110deg,
-                    #075DA6 0%,
-                    #369DF7 100%
-                );
-
-            color: var(--blanco);
-
-            padding: 22px 5%;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 25px;
-
-            box-shadow:
-                0 4px 12px
-                rgba(3, 38, 69, .15);
-
-        }
-
-
-        .encabezado-principal {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 14px;
-
-        }
-
-
-        .logo {
-
-            width: 48px;
-
-            height: 48px;
-
-            object-fit: contain;
-
-        }
-
-
-        header h1 {
-
-            margin: 0;
-
-            font-size: 24px;
-
-            font-weight: 700;
-
-        }
-
-
-        header p {
-
-            margin: 5px 0 0;
-
-            font-size: 14px;
-
-            opacity: .95;
-
-        }
-
-
-        /* =========================================
-           SESIÓN
-        ========================================= */
-
-        .sesion {
-
-            text-align: right;
-
-            font-size: 14px;
-
-        }
-
-
-        .etiqueta-usuario {
-
-            font-size: 13px;
-
-            color: #DCEEFF;
-
-            margin-bottom: 3px;
-
-        }
-
-
-        .usuario {
-
-            font-size: 15px;
-
-            font-weight: 700;
-
-            color: var(--blanco);
-
-        }
-
-
-        /* =========================================
-           CERRAR SESIÓN
-        ========================================= */
-
-        .salir {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 7px;
-
-            margin-top: 10px;
-
-            padding: 9px 16px;
-
-            border-radius: 8px;
-
-            color: var(--azul-oscuro);
-
-            background: var(--blanco);
-
-            text-decoration: none;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            transition:
-                background .2s ease,
-                color .2s ease,
-                transform .2s ease,
-                box-shadow .2s ease;
-
-        }
-
-
-        .salir:hover {
-
-            background: #F4FAFF;
-
-            color: var(--azul-oscuro);
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 4px 10px
-                rgba(3, 38, 69, .15);
-
-        }
-
-
-        .salir img {
-
-            width: 18px;
-
-            height: 18px;
-
-            object-fit: contain;
-
-        }
-
-
-        /* =========================================
-           CONTENEDOR PRINCIPAL
-        ========================================= */
-
-        main {
-
-            width: 92%;
-
-            max-width: 1200px;
-
-            margin: 35px auto 45px;
-
-        }
-
-
-        /* =========================================
-           PANEL
-        ========================================= */
-
-        .panel {
-
-            background: var(--blanco);
-
-            border-radius: 14px;
-
-            box-shadow:
-                0 4px 14px
-                rgba(3, 38, 69, .08);
-
-            overflow: hidden;
-
-        }
-
-
-        /* =========================================
-           ENCABEZADO DEL PANEL
-        ========================================= */
-
-        .encabezado-panel {
-
-            background: var(--azul-oscuro);
-
-            color: var(--blanco);
-
-            padding: 22px 28px;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 20px;
-
-        }
-
-
-        .titulo-panel {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 14px;
-
-        }
-
-
-        .titulo-panel img {
-
-            width: 38px;
-
-            height: 38px;
-
-            object-fit: contain;
-
-        }
-
-
-        .titulo-panel h2 {
-
-            margin: 0;
-
-            font-size: 21px;
-
-            font-weight: 700;
-
-        }
-
-
-        .titulo-panel p {
-
-            margin: 5px 0 0;
-
-            font-size: 13px;
-
-            color: #DCEEFF;
-
-        }
-
-
-        /* =========================================
-           BOTÓN REGRESAR
-        ========================================= */
-
-        .boton-regresar {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 7px;
-
-            padding: 9px 16px;
-
-            border-radius: 8px;
-
-            background: var(--blanco);
-
-            color: var(--azul-oscuro);
-
-            border: none;
-
-            text-decoration: none;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            white-space: nowrap;
-
-            transition:
-                background .2s ease,
-                transform .2s ease,
-                box-shadow .2s ease;
-
-        }
-
-
-        .boton-regresar:hover {
-
-            background: #F4FAFF;
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 4px 10px
-                rgba(3, 38, 69, .15);
-
-        }
-
-
-        /* =========================================
-           CONTENIDO
-        ========================================= */
-
-        .contenido-panel {
-
-            padding: 28px;
-
-        }
-
-
-        /* =========================================
-           BARRA SUPERIOR
-        ========================================= */
-
-        .barra-superior {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 20px;
-
-            margin-bottom: 22px;
-
-        }
-
-
-        .descripcion {
-
-            margin: 0;
-
-            color: var(--gris);
-
-            font-size: 14px;
-
-            line-height: 1.5;
-
-        }
-
-
-        /* =========================================
-           BOTÓN AGREGAR
-        ========================================= */
-
-        .boton-agregar {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 7px;
-
-            padding: 10px 15px;
-
-            border-radius: 8px;
-
-            background: var(--azul);
-
-            color: var(--blanco);
-
-            text-decoration: none;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            white-space: nowrap;
-
-            transition:
-                background .2s ease,
-                transform .2s ease,
-                box-shadow .2s ease;
-
-        }
-
-
-        .boton-agregar:hover {
-
-            background: var(--azul-oscuro);
-
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 5px 12px
-                rgba(7, 93, 166, .20);
-
-        }
-
-
-        .boton-agregar img {
-
-            width: 18px;
-
-            height: 18px;
-
-            object-fit: contain;
-
-        }
-
-
-        /* =========================================
-           TABLA
-        ========================================= */
-
-        .tabla-contenedor {
-
-            overflow-x: auto;
-
-            border:
-                1px solid
-                var(--borde);
-
-            border-radius: 10px;
-
-        }
-
-
-        table {
-
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 600px;
-
-        }
-
-
-        thead th {
-
-            padding: 14px 16px;
-
-            background: var(--azul-oscuro);
-
-            color: var(--blanco);
-
-            text-align: left;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            white-space: nowrap;
-
-        }
-
-
-        tbody td {
-
-            padding: 15px 16px;
-
-            border-bottom:
-                1px solid
-                var(--borde);
-
-            color: #34495E;
-
-            font-size: 14px;
-
-        }
-
-
-        tbody tr:last-child td {
-
-            border-bottom: none;
-
-        }
-
-
-        tbody tr {
-
-            transition:
-                background .2s ease;
-
-        }
-
-
-        tbody tr:hover {
-
-            background: #F4FAFF;
-
-        }
-
-
-        tbody td:first-child {
-
-            color: var(--azul-oscuro);
-
-            font-weight: 700;
-
-            width: 80px;
-
-        }
-
-
-        /* =========================================
-           MENSAJE
-        ========================================= */
-
-        .mensaje {
-
-            padding: 16px 18px;
-
-            border:
-                1px solid
-                var(--azul-suave);
-
-            border-radius: 10px;
-
-            background: #F7FBFF;
-
-            color: var(--gris);
-
-            font-size: 14px;
-
-            text-align: center;
-
-        }
-
-
-        /* =========================================
-           PIE
-        ========================================= */
-
-        .pie-panel {
-
-            margin-top: 24px;
-
-            padding-top: 20px;
-
-            border-top:
-                1px solid
-                var(--borde);
-
-            display: flex;
-
-            justify-content: flex-end;
-
-        }
-
-
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
-
-        @media (max-width: 850px) {
-
-            header {
-
-                align-items: flex-start;
-
-                flex-direction: column;
-
-            }
-
-
-            .sesion {
-
-                text-align: left;
-
-            }
-
-
-            .encabezado-panel {
-
-                align-items: flex-start;
-
-                flex-direction: column;
-
-            }
-
-
-            .boton-regresar {
-
-                align-self: flex-start;
-
-            }
-
-
-            .contenido-panel {
-
-                padding: 20px;
-
-            }
-
-
-            .barra-superior {
-
-                align-items: flex-start;
-
-                flex-direction: column;
-
-            }
-
-
-            .boton-agregar {
-
-                width: 100%;
-
-            }
-
-        }
-
-    </style>
+:root{
+    --azul:#369DF7;
+    --azul-oscuro:#075DA6;
+    --azul-claro:#8EC8FA;
+    --azul-suave:#BADDFC;
+    --azul-profundo:#032645;
+    --fondo:#E7F3FE;
+    --blanco:#FFFFFF;
+    --gris:#667085;
+    --gris-claro:#F8FBFF;
+    --borde:#DCEEFF;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--azul-profundo);
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(54,157,247,.10),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #E7F3FE 0%,
+            #F8FBFF 52%,
+            #E7F3FE 100%
+        );
+}
+
+
+/* =========================================================
+   ENCABEZADO PRINCIPAL
+========================================================= */
+
+header{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    padding:22px 4%;
+    color:#FFFFFF;
+    background:
+        linear-gradient(
+            120deg,
+            #032645 0%,
+            #075DA6 48%,
+            #369DF7 100%
+        );
+    box-shadow:
+        0 6px 24px
+        rgba(3,38,69,.20);
+    overflow:hidden;
+}
+
+header:before{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    right:-170px;
+    top:-250px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,.035),
+        0 0 0 70px rgba(255,255,255,.025);
+}
+
+header:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    right:170px;
+    bottom:-150px;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+}
+
+.encabezado-principal{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    min-width:0;
+}
+
+.logo{
+    width:58px;
+    height:58px;
+    margin-right:16px;
+    padding:9px;
+    flex-shrink:0;
+    object-fit:contain;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    box-shadow:
+        0 8px 18px rgba(3,38,69,.20),
+        inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+header h1{
+    margin:0;
+    font-size:26px;
+    line-height:1.2;
+    letter-spacing:.15px;
+}
+
+header p{
+    margin:7px 0 0;
+    font-size:13px;
+    line-height:1.4;
+    color:rgba(255,255,255,.88);
+}
+
+
+/* =========================================================
+   SESIÓN
+========================================================= */
+
+.sesion{
+    position:relative;
+    z-index:3;
+    text-align:right;
+    font-size:13px;
+}
+
+.etiqueta-usuario{
+    margin-bottom:4px;
+    color:rgba(255,255,255,.76);
+    font-size:12px;
+}
+
+.usuario{
+    color:#FFFFFF;
+    font-size:14px;
+    font-weight:700;
+}
+
+.salir{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:10px;
+    padding:10px 16px;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:10px;
+    color:var(--azul-oscuro);
+    background:rgba(255,255,255,.96);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:
+        0 5px 14px
+        rgba(3,38,69,.16);
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.salir:hover{
+    background:#FFFFFF;
+    transform:translateY(-2px);
+    box-shadow:
+        0 8px 18px
+        rgba(3,38,69,.22);
+}
+
+.salir img{
+    width:18px;
+    height:18px;
+    object-fit:contain;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+main{
+    width:92%;
+    max-width:1200px;
+    margin:34px auto 52px;
+}
+
+
+/* =========================================================
+   PANEL
+========================================================= */
+
+.panel{
+    background:#FFFFFF;
+    border:1px solid #DCEEFF;
+    border-radius:14px;
+    box-shadow:
+        0 6px 20px
+        rgba(3,38,69,.08);
+    overflow:hidden;
+}
+
+
+/* =========================================================
+   ENCABEZADO DEL PANEL
+========================================================= */
+
+.encabezado-panel{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:22px 28px;
+    color:#FFFFFF;
+    background:
+        linear-gradient(
+            135deg,
+            #032645 0%,
+            #075DA6 55%,
+            #369DF7 100%
+        );
+    overflow:hidden;
+}
+
+.encabezado-panel:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    right:-65px;
+    top:-95px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,.025),
+        0 0 0 50px rgba(255,255,255,.018);
+}
+
+.titulo-panel{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.titulo-panel img{
+    width:42px;
+    height:42px;
+    padding:7px;
+    object-fit:contain;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:11px;
+    background:rgba(255,255,255,.10);
+}
+
+.titulo-panel h2{
+    margin:0;
+    font-size:21px;
+    line-height:1.25;
+    font-weight:700;
+}
+
+.titulo-panel p{
+    margin:5px 0 0;
+    font-size:13px;
+    line-height:1.4;
+    color:rgba(255,255,255,.84);
+}
+
+
+/* =========================================================
+   BOTÓN REGRESAR
+========================================================= */
+
+.boton-regresar{
+    position:relative;
+    z-index:2;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 16px;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:10px;
+    background:rgba(255,255,255,.96);
+    color:var(--azul-oscuro);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    box-shadow:
+        0 5px 14px
+        rgba(3,38,69,.14);
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.boton-regresar:hover{
+    background:#FFFFFF;
+    transform:translateY(-2px);
+    box-shadow:
+        0 8px 18px
+        rgba(3,38,69,.20);
+}
+
+
+/* =========================================================
+   CONTENIDO
+========================================================= */
+
+.contenido-panel{
+    padding:26px;
+}
+
+
+/* =========================================================
+   BARRA SUPERIOR
+========================================================= */
+
+.barra-superior{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:22px;
+}
+
+.descripcion{
+    margin:0;
+    color:var(--gris);
+    font-size:14px;
+    line-height:1.5;
+}
+
+
+/* =========================================================
+   BOTÓN AGREGAR
+========================================================= */
+
+.boton-agregar{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 16px;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:
+        linear-gradient(
+            135deg,
+            #369DF7,
+            #075DA6
+        );
+    color:#FFFFFF;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    box-shadow:
+        0 4px 10px
+        rgba(7,93,166,.16);
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.boton-agregar:hover{
+    background:
+        linear-gradient(
+            135deg,
+            #075DA6,
+            #032645
+        );
+    transform:translateY(-2px);
+    box-shadow:
+        0 7px 15px
+        rgba(7,93,166,.24);
+}
+
+.boton-agregar img{
+    width:18px;
+    height:18px;
+    object-fit:contain;
+}
+
+
+/* =========================================================
+   TABLA
+========================================================= */
+
+.tabla-contenedor{
+    width:100%;
+    padding:0;
+    overflow-x:auto;
+    border:1px solid #DCEEFF;
+    border-radius:12px;
+    background:#FFFFFF;
+}
+
+table{
+    width:100%;
+    min-width:600px;
+    border-collapse:separate;
+    border-spacing:0;
+    background:#FFFFFF;
+}
+
+thead th{
+    padding:14px 15px;
+    background:
+        linear-gradient(
+            135deg,
+            #032645 0%,
+            #075DA6 55%,
+            #369DF7 100%
+        );
+    color:#FFFFFF;
+    text-align:left;
+    font-size:13px;
+    font-weight:700;
+    line-height:1.3;
+    border:none;
+    white-space:nowrap;
+}
+
+thead th:first-child{
+    border-top-left-radius:11px;
+}
+
+thead th:last-child{
+    border-top-right-radius:11px;
+}
+
+tbody td{
+    padding:13px 15px;
+    background:#FFFFFF;
+    color:#253B50;
+    font-size:13px;
+    line-height:1.4;
+    border-bottom:1px solid #E7F3FE;
+    vertical-align:middle;
+}
+
+tbody tr{
+    transition:
+        background .18s ease,
+        box-shadow .18s ease;
+}
+
+tbody tr:hover td{
+    background:#F8FBFF;
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+tbody td:first-child{
+    width:80px;
+    color:#075DA6;
+    font-weight:700;
+}
+
+
+/* =========================================================
+   MENSAJE
+========================================================= */
+
+.mensaje{
+    padding:18px 20px;
+    border:1px solid #DCEEFF;
+    border-radius:10px;
+    background:#FAFCFE;
+    color:var(--gris);
+    font-size:14px;
+    line-height:1.5;
+    text-align:center;
+}
+
+
+/* =========================================================
+   CORREO SIN REGISTRO
+========================================================= */
+
+.tabla-contenedor span[style*="8B95A1"]{
+    display:inline-flex;
+    align-items:center;
+    padding:5px 9px;
+    border:1px solid #E1E6EB;
+    border-radius:7px;
+    background:#F5F7F9;
+    color:#7A8794 !important;
+    font-size:12px !important;
+    font-style:italic;
+}
+
+
+/* =========================================================
+   PIE
+========================================================= */
+
+.pie-panel{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid #E7F3FE;
+}
+
+.pie-panel span{
+    color:var(--gris) !important;
+    font-size:13px !important;
+}
+
+.pie-panel strong{
+    color:#075DA6;
+    font-weight:700;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width:850px){
+
+    header{
+        align-items:flex-start;
+        flex-direction:column;
+        padding:18px 5%;
+    }
+
+    .encabezado-principal{
+        width:100%;
+    }
+
+    .sesion{
+        width:100%;
+        text-align:left;
+    }
+
+    .salir{
+        width:100%;
+        max-width:170px;
+    }
+
+    .encabezado-panel{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .boton-regresar{
+        align-self:flex-start;
+    }
+
+    .contenido-panel{
+        padding:22px;
+    }
+
+    .barra-superior{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .boton-agregar{
+        width:100%;
+    }
+}
+
+@media (max-width:480px){
+
+    header{
+        padding:14px 15px;
+    }
+
+    .logo{
+        width:50px;
+        height:50px;
+        margin-right:12px;
+    }
+
+    header h1{
+        font-size:20px;
+    }
+
+    header p{
+        font-size:12.5px;
+    }
+
+    main{
+        width:94%;
+        margin:24px auto 40px;
+    }
+
+    .panel{
+        border-radius:12px;
+    }
+
+    .encabezado-panel{
+        padding:18px;
+    }
+
+    .titulo-panel{
+        align-items:flex-start;
+    }
+
+    .titulo-panel img{
+        width:38px;
+        height:38px;
+    }
+
+    .titulo-panel h2{
+        font-size:18px;
+    }
+
+    .titulo-panel p{
+        font-size:12px;
+    }
+
+    .contenido-panel{
+        padding:18px;
+    }
+
+    .descripcion{
+        font-size:13px;
+    }
+
+    .boton-regresar,
+    .boton-agregar{
+        width:100%;
+    }
+
+    .tabla-contenedor{
+        border-radius:10px;
+    }
+
+}
+
+</style>
 
 </head>
 
