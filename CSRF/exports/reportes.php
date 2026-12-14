@@ -1033,7 +1033,111 @@ function formatoTiempo($segundos)
             }
         }
 
-    </style>
+    /* ENCABEZADO UNIFICADO */
+body > header{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    padding:22px 4%;
+    color:#fff;
+    background:linear-gradient(120deg,#032645 0%,#075DA6 48%,#369DF7 100%);
+    box-shadow:0 6px 24px rgba(3,38,69,.20);
+    overflow:hidden;
+}
+body > header:before{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    right:-170px;
+    top:-250px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);
+}
+body > header:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    right:170px;
+    bottom:-150px;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+}
+.encabezado-principal{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    min-width:0;
+    gap:0;
+}
+.logo{
+    width:58px;
+    height:58px;
+    margin-right:16px;
+    padding:9px;
+    box-sizing:border-box;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    box-shadow:0 8px 18px rgba(3,38,69,.20),inset 0 1px 0 rgba(255,255,255,.15);
+    backdrop-filter:blur(5px);
+    object-fit:contain;
+}
+body > header h1{
+    margin:0;
+    font-size:26px;
+    line-height:1.2;
+    letter-spacing:.15px;
+}
+body > header p{
+    margin:7px 0 0;
+    font-size:13px;
+    line-height:1.4;
+    color:rgba(255,255,255,.88);
+}
+body > header .salir{
+    position:relative;
+    z-index:3;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:11px 17px;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:11px;
+    background:rgba(255,255,255,.96);
+    color:#075DA6;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 5px 14px rgba(3,38,69,.16);
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+body > header .salir img{
+    width:18px;
+    height:18px;
+    object-fit:contain;
+}
+body > header .salir:hover{
+    transform:translateY(-2px);
+    background:#FFFFFF;
+    box-shadow:0 8px 18px rgba(3,38,69,.22);
+}
+@media (max-width:700px){
+    body > header{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    body > header .salir{
+        align-self:flex-start;
+    }
+}
+</style>
 
 </head>
 

@@ -1171,7 +1171,102 @@ if (count($problemas) > 0) {
             }
         }
 
-    </style>
+    /* ENCABEZADO UNIFICADO */
+.encabezado{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    padding:22px 4%;
+    color:#fff;
+    background:linear-gradient(120deg,#032645 0%,#075DA6 48%,#369DF7 100%);
+    box-shadow:0 6px 24px rgba(3,38,69,.20);
+    overflow:hidden;
+}
+.encabezado:before{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    right:-170px;
+    top:-250px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);
+}
+.encabezado:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    right:170px;
+    bottom:-150px;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+}
+.encabezado-texto{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    min-width:0;
+}
+.icono-encabezado{
+    width:58px;
+    height:58px;
+    margin-right:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    box-shadow:0 8px 18px rgba(3,38,69,.20),inset 0 1px 0 rgba(255,255,255,.15);
+    backdrop-filter:blur(5px);
+}
+.icono-encabezado img{
+    width:38px;
+    height:38px;
+    object-fit:contain;
+}
+.encabezado-texto h1{
+    margin:0;
+    font-size:26px;
+    line-height:1.2;
+    letter-spacing:.15px;
+}
+.encabezado-texto p{
+    margin:7px 0 0;
+    font-size:13px;
+    line-height:1.4;
+    color:rgba(255,255,255,.88);
+}
+.usuario-header{
+    position:relative;
+    z-index:3;
+    text-align:right;
+    font-size:13px;
+    line-height:1.4;
+    color:#FFFFFF;
+    flex-shrink:0;
+}
+.usuario-header strong{
+    display:block;
+    font-size:14px;
+    margin-bottom:3px;
+}
+@media (max-width:700px){
+    .encabezado{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .usuario-header{
+        text-align:left;
+    }
+}
+</style>
 
 </head>
 
