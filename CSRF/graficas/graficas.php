@@ -497,7 +497,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
 
             min-width: 0;
 
-            min-height: 300px;
+            min-height: 225px;
 
             background: var(--blanco);
 
@@ -693,7 +693,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             }
 
             .tarjeta-grafica {
-                min-height: 280px;
+                min-height: 225px;
             }
         }
 
