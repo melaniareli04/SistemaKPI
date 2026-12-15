@@ -90,6 +90,48 @@ $sql = "
    ACTUALIZACIÓN AJAX
    ========================================================= */
 
+function obtenerTiempos($conexion)
+{
+    global $sql;
+
+    $stmt = $conexion->prepare($sql);
+    $stmt->execute();
+
+    $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$resultado) {
+        return [
+            "respuesta" => null,
+            "solucion" => null,
+            "respuestaFormato" => "Sin datos",
+            "solucionFormato" => "Sin datos",
+            "registrosRespuesta" => 0,
+            "registrosSolucion" => 0
+        ];
+    }
+
+    $respuesta = $resultado["PromedioRespuesta"] !== null
+        ? (float)$resultado["PromedioRespuesta"]
+        : null;
+
+    $solucion = $resultado["PromedioSolucion"] !== null
+        ? (float)$resultado["PromedioSolucion"]
+        : null;
+
+    return [
+        "respuesta" => $respuesta,
+        "solucion" => $solucion,
+        "respuestaFormato" => convertirTiempo($respuesta),
+        "solucionFormato" => convertirTiempo($solucion),
+        "registrosRespuesta" => (int)$resultado["RegistrosRespuesta"],
+        "registrosSolucion" => (int)$resultado["RegistrosSolucion"]
+    ];
+}
+
+
+/* =========================================================
+   ACTUALIZACIÓN AJAX
+   ========================================================= */
 if (
     isset($_GET["actualizar"]) &&
     $_GET["actualizar"] === "1"
