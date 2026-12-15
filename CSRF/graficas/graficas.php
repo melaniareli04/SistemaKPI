@@ -6,9 +6,12 @@ session_start();
 
 require_once __DIR__ . "/../../includes/auth.php";
 
-requerirAdministrador();
+requerirAdministradorOKPI();
 
 require_once __DIR__ . "/../../includes/conexion.php";
+
+$regresar = "../admin.php";
+
 // OBTENER INDICADORES 
 
 function obtenerIndicadores($conexion)
@@ -241,6 +244,8 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
             justify-content: center;
 
             gap: 7px;
+            position: relative;
+            z-index: 4;
 
             padding: 10px 17px;
 
@@ -833,7 +838,7 @@ $areaMayor = $indicadores["area"] ?? "Sin datos";
         </div>
 
         <a
-            href="../admin.php"
+            href="<?php echo htmlspecialchars($regresar); ?>"
             class="boton-regresar"
         >
             ← Regresar

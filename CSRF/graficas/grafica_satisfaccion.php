@@ -438,6 +438,8 @@ $porcentajeGeneral =
                 transform .2s ease;
 
             flex: 0 0 auto;
+            position: relative;
+            z-index: 4;
         }
 
 

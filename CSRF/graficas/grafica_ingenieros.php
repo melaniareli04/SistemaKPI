@@ -138,7 +138,7 @@ foreach ($datos as &$fila) {
 /* =========================================================
    BOTÓN REGRESAR
    ========================================================= */
-$regresar = "../admin.php";
+$regresar = "graficas.php";
 
 if (
     $_SESSION["rol"] === "Ingeniero" &&
