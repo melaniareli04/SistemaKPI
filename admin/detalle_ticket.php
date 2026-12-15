@@ -1313,7 +1313,11 @@ html {
 
 .encabezado {
 
-    position: relative;
+    position: sticky;
+
+    top: 0;
+
+    z-index: 900;
 
     overflow: hidden;
 
