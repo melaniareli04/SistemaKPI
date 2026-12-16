@@ -752,6 +752,90 @@ tbody td:first-child{
     }
 }
 
+
+.buscador-tickets{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:22px;
+    padding:16px 18px;
+    background:#F8FBFF;
+    border:1px solid #DCEEFF;
+    border-radius:12px;
+}
+
+.buscador-icono{
+    width:22px;
+    height:22px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.buscador-contenido{
+    flex:1;
+    min-width:0;
+}
+
+.buscador-label{
+    display:block;
+    margin-bottom:6px;
+    color:#032645;
+    font-size:13px;
+    font-weight:700;
+}
+
+.buscador-input{
+    width:100%;
+    height:42px;
+    padding:0 14px;
+    border:1px solid #BADDFC;
+    border-radius:9px;
+    background:#FFFFFF;
+    color:#253B50;
+    font-size:14px;
+    outline:none;
+    transition:border-color .18s ease, box-shadow .18s ease;
+}
+
+.buscador-input::placeholder{
+    color:#9DA0A3;
+}
+
+.buscador-input:focus{
+    border-color:#369DF7;
+    box-shadow:0 0 0 3px rgba(54,157,247,.12);
+}
+
+.buscador-resultado{
+    min-width:105px;
+    color:#075DA6;
+    font-size:12px;
+    font-weight:700;
+    text-align:right;
+    white-space:nowrap;
+}
+
+.sin-resultados{
+    display:none;
+    padding:28px 18px;
+    color:#667085;
+    font-size:14px;
+    text-align:center;
+}
+
+@media (max-width:700px){
+
+    .buscador-tickets{
+        align-items:stretch;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .buscador-resultado{
+        text-align:left;
+    }
+
+}
 </style>
 
 </head>
@@ -872,6 +956,43 @@ tbody td:first-child{
             </div>
 
 
+
+            <div class="buscador-tickets">
+
+                <img
+                    src="../assets/img/ticket-estado.png"
+                    alt="Buscar"
+                    class="buscador-icono"
+                >
+
+                <div class="buscador-contenido">
+
+                    <label
+                        for="buscarTickets"
+                        class="buscador-label"
+                    >
+                        Buscar tickets
+                    </label>
+
+                    <input
+                        type="search"
+                        id="buscarTickets"
+                        class="buscador-input"
+                        placeholder="Busca por ticket, solicitante, correo, área, problema, estado o ingeniero..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <span
+                    id="resultadoBusqueda"
+                    class="buscador-resultado"
+                >
+                    <?= count($tickets) ?> tickets
+                </span>
+
+            </div>
+
             <div class="tabla-contenedor">
 
 
@@ -973,7 +1094,7 @@ tbody td:first-child{
                             ?>
 
 
-                            <tr>
+                            <tr class="fila-ticket">
 
 
                                 <td>
@@ -1114,6 +1235,56 @@ tbody td:first-child{
 
 </main>
 
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const buscador = document.getElementById("buscarTickets");
+    const resultado = document.getElementById("resultadoBusqueda");
+    const filas = document.querySelectorAll(".fila-ticket");
+
+    if (!buscador || !resultado || filas.length === 0) {
+        return;
+    }
+
+    function actualizarBusqueda(){
+
+        const texto = buscador.value
+            .toLowerCase()
+            .trim();
+
+        let visibles = 0;
+
+        filas.forEach(function(fila){
+
+            const contenido = fila.textContent
+                .toLowerCase();
+
+            const coincide = contenido.includes(texto);
+
+            fila.style.display = coincide ? "" : "none";
+
+            if (coincide) {
+                visibles++;
+            }
+
+        });
+
+        resultado.textContent =
+            visibles + (visibles === 1 ? " ticket" : " tickets");
+
+    }
+
+    buscador.addEventListener(
+        "input",
+        actualizarBusqueda
+    );
+
+});
+
+</script>
 
 </body>
 
