@@ -836,6 +836,55 @@ tbody td:first-child{
     }
 
 }
+
+.filtros-tickets{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:22px;
+}
+
+.filtro-ticket{
+    padding:9px 15px;
+    border:1px solid #DCEEFF;
+    border-radius:9px;
+    background:#FFFFFF;
+    color:#075DA6;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        color .18s ease,
+        box-shadow .18s ease;
+}
+
+.filtro-ticket:hover{
+    border-color:#8EC8FA;
+    background:#E7F3FE;
+}
+
+.filtro-ticket.activo{
+    border-color:#075DA6;
+    background:#075DA6;
+    color:#FFFFFF;
+    box-shadow:0 4px 10px rgba(7,93,166,.16);
+}
+
+@media (max-width:480px){
+
+    .filtros-tickets{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .filtro-ticket{
+        width:100%;
+    }
+
+}
 </style>
 
 </head>
@@ -990,6 +1039,43 @@ tbody td:first-child{
                 >
                     <?= count($tickets) ?> tickets
                 </span>
+
+            </div>
+
+
+            <div class="filtros-tickets">
+
+                <button
+                    type="button"
+                    class="filtro-ticket activo"
+                    data-estado="todos"
+                >
+                    Todos
+                </button>
+
+                <button
+                    type="button"
+                    class="filtro-ticket"
+                    data-estado="abierto"
+                >
+                    Abiertos
+                </button>
+
+                <button
+                    type="button"
+                    class="filtro-ticket"
+                    data-estado="atendiendo"
+                >
+                    Atendiéndose
+                </button>
+
+                <button
+                    type="button"
+                    class="filtro-ticket"
+                    data-estado="cerrado"
+                >
+                    Cerrados
+                </button>
 
             </div>
 
@@ -1244,12 +1330,15 @@ document.addEventListener("DOMContentLoaded", function(){
     const buscador = document.getElementById("buscarTickets");
     const resultado = document.getElementById("resultadoBusqueda");
     const filas = document.querySelectorAll(".fila-ticket");
+    const filtros = document.querySelectorAll(".filtro-ticket");
 
     if (!buscador || !resultado || filas.length === 0) {
         return;
     }
 
-    function actualizarBusqueda(){
+    let estadoActual = "todos";
+
+    function actualizarTickets(){
 
         const texto = buscador.value
             .toLowerCase()
@@ -1262,25 +1351,62 @@ document.addEventListener("DOMContentLoaded", function(){
             const contenido = fila.textContent
                 .toLowerCase();
 
-            const coincide = contenido.includes(texto);
+            const estado = fila.querySelector(".estado");
 
-            fila.style.display = coincide ? "" : "none";
+            let coincideEstado = true;
 
-            if (coincide) {
+            if (estadoActual !== "todos") {
+
+                coincideEstado =
+                    estado &&
+                    estado.classList.contains(estadoActual);
+
+            }
+
+            const coincideTexto =
+                contenido.includes(texto);
+
+            const mostrar =
+                coincideEstado && coincideTexto;
+
+            fila.style.display =
+                mostrar ? "" : "none";
+
+            if (mostrar) {
                 visibles++;
             }
 
         });
 
         resultado.textContent =
-            visibles + (visibles === 1 ? " ticket" : " tickets");
+            visibles +
+            (visibles === 1 ? " ticket" : " tickets");
 
     }
 
     buscador.addEventListener(
         "input",
-        actualizarBusqueda
+        actualizarTickets
     );
+
+    filtros.forEach(function(filtro){
+
+        filtro.addEventListener("click", function(){
+
+            filtros.forEach(function(item){
+                item.classList.remove("activo");
+            });
+
+            this.classList.add("activo");
+
+            estadoActual =
+                this.dataset.estado;
+
+            actualizarTickets();
+
+        });
+
+    });
 
 });
 
