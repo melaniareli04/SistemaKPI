@@ -885,6 +885,45 @@ tbody td:first-child{
     }
 
 }
+
+.sin-resultados{
+    display:none;
+}
+
+.sin-resultados td{
+    padding:0 !important;
+    border-bottom:none !important;
+}
+
+.sin-resultados-contenido{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:7px;
+    min-height:180px;
+    padding:30px 20px;
+    color:#667085;
+    text-align:center;
+}
+
+.sin-resultados-icono{
+    width:32px;
+    height:32px;
+    object-fit:contain;
+    opacity:.65;
+    margin-bottom:4px;
+}
+
+.sin-resultados-contenido strong{
+    color:#032645;
+    font-size:15px;
+}
+
+.sin-resultados-contenido span{
+    max-width:420px;
+    font-size:13px;
+}
 </style>
 
 </head>
@@ -1291,6 +1330,22 @@ tbody td:first-child{
                         <?php endforeach; ?>
 
 
+                        <tr id="sinResultados" class="sin-resultados">
+                            <td colspan="8">
+                                <div class="sin-resultados-contenido">
+                                    <img
+                                        src="../assets/img/ticket-estado.png"
+                                        alt=""
+                                        class="sin-resultados-icono"
+                                    >
+                                    <strong>No se encontraron tickets</strong>
+                                    <span>
+                                        Intenta cambiar el filtro o modificar el texto de búsqueda.
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+
                         </tbody>
 
 
@@ -1331,6 +1386,7 @@ document.addEventListener("DOMContentLoaded", function(){
     const resultado = document.getElementById("resultadoBusqueda");
     const filas = document.querySelectorAll(".fila-ticket");
     const filtros = document.querySelectorAll(".filtro-ticket");
+    const sinResultados = document.getElementById("sinResultados");
 
     if (!buscador || !resultado || filas.length === 0) {
         return;
@@ -1381,6 +1437,11 @@ document.addEventListener("DOMContentLoaded", function(){
         resultado.textContent =
             visibles +
             (visibles === 1 ? " ticket" : " tickets");
+
+        if (sinResultados) {
+            sinResultados.style.display =
+                visibles === 0 ? "table-row" : "none";
+        }
 
     }
 
