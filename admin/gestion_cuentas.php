@@ -772,6 +772,13 @@ td:nth-child(2){
 
 }
 
+
+.icono-accion{
+    width:16px;
+    height:16px;
+    object-fit:contain;
+    flex-shrink:0;
+}
 </style>>
 
 </head>
@@ -1087,6 +1094,26 @@ td:nth-child(2){
 
                                         <div class="acciones">
 
+                                            <a
+                                                href="editar_cuenta.php?id=<?= urlencode($cuenta["IdCuenta"]) ?>"
+                                                class="boton-accion boton-editar"
+                                            >
+                                                <span class="icono-accion">✎</span>
+                                                Editar
+                                            </a>
+
+                                            <a
+                                                href="eliminar_cuenta.php?id=<?= urlencode($cuenta["IdCuenta"]) ?>"
+                                                class="boton-accion boton-eliminar"
+                                                onclick="return confirm('¿Deseas eliminar esta cuenta?');"
+                                            >
+                                                <img
+                                                    src="../assets/img/apagar.png"
+                                                    alt=""
+                                                    class="icono-accion"
+                                                >
+                                                Eliminar
+                                            </a>
 
                                         </div>
 

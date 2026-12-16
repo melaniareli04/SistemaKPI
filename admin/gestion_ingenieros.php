@@ -726,6 +726,63 @@ tbody td:first-child{
 
 }
 
+
+/* =========================================================
+   ACCIONES DE INGENIEROS
+========================================================= */
+
+.boton-accion{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:78px;
+    padding:8px 12px;
+    margin-right:6px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+    box-sizing:border-box;
+}
+
+.boton-editar{
+    color:#075DA6;
+    background:#E7F3FE;
+    border:1px solid #BADDFC;
+}
+
+.boton-editar:hover{
+    color:#FFFFFF;
+    background:#075DA6;
+    border-color:#075DA6;
+    transform:translateY(-1px);
+    box-shadow:0 4px 10px rgba(7,93,166,.20);
+}
+
+.boton-eliminar{
+    color:#B42318;
+    background:#FFF1F0;
+    border:1px solid #F3C7C3;
+}
+
+.boton-eliminar:hover{
+    color:#FFFFFF;
+    background:#B42318;
+    border-color:#B42318;
+    transform:translateY(-1px);
+    box-shadow:0 4px 10px rgba(180,35,24,.18);
+}
+
+.icono-accion{
+    width:16px;
+    height:16px;
+    object-fit:contain;
+    flex-shrink:0;
+}
 </style>
 
 </head>
@@ -950,6 +1007,9 @@ tbody td:first-child{
                                 <th>
                                     Correo electrónico
                                 </th>
+                                <th>
+                                    Acciones
+                                </th>
 
                             </tr>
 
@@ -1020,7 +1080,31 @@ tbody td:first-child{
                                 </td>
 
 
-                            </tr>
+
+                                <td>
+                                    <a
+                                        href="editar_ingeniero.php?id=<?= urlencode($ingeniero["IdIngeniero"]) ?>"
+                                        class="boton-accion boton-editar"
+                                    >
+                                        <span class="icono-accion">✎</span>
+                                        Editar
+                                    </a>
+
+                                    <a
+                                        href="eliminar_ingeniero.php?id=<?= urlencode($ingeniero["IdIngeniero"]) ?>"
+                                        class="boton-accion boton-eliminar"
+                                        onclick="return confirm('¿Deseas eliminar este ingeniero?');"
+                                    >
+                                        <img
+                                            src="../assets/img/apagar.png"
+                                            alt=""
+                                            class="icono-accion"
+                                        >
+                                        Eliminar
+                                    </a>
+                                </td>
+
+</tr>
 
 
                         <?php endforeach; ?>
