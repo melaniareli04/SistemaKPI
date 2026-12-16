@@ -208,26 +208,21 @@ header p{
 .sesion{
     position:relative;
     z-index:3;
-    display:flex;
-    align-items:center;
-    gap:13px;
-}
-
-.usuario-info{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    gap:3px;
-    color:#FFFFFF;
-    font-size:12.5px;
-    line-height:1.3;
-}
-
-.usuario-info strong{
-    color:#8EDFFF;
+    text-align:right;
     font-size:13px;
 }
 
+.etiqueta-usuario{
+    margin-bottom:4px;
+    color:rgba(255,255,255,.76);
+    font-size:12px;
+}
+
+.usuario{
+    color:#FFFFFF;
+    font-size:14px;
+    font-weight:700;
+}
 .salir{
     display:inline-flex;
     align-items:center;
@@ -779,7 +774,7 @@ td:nth-child(2){
     object-fit:contain;
     flex-shrink:0;
 }
-</style>>
+</style>
 
 </head>
 
@@ -794,7 +789,7 @@ td:nth-child(2){
 <header>
 
 
-    <div class="encabezado-izquierdo">
+    <div class="encabezado-principal">
 
         <img
             src="../assets/img/agregar-usuario.png"
@@ -803,7 +798,7 @@ td:nth-child(2){
         >
 
 
-        <div class="titulo-header">
+        <div>
 
             <h1>
                 Gestión de Cuentas
@@ -822,22 +817,12 @@ td:nth-child(2){
 
     <div class="sesion">
 
-        <div class="usuario-info">
+                <div class="etiqueta-usuario">
+            <?= htmlspecialchars($tipoUsuario, ENT_QUOTES, "UTF-8") ?>:
+        </div>
 
-            <strong>
-                <?= htmlspecialchars(
-                    $tipoUsuario,
-                    ENT_QUOTES,
-                    "UTF-8"
-                ) ?>
-            </strong>
-
-            <?= htmlspecialchars(
-                $_SESSION["usuario"],
-                ENT_QUOTES,
-                "UTF-8"
-            ) ?>
-
+        <div class="usuario">
+            <?= htmlspecialchars($_SESSION["usuario"], ENT_QUOTES, "UTF-8") ?>
         </div>
 
 
