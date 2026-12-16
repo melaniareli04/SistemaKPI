@@ -753,6 +753,44 @@ tbody td:first-child{
 }
 
 
+
+.encabezado-ordenable{
+    cursor:pointer;
+    user-select:none;
+    white-space:nowrap;
+    transition:background-color .2s ease, color .2s ease;
+}
+
+.encabezado-ordenable:hover{
+    background-color:#E7F3FE;
+    color:#075DA6;
+}
+
+.indicador-orden{
+    display:inline-block;
+    width:16px;
+    height:16px;
+    margin-left:6px;
+    vertical-align:middle;
+    position:relative;
+}
+
+.indicador-orden::before{
+    content:"↕";
+    color:#9DA0A3;
+    font-size:13px;
+    font-weight:600;
+}
+
+.encabezado-ordenable.ascendente .indicador-orden::before{
+    content:"↑";
+    color:#075DA6;
+}
+
+.encabezado-ordenable.descendente .indicador-orden::before{
+    content:"↓";
+    color:#075DA6;
+}
 .buscador-tickets{
     display:flex;
     align-items:center;
@@ -825,7 +863,8 @@ tbody td:first-child{
 
 @media (max-width:700px){
 
-    .buscador-tickets{
+
+.buscador-tickets{
         align-items:stretch;
         flex-direction:column;
         gap:10px;
@@ -1131,32 +1170,60 @@ tbody td:first-child{
 
                             <tr>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="0"
+                                >
                                     Ticket
+                                    <span class="indicador-orden"></span>
                                 </th>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="1"
+                                >
                                     Solicitante
+                                    <span class="indicador-orden"></span>
                                 </th>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="2"
+                                >
                                     Correo
+                                    <span class="indicador-orden"></span>
                                 </th>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="3"
+                                >
                                     Área
+                                    <span class="indicador-orden"></span>
                                 </th>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="4"
+                                >
                                     Problema
+                                    <span class="indicador-orden"></span>
                                 </th>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="5"
+                                >
                                     Estado
+                                    <span class="indicador-orden"></span>
                                 </th>
 
-                                <th>
+                                <th
+                                    class="encabezado-ordenable"
+                                    data-columna="6"
+                                >
                                     Ingeniero
+                                    <span class="indicador-orden"></span>
                                 </th>
 
                                 <th>
@@ -1382,51 +1449,229 @@ tbody td:first-child{
 
 document.addEventListener("DOMContentLoaded", function(){
 
-    const buscador = document.getElementById("buscarTickets");
-    const resultado = document.getElementById("resultadoBusqueda");
-    const filas = document.querySelectorAll(".fila-ticket");
-    const filtros = document.querySelectorAll(".filtro-ticket");
-    const sinResultados = document.getElementById("sinResultados");
+    const buscador =
+        document.getElementById("buscarTickets");
 
-    if (!buscador || !resultado || filas.length === 0) {
+    const resultado =
+        document.getElementById("resultadoBusqueda");
+
+    const filas =
+        Array.from(
+            document.querySelectorAll(".fila-ticket")
+        );
+
+    const filtros =
+        document.querySelectorAll(".filtro-ticket");
+
+    const encabezados =
+        document.querySelectorAll(".encabezado-ordenable");
+
+    const sinResultados =
+        document.getElementById("sinResultados");
+
+    if (
+        !buscador ||
+        !resultado ||
+        filas.length === 0
+    ) {
         return;
     }
 
     let estadoActual = "todos";
 
+    let columnaOrden =
+        null;
+
+    let direccionOrden =
+        "ascendente";
+
+
+    function obtenerTextoCelda(
+        fila,
+        columna
+    ){
+
+        const celda =
+            fila.cells[columna];
+
+        if (!celda) {
+            return "";
+        }
+
+        return celda.textContent
+            .trim()
+            .toLowerCase();
+
+    }
+
+
+    function ordenarFilas(){
+
+        if (columnaOrden === null) {
+            return;
+        }
+
+        filas.sort(function(a, b){
+
+            let valorA =
+                obtenerTextoCelda(
+                    a,
+                    columnaOrden
+                );
+
+            let valorB =
+                obtenerTextoCelda(
+                    b,
+                    columnaOrden
+                );
+
+
+            if (columnaOrden === 0) {
+
+                const numeroA =
+                    parseInt(
+                        valorA.replace(/\D/g, ""),
+                        10
+                    ) || 0;
+
+                const numeroB =
+                    parseInt(
+                        valorB.replace(/\D/g, ""),
+                        10
+                    ) || 0;
+
+                if (numeroA < numeroB) {
+                    return direccionOrden === "ascendente"
+                        ? -1
+                        : 1;
+                }
+
+                if (numeroA > numeroB) {
+                    return direccionOrden === "ascendente"
+                        ? 1
+                        : -1;
+                }
+
+                return 0;
+            }
+
+
+            const comparacion =
+                valorA.localeCompare(
+                    valorB,
+                    "es",
+                    {
+                        numeric: true,
+                        sensitivity: "base"
+                    }
+                );
+
+            return direccionOrden === "ascendente"
+                ? comparacion
+                : -comparacion;
+
+        });
+
+
+        const tbody =
+            document.querySelector(
+                "table tbody"
+            );
+
+        if (!tbody) {
+            return;
+        }
+
+        filas.forEach(function(fila){
+            tbody.appendChild(fila);
+        });
+
+    }
+
+
+    function actualizarIndicadores(){
+
+        encabezados.forEach(function(encabezado){
+
+            encabezado.classList.remove(
+                "ascendente",
+                "descendente"
+            );
+
+        });
+
+
+        if (columnaOrden === null) {
+            return;
+        }
+
+
+        encabezados.forEach(function(encabezado){
+
+            const columna =
+                parseInt(
+                    encabezado.dataset.columna,
+                    10
+                );
+
+            if (columna === columnaOrden) {
+
+                encabezado.classList.add(
+                    direccionOrden
+                );
+
+            }
+
+        });
+
+    }
+
+
     function actualizarTickets(){
 
-        const texto = buscador.value
-            .toLowerCase()
-            .trim();
+        const texto =
+            buscador.value
+                .toLowerCase()
+                .trim();
 
         let visibles = 0;
 
+
         filas.forEach(function(fila){
 
-            const contenido = fila.textContent
-                .toLowerCase();
+            const contenido =
+                fila.textContent
+                    .toLowerCase();
 
-            const estado = fila.querySelector(".estado");
+            const estado =
+                fila.querySelector(".estado");
 
             let coincideEstado = true;
+
 
             if (estadoActual !== "todos") {
 
                 coincideEstado =
                     estado &&
-                    estado.classList.contains(estadoActual);
+                    estado.classList.contains(
+                        estadoActual
+                    );
 
             }
+
 
             const coincideTexto =
                 contenido.includes(texto);
 
+
             const mostrar =
-                coincideEstado && coincideTexto;
+                coincideEstado &&
+                coincideTexto;
+
 
             fila.style.display =
                 mostrar ? "" : "none";
+
 
             if (mostrar) {
                 visibles++;
@@ -1434,40 +1679,110 @@ document.addEventListener("DOMContentLoaded", function(){
 
         });
 
+
         resultado.textContent =
             visibles +
-            (visibles === 1 ? " ticket" : " tickets");
+            (
+                visibles === 1
+                    ? " ticket"
+                    : " tickets"
+            );
+
 
         if (sinResultados) {
+
             sinResultados.style.display =
-                visibles === 0 ? "table-row" : "none";
+                visibles === 0
+                    ? "table-row"
+                    : "none";
+
         }
 
     }
+
+
+    encabezados.forEach(function(encabezado){
+
+        encabezado.addEventListener(
+            "click",
+            function(){
+
+                const nuevaColumna =
+                    parseInt(
+                        this.dataset.columna,
+                        10
+                    );
+
+
+                if (
+                    columnaOrden ===
+                    nuevaColumna
+                ) {
+
+                    direccionOrden =
+                        direccionOrden ===
+                        "ascendente"
+                            ? "descendente"
+                            : "ascendente";
+
+                } else {
+
+                    columnaOrden =
+                        nuevaColumna;
+
+                    direccionOrden =
+                        "ascendente";
+
+                }
+
+
+                ordenarFilas();
+
+                actualizarIndicadores();
+
+            }
+        );
+
+    });
+
 
     buscador.addEventListener(
         "input",
         actualizarTickets
     );
 
+
     filtros.forEach(function(filtro){
 
-        filtro.addEventListener("click", function(){
+        filtro.addEventListener(
+            "click",
+            function(){
 
-            filtros.forEach(function(item){
-                item.classList.remove("activo");
-            });
+                filtros.forEach(function(item){
 
-            this.classList.add("activo");
+                    item.classList.remove(
+                        "activo"
+                    );
 
-            estadoActual =
-                this.dataset.estado;
+                });
 
-            actualizarTickets();
 
-        });
+                this.classList.add(
+                    "activo"
+                );
+
+
+                estadoActual =
+                    this.dataset.estado;
+
+
+                actualizarTickets();
+
+            }
+        );
 
     });
+
 
 });
 
