@@ -2096,14 +2096,14 @@ body {
         <div class="informacion-header">
 
             <h1 class="titulo-header">
-                Sistema KPI
+                Sistema de Gestion 
             </h1>
 
 
             <p class="subtitulo-header">
 
                 <span class="texto-rol">
-                    Ingeniero:
+                    Solicitudes de Atencion y Obtencion de KPI's |
                 </span>
 
                 <span class="nombre-ingeniero">
