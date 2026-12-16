@@ -1614,6 +1614,17 @@ body {
 
 /* NOMBRE DEL INGENIERO */
 
+/* ICONOS DEL HISTORIAL */
+
+.icono-ingeniero-tabla,
+.icono-ticket-tabla,
+.icono-ingeniero-historial {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 .nombre-ingeniero-tabla {
 
     display: inline-flex;
@@ -2458,7 +2469,7 @@ body {
 
 
                     <img
-                        src="../assets/img/empresario.png"
+                        src="../assets/img/operador.png"
                         class="icono-kpi"
                         alt="Ingeniero"
                     >
@@ -2577,7 +2588,12 @@ body {
 
                 <span>
 
-                    <?= htmlspecialchars(
+                                        <img
+                        src="../assets/img/operador.png"
+                        alt="Ingeniero"
+                        class="icono-ingeniero-historial"
+                    >
+<?= htmlspecialchars(
                         $ingeniero["Nombre"],
                         ENT_QUOTES,
                         "UTF-8"
@@ -2635,7 +2651,12 @@ body {
 
                             <span>
 
-                                Ticket #
+                                                                <img
+                                    src="../assets/img/ticket-estado.png"
+                                    alt="Ticket"
+                                    class="icono-ticket-tabla"
+                                >
+Ticket #
 
                                 <?= htmlspecialchars(
                                     $ticket["numero"],
@@ -3177,7 +3198,12 @@ body {
                                 class="nombre-ingeniero-tabla"
                             >
 
-                                <?= htmlspecialchars(
+                                                                <img
+                                    src="../assets/img/operador.png"
+                                    alt="Ingeniero"
+                                    class="icono-ingeniero-tabla"
+                                >
+<?= htmlspecialchars(
                                     $ticket["Ingeniero"],
                                     ENT_QUOTES,
                                     "UTF-8"
