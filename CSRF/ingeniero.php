@@ -717,7 +717,7 @@ header p{
 }
 
 .tarjeta:hover{
-    transform:translateY(-2px);
+    transform:translateY(-1px);
     border-color:var(--azul3);
     box-shadow:0 9px 22px rgba(3,38,69,.10);
 }
