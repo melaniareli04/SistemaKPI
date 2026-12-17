@@ -806,7 +806,7 @@ header p{
     align-items:center;
     justify-content:center;
     gap:10px;
-    padding:10px 15px;
+    padding:9px 13px;
     border:1px solid rgba(54,157,247,.25);
     border-radius:10px;
     background:linear-gradient(135deg,#369DF7,#075DA6);
