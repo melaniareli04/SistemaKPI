@@ -838,10 +838,10 @@ header p{
 .filtros{
     display:flex;
     align-items:center;
-    gap:13px;
+    gap:11px;
     width:100%;
     margin-bottom:15px;
-    padding:11px 12px;
+    padding:10px 11px;
     border:1px solid var(--borde);
     border-radius:13px;
     background:#FFFFFF;
