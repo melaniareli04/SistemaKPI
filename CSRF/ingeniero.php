@@ -976,7 +976,7 @@ th:last-child{
 }
 
 td{
-    padding:11px 13px;
+    padding:10px 13px;
     border-bottom:1px solid #E8EFF5;
     color:#334155;
     font-size:13px;
