@@ -838,14 +838,14 @@ header p{
 .filtros{
     display:flex;
     align-items:center;
-    gap:15px;
+    gap:13px;
     width:100%;
     margin-bottom:15px;
-    padding:13px;
+    padding:11px 12px;
     border:1px solid var(--borde);
-    border-radius:14px;
+    border-radius:13px;
     background:#FFFFFF;
-    box-shadow:0 6px 20px rgba(3,38,69,.08);
+    box-shadow:0 4px 16px rgba(3,38,69,.06);
 }
 
 .busqueda{
