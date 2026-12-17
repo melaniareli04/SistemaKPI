@@ -1076,16 +1076,16 @@ tbody tr:last-child td{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    padding:8px 13px;
+    padding:7px 12px;
     border:1px solid rgba(54,157,247,.25);
-    border-radius:9px;
+    border-radius:8px;
     background:linear-gradient(135deg,#369DF7,#075DA6);
     color:#fff;
     text-decoration:none;
-    font-size:12px;
+    font-size:11.5px;
     font-weight:700;
     white-space:nowrap;
-    box-shadow:0 3px 8px rgba(54,157,247,.16);
+    box-shadow:0 2px 7px rgba(54,157,247,.14);
     transition:
         transform .2s ease,
         box-shadow .2s ease;
