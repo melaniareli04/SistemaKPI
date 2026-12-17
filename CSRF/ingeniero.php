@@ -821,7 +821,7 @@ header p{
 }
 
 .boton-modulo:hover{
-    transform:translateY(-2px);
+    transform:translateY(-1px);
     box-shadow:0 7px 16px rgba(54,157,247,.28);
 }
 
