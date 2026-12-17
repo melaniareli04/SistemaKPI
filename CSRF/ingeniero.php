@@ -952,7 +952,7 @@ table{
 }
 
 th{
-    padding:14px 13px;
+    padding:12px 13px;
     border-bottom:2px solid #064D88;
     background:linear-gradient(
         135deg,
@@ -976,7 +976,7 @@ th:last-child{
 }
 
 td{
-    padding:13px;
+    padding:11px 13px;
     border-bottom:1px solid #E8EFF5;
     color:#334155;
     font-size:13px;
