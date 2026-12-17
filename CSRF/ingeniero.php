@@ -682,16 +682,17 @@ header p{
 .tarjeta{
     position:relative;
     min-width:0;
-    padding:21px 21px 20px;
+    min-height:118px;
+    padding:17px 18px;
     border:1px solid var(--borde);
     border-radius:14px;
     background:#FFFFFF;
-    box-shadow:0 6px 20px rgba(3,38,69,.08);
+    box-shadow:0 5px 18px rgba(3,38,69,.07);
     overflow:hidden;
     transition:
-        transform .2s ease,
-        box-shadow .2s ease,
-        border-color .2s ease;
+        transform .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease;
 }
 
 .tarjeta:before{
@@ -707,39 +708,39 @@ header p{
 .tarjeta:after{
     content:"";
     position:absolute;
-    width:80px;
-    height:80px;
+    width:76px;
+    height:76px;
     right:-38px;
-    bottom:-42px;
+    bottom:-38px;
     border-radius:50%;
-    background:rgba(54,157,247,.07);
+    background:rgba(54,157,247,.055);
 }
 
 .tarjeta:hover{
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     border-color:var(--azul3);
-    box-shadow:0 12px 28px rgba(3,38,69,.11);
+    box-shadow:0 9px 22px rgba(3,38,69,.10);
 }
 
 .tarjeta h3{
     position:relative;
     z-index:1;
-    margin:0 0 11px;
+    margin:0 0 8px;
     color:var(--gris);
-    font-size:12px;
+    font-size:11px;
     font-weight:700;
-    line-height:1.4;
+    line-height:1.35;
     text-transform:uppercase;
-    letter-spacing:.45px;
+    letter-spacing:.5px;
 }
 
 .tarjeta .numero{
     position:relative;
     z-index:1;
     color:var(--oscuro);
-    font-size:29px;
+    font-size:28px;
     font-weight:800;
-    line-height:1.2;
+    line-height:1.15;
     overflow-wrap:anywhere;
 }
 
