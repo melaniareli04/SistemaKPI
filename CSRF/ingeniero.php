@@ -891,7 +891,7 @@ header p{
 }
 
 .icono-busqueda:before{
-    content:"⌕";
+    content:"\1F50D";
 }
 
 .selector-estado{
