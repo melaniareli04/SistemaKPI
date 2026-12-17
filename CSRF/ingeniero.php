@@ -751,14 +751,14 @@ header p{
 .modulos{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:17px;
-    margin-bottom:28px;
+    gap:16px;
+    margin-bottom:24px;
 }
 
 .modulo{
     position:relative;
     min-width:0;
-    padding:21px;
+    padding:18px;
     border:1px solid var(--borde);
     border-radius:14px;
     background:#FFFFFF;
