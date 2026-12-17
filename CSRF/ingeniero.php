@@ -795,7 +795,7 @@ header p{
 
 .modulo p{
     min-height:40px;
-    margin:0 0 18px;
+    margin:0 0 14px;
     color:var(--gris);
     font-size:13px;
     line-height:1.55;
