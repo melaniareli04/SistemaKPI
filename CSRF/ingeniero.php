@@ -985,9 +985,7 @@ td{
 
 tbody tr{
     background:#fff;
-    transition:
-        background .15s ease,
-        box-shadow .15s ease;
+    transition:background .15s ease;
 }
 
 tbody tr:nth-child(even){
