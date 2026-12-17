@@ -856,7 +856,7 @@ header p{
 
 .busqueda input{
     width:100%;
-    height:44px;
+    height:42px;
     padding:10px 14px 10px 41px;
     border:1px solid var(--azul4);
     border-radius:10px;
@@ -909,7 +909,7 @@ header p{
 
 .selector-estado select{
     min-width:160px;
-    height:44px;
+    height:42px;
     padding:0 12px;
     border:1px solid var(--azul4);
     border-radius:10px;
