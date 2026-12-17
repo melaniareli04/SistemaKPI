@@ -935,12 +935,12 @@ header p{
 
 .tabla-contenedor{
     width:100%;
-    padding:7px;
+    padding:6px;
     border:1px solid var(--borde);
-    border-radius:15px;
+    border-radius:14px;
     background:#fff;
     overflow-x:auto;
-    box-shadow:0 7px 22px rgba(3,38,69,.07);
+    box-shadow:0 5px 18px rgba(3,38,69,.06);
 }
 
 table{
