@@ -1083,7 +1083,11 @@ td:nth-child(2){
                                                 href="editar_cuenta.php?id=<?= urlencode($cuenta["IdCuenta"]) ?>"
                                                 class="boton-accion boton-editar"
                                             >
-                                                <span class="icono-accion">✎</span>
+                                                <img
+                                                    src="../assets/img/editar.png"
+                                                    alt=""
+                                                    class="icono-accion"
+                                                >
                                                 Editar
                                             </a>
 

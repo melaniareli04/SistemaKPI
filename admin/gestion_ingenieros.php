@@ -1086,7 +1086,11 @@ tbody td:first-child{
                                         href="editar_ingeniero.php?id=<?= urlencode($ingeniero["IdIngeniero"]) ?>"
                                         class="boton-accion boton-editar"
                                     >
-                                        <span class="icono-accion">✎</span>
+                                        <img
+                                            src="../assets/img/editar.png"
+                                            alt=""
+                                            class="icono-accion"
+                                        >
                                         Editar
                                     </a>
 
