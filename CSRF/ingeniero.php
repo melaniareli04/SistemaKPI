@@ -961,9 +961,9 @@ th{
     );
     color:#fff;
     text-align:left;
-    font-size:11px;
+    font-size:10.5px;
     font-weight:700;
-    letter-spacing:.45px;
+    letter-spacing:.4px;
     text-transform:uppercase;
 }
 
