@@ -12,6 +12,10 @@ require_once __DIR__ . "/../../includes/conexion.php";
 
 $regresar = "../admin.php";
 
+if (esIngenieroKPI()) {
+    $regresar = "../kpi.php";
+}
+
 // OBTENER INDICADORES 
 
 function obtenerIndicadores($conexion)
