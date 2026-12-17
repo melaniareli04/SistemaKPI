@@ -1020,9 +1020,9 @@ tbody tr:last-child td{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    padding:6px 10px;
+    padding:5px 9px;
     border-radius:999px;
-    font-size:11px;
+    font-size:10.5px;
     font-weight:700;
     line-height:1;
     white-space:nowrap;
