@@ -676,14 +676,14 @@ header p{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
     gap:16px;
-    margin-bottom:28px;
+    margin-bottom:26px;
 }
 
 .tarjeta{
     position:relative;
     min-width:0;
-    min-height:118px;
-    padding:17px 18px;
+    min-height:122px;
+    padding:18px 18px;
     border:1px solid var(--borde);
     border-radius:14px;
     background:#FFFFFF;
