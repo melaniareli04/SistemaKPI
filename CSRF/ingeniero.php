@@ -675,7 +675,7 @@ header p{
 .tarjetas{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:17px;
+    gap:16px;
     margin-bottom:28px;
 }
 
