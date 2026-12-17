@@ -1004,12 +1004,12 @@ tbody tr:last-child td{
 
 .fila-ticket td:first-child strong{
     color:var(--azul);
-    font-size:13px;
+    font-size:12.5px;
 }
 
 .fila-ticket small{
     color:#7B8794;
-    font-size:11px;
+    font-size:10.5px;
 }
 
 /* =========================================================
