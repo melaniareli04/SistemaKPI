@@ -398,7 +398,7 @@ main{
 ========================================================= */
 
 .contenido-panel{
-    padding:26px;
+    padding:22px 24px;
 }
 
 
@@ -410,8 +410,8 @@ main{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:20px;
-    margin-bottom:22px;
+    gap:18px;
+    margin-bottom:18px;
 }
 
 .descripcion{
@@ -496,7 +496,7 @@ table{
 }
 
 thead th{
-    padding:14px 15px;
+    padding:12px 14px;
     background:
         linear-gradient(
             135deg,
@@ -522,7 +522,7 @@ thead th:last-child{
 }
 
 tbody td{
-    padding:13px 15px;
+    padding:11px 14px;
     background:#FFFFFF;
     color:#253B50;
     font-size:13px;
