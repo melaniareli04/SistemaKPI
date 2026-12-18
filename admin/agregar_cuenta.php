@@ -363,18 +363,44 @@ $paginaRegresar = "../CSRF/admin.php";
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-            padding: 22px 5%;
+            padding: 20px 5%;
             color: var(--blanco);
-            background: var(--azul-oscuro);
+            background:
+                linear-gradient(
+                    110deg,
+                    #032645 0%,
+                    #075DA6 48%,
+                    #369DF7 100%
+                );
+            box-shadow:
+                0 4px 14px
+                rgba(3, 38, 69, .12);
+        }
+
+        .encabezado-principal {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
         }
 
         header h1 {
             margin: 0;
             font-size: 25px;
+            font-weight: 700;
         }
 
         header p {
-            margin: 6px 0 0;
+            margin: 5px 0 0;
+            color: #DCEEFF;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
         }
 
         .sesion {
@@ -382,22 +408,36 @@ $paginaRegresar = "../CSRF/admin.php";
         }
 
         .salir {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             margin-top: 10px;
-            color: var(--blanco);
+            padding: 9px 16px;
+            border-radius: 8px;
+            color: var(--azul-oscuro);
+            background: var(--blanco);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .salir:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(3, 38, 69, .18);
         }
 
         main {
             max-width: 700px;
-            margin: 45px auto;
+            margin: 34px auto;
             padding: 0 22px;
         }
 
         .panel {
-            padding: 35px;
-            border-radius: 16px;
+            padding: 26px 28px;
+            border-radius: 14px;
             background: var(--blanco);
-            box-shadow: 0 12px 35px #03264512;
+            box-shadow: 0 8px 24px #03264512;
         }
 
         h2 {
@@ -406,7 +446,7 @@ $paginaRegresar = "../CSRF/admin.php";
         }
 
         .campo {
-            margin-top: 20px;
+            margin-top: 16px;
         }
 
         label {
@@ -418,7 +458,7 @@ $paginaRegresar = "../CSRF/admin.php";
         input,
         select {
             width: 100%;
-            padding: 13px;
+            padding: 11px 13px;
             border: 1px solid var(--azul-suave);
             border-radius: 8px;
             font-size: 15px;
@@ -432,12 +472,12 @@ $paginaRegresar = "../CSRF/admin.php";
 
         .botones {
             display: flex;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 10px;
+            margin-top: 20px;
         }
 
         .boton {
-            padding: 13px 22px;
+            padding: 10px 18px;
             border: none;
             border-radius: 9px;
             color: var(--blanco);
@@ -456,7 +496,7 @@ $paginaRegresar = "../CSRF/admin.php";
         }
 
         .cancelar {
-            padding: 13px 22px;
+            padding: 10px 18px;
             border-radius: 9px;
             color: var(--azul-oscuro);
             background: var(--azul-suave);
@@ -465,8 +505,8 @@ $paginaRegresar = "../CSRF/admin.php";
         }
 
         .mensaje {
-            margin-top: 20px;
-            padding: 13px;
+            margin-top: 16px;
+            padding: 11px 13px;
             border-radius: 8px;
         }
 
