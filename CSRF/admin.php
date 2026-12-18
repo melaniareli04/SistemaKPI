@@ -1093,7 +1093,7 @@ if ($promedioSegundos !== null) {
 
     border-radius: 14px;
 
-    padding: 30px;
+    padding: 18px 22px;
 
     text-align: center;
 
@@ -1112,13 +1112,13 @@ if ($promedioSegundos !== null) {
 
     position: absolute;
 
-    width: 160px;
+    width: 120px;
 
-    height: 160px;
+    height: 120px;
 
-    left: -90px;
+    left: -65px;
 
-    bottom: -95px;
+    bottom: -75px;
 
     border-radius: 50%;
 
@@ -1134,13 +1134,13 @@ if ($promedioSegundos !== null) {
 
     position: absolute;
 
-    width: 110px;
+    width: 85px;
 
-    height: 110px;
+    height: 85px;
 
-    right: -55px;
+    right: -42px;
 
-    top: -55px;
+    top: -42px;
 
     border-radius: 50%;
 
@@ -1158,11 +1158,11 @@ if ($promedioSegundos !== null) {
 
     color: #032645;
 
-    font-size: 20px;
+    font-size: 18px;
 
-    line-height: 1.3;
+    line-height: 1.25;
 
-    margin-bottom: 7px;
+    margin-bottom: 4px;
 
 }
 
@@ -1175,11 +1175,11 @@ if ($promedioSegundos !== null) {
 
     color: #667085;
 
-    font-size: 14px;
+    font-size: 13px;
 
-    line-height: 1.5;
+    line-height: 1.4;
 
-    margin-bottom: 19px;
+    margin-bottom: 12px;
 
 }
 
@@ -1211,11 +1211,11 @@ if ($promedioSegundos !== null) {
 
     border: none;
 
-    padding: 12px 24px;
+    padding: 9px 20px;
 
-    border-radius: 10px;
+    border-radius: 9px;
 
-    font-size: 14px;
+    font-size: 13px;
 
     font-weight: 700;
 
@@ -1229,6 +1229,19 @@ if ($promedioSegundos !== null) {
         background .2s ease,
         transform .2s ease,
         box-shadow .2s ease;
+
+}
+
+
+.icono-actualizar {
+
+    width: 18px;
+
+    height: 18px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
 
 }
 
@@ -2119,7 +2132,12 @@ if ($promedioSegundos !== null) {
                 class="boton-actualizar"
             >
 
-                ? &nbsp; Actualizar registros
+                <img
+                    src="../assets/img/actualizar.png"
+                    alt="Actualizar"
+                    class="icono-actualizar"
+                >
+                Actualizar registros
 
             </button>
 
