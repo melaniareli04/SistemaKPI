@@ -1287,7 +1287,7 @@ html {
 
     width: min(1180px, 94%);
 
-    margin: 35px auto 50px;
+    margin: 28px auto 44px;
 
     animation:
         aparecerPagina .55s ease both;
@@ -1321,18 +1321,23 @@ html {
 
     overflow: hidden;
 
-    background: var(--blanco);
+    background:
+        linear-gradient(
+            110deg,
+            #032645 0%,
+            #075DA6 48%,
+            #369DF7 100%
+        );
 
-    border-radius: 18px;
+    border-radius: 14px;
 
-    padding: 24px 28px;
+    padding: 20px 5%;
 
-    box-shadow: var(--sombra);
+    box-shadow:
+        0 4px 14px
+        rgba(3, 38, 69, .12);
 
-    border-left:
-        6px solid var(--azul-principal);
-
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 
     display: flex;
 
@@ -1369,18 +1374,22 @@ html {
 
     margin: 0;
 
-    font-size: 26px;
+    font-size: 25px;
 
-    color: var(--azul-texto);
+    color: #FFFFFF;
 }
 
 .subtitulo {
 
-    margin-top: 6px;
+    margin: 5px 0 0;
 
-    color: #6C7780;
+    color: #DCEEFF;
 
     font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.2;
 }
 
 
@@ -1528,11 +1537,11 @@ html {
 
     border-radius: 18px;
 
-    padding: 25px;
+    padding: 22px 24px;
 
     box-shadow: var(--sombra);
 
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 
     transition:
         box-shadow .22s ease;
@@ -1547,7 +1556,7 @@ html {
 
 .titulo-seccion {
 
-    margin: 0 0 20px;
+    margin: 0 0 18px;
 
     font-size: 19px;
 
@@ -2334,7 +2343,7 @@ html {
 
     .encabezado {
 
-        padding: 20px 18px;
+        padding: 18px;
 
         flex-direction: column;
 
