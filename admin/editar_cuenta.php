@@ -415,7 +415,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             color: var(--blanco);
 
-            padding: 22px 5%;
+            padding: 20px 5%;
 
             display: flex;
 
@@ -423,11 +423,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             align-items: center;
 
-            gap: 25px;
+            gap: 20px;
 
             box-shadow:
-                0 4px 12px
-                rgba(3, 38, 69, .15);
+                0 4px 14px
+                rgba(3, 38, 69, .12);
 
         }
 
@@ -501,7 +501,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             margin: 0;
 
-            font-size: 24px;
+            font-size: 25px;
 
             font-weight: 700;
 
@@ -512,9 +512,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             margin: 5px 0 0;
 
+            color: #DCEEFF;
+
             font-size: 14px;
 
-            opacity: .95;
+            font-weight: 500;
+
+            line-height: 1.2;
 
         }
 
