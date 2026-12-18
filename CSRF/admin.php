@@ -1065,6 +1065,37 @@ if ($promedioSegundos !== null) {
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
+    gap: 18px;
+
+}
+
+
+.reportes-kpi .boton-modulo {
+
+    min-height: 175px;
+
+    padding: 17px 20px 15px;
+
+}
+
+
+.reportes-kpi .icono-modulo {
+
+    width: 56px;
+
+    height: 56px;
+
+    margin-top: 10px;
+
+}
+
+
+.reportes-kpi .icono-modulo img {
+
+    width: 32px;
+
+    height: 32px;
+
 }
 
 
