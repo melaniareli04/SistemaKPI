@@ -239,13 +239,14 @@ try {
             background:
                 linear-gradient(
                     110deg,
-                    #075DA6 0%,
+                    #032645 0%,
+                    #075DA6 48%,
                     #369DF7 100%
                 );
 
             color: var(--blanco);
 
-            padding: 22px 5%;
+            padding: 20px 5%;
 
             display: flex;
 
@@ -253,11 +254,11 @@ try {
 
             align-items: center;
 
-            gap: 25px;
+            gap: 20px;
 
             box-shadow:
-                0 4px 12px
-                rgba(3, 38, 69, .15);
+                0 4px 14px
+                rgba(3, 38, 69, .12);
 
         }
 
@@ -275,8 +276,8 @@ try {
 
         .logo {
 
-            width: 48px;
-            height: 48px;
+            width: 58px;
+            height: 58px;
 
             object-fit: contain;
 
@@ -287,7 +288,7 @@ try {
 
             margin: 0;
 
-            font-size: 24px;
+            font-size: 25px;
 
             font-weight: 700;
 
@@ -298,9 +299,13 @@ try {
 
             margin: 5px 0 0;
 
+            color: #DCEEFF;
+
             font-size: 14px;
 
-            opacity: .95;
+            font-weight: 500;
+
+            line-height: 1.2;
 
         }
 
@@ -392,7 +397,7 @@ try {
 
             max-width: 700px;
 
-            margin: 45px auto;
+            margin: 28px auto 44px;
 
         }
 
@@ -418,7 +423,7 @@ try {
 
             color: var(--blanco);
 
-            padding: 22px 28px;
+            padding: 20px 26px;
 
             display: flex;
 
@@ -459,7 +464,7 @@ try {
 
         .contenido {
 
-            padding: 30px;
+            padding: 22px 24px;
 
         }
 
@@ -474,9 +479,9 @@ try {
 
             border-radius: 10px;
 
-            padding: 18px;
+            padding: 16px;
 
-            margin-bottom: 20px;
+            margin-bottom: 18px;
 
         }
 
@@ -489,7 +494,7 @@ try {
 
             gap: 20px;
 
-            padding: 9px 0;
+            padding: 8px 0;
 
             border-bottom: 1px solid #E5F0F8;
 
@@ -525,11 +530,11 @@ try {
 
         .mensaje {
 
-            padding: 13px 15px;
+            padding: 12px 15px;
 
             border-radius: 8px;
 
-            margin-bottom: 20px;
+            margin-bottom: 18px;
 
             font-size: 14px;
 
@@ -557,9 +562,9 @@ try {
 
             gap: 10px;
 
-            margin-top: 25px;
+            margin-top: 20px;
 
-            padding-top: 20px;
+            padding-top: 18px;
 
             border-top:
                 1px solid
