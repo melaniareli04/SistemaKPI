@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 
@@ -371,7 +371,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             --gris: #536879;
 
-            --borde: #D7EAF8;
+            --borde: #DCEEFF;
 
         }
 
@@ -401,10 +401,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         header {
 
+            position: relative;
+
+            overflow: hidden;
+
             background:
                 linear-gradient(
                     110deg,
-                    #075DA6 0%,
+                    #032645 0%,
+                    #075DA6 48%,
                     #369DF7 100%
                 );
 
@@ -427,7 +432,51 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
+        header::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: -55px;
+            top: -95px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.07);
+
+        }
+
+
+        header::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 110px;
+            height: 110px;
+
+            left: 42%;
+            bottom: -75px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.07);
+
+        }
+
+
         .encabezado-principal {
+
+            position: relative;
+
+            z-index: 1;
 
             display: flex;
 
@@ -440,8 +489,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .logo {
 
-            width: 48px;
-            height: 48px;
+            width: 58px;
+            height: 58px;
 
             object-fit: contain;
 
@@ -473,6 +522,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         /* SESIÓN */
 
         .sesion {
+
+            position: relative;
+
+            z-index: 1;
 
             text-align: right;
 
@@ -538,6 +591,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             transform: translateY(-1px);
 
+            box-shadow:
+                0 4px 10px
+                rgba(3,38,69,.12);
+
         }
 
 
@@ -557,7 +614,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             max-width: 800px;
 
-            margin: 35px auto 45px;
+            margin: 34px auto 52px;
 
         }
 
@@ -566,11 +623,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: var(--blanco);
 
+            border:
+                1px solid
+                var(--borde);
+
             border-radius: 14px;
 
             box-shadow:
-                0 4px 14px
-                rgba(3, 38, 69, .08);
+                0 6px 20px
+                rgba(3,38,69,.08);
 
             overflow: hidden;
 
@@ -579,7 +640,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .encabezado-panel {
 
-            background: var(--azul-oscuro);
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #032645 0%,
+                    #075DA6 48%,
+                    #369DF7 100%
+                );
 
             color: var(--blanco);
 
@@ -594,10 +665,45 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
+        .encabezado-panel::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 130px;
+            height: 130px;
+
+            right: -35px;
+            top: -70px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.08);
+
+        }
+
+
         .encabezado-panel img {
 
-            width: 38px;
-            height: 38px;
+            position: relative;
+
+            z-index: 1;
+
+            width: 42px;
+            height: 42px;
+
+            object-fit: contain;
+
+        }
+
+
+        .encabezado-panel > div {
+
+            position: relative;
+
+            z-index: 1;
 
         }
 
@@ -624,7 +730,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .contenido {
 
-            padding: 30px;
+            padding: 34px;
 
         }
 
@@ -664,9 +770,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 1px solid
                 var(--borde);
 
-            border-radius: 8px;
+            border-radius: 9px;
 
-            font-family: Arial, Helvetica, sans-serif;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
 
             font-size: 14px;
 
@@ -678,7 +787,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             transition:
                 border .2s ease,
-                box-shadow .2s ease;
+                box-shadow .2s ease,
+                background .2s ease;
+
+        }
+
+
+        .campo input:hover,
+        .campo select:hover {
+
+            border-color: #BADDFC;
 
         }
 
@@ -723,11 +841,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             padding: 13px 15px;
 
-            border-radius: 8px;
+            border-radius: 9px;
 
             margin-bottom: 20px;
 
             font-size: 14px;
+
+            line-height: 1.5;
 
         }
 
@@ -736,7 +856,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: #FFF1F1;
 
-            border: 1px solid #F5C2C0;
+            border:
+                1px solid
+                #F5C2C0;
 
             color: #B42318;
 
@@ -747,7 +869,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: #E8F7ED;
 
-            border: 1px solid #B7DFC1;
+            border:
+                1px solid
+                #B7DFC1;
 
             color: #23733B;
 
@@ -762,11 +886,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             justify-content: flex-end;
 
-            gap: 10px;
+            gap: 12px;
 
-            margin-top: 25px;
+            margin-top: 28px;
 
-            padding-top: 20px;
+            padding-top: 22px;
 
             border-top:
                 1px solid
@@ -785,9 +909,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             gap: 7px;
 
+            min-width: 125px;
+
             padding: 10px 17px;
 
-            border-radius: 8px;
+            border-radius: 9px;
 
             text-decoration: none;
 
@@ -795,13 +921,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             cursor: pointer;
 
-            font-family: Arial, Helvetica, sans-serif;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
 
             font-size: 14px;
 
             font-weight: 700;
 
-            transition: .2s ease;
+            transition:
+                .2s ease;
 
         }
 
@@ -820,6 +950,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             background: var(--azul-oscuro);
 
             transform: translateY(-1px);
+
+            box-shadow:
+                0 4px 10px
+                rgba(7,93,166,.20);
 
         }
 
@@ -840,6 +974,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         .regresar:hover {
 
             background: var(--azul-suave);
+
+            transform: translateY(-1px);
 
         }
 
@@ -864,7 +1000,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             .contenido {
 
-                padding: 20px;
+                padding: 22px;
 
             }
 
@@ -885,7 +1021,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
     </style>
-
 </head>
 
 
@@ -941,7 +1076,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         >
 
             <img
-                src="../assets/img/cerrar-sesion.png"
+                src="../assets/img/apagar.png"
                 alt="Salir"
             >
 
