@@ -623,7 +623,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .contenido {
 
-            padding: 30px;
+            padding: 24px 28px;
 
         }
 
@@ -632,7 +632,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .campo {
 
-            margin-bottom: 20px;
+            margin-bottom: 16px;
 
         }
 
@@ -656,7 +656,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             width: 100%;
 
-            padding: 12px 14px;
+            padding: 10px 13px;
 
             border:
                 1px solid
@@ -708,11 +708,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .mensaje {
 
-            padding: 13px 15px;
+            padding: 11px 14px;
 
             border-radius: 9px;
 
-            margin-bottom: 20px;
+            margin-bottom: 16px;
 
             font-size: 14px;
 
@@ -753,11 +753,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             justify-content: flex-end;
 
-            gap: 10px;
+            gap: 9px;
 
-            margin-top: 25px;
+            margin-top: 20px;
 
-            padding-top: 20px;
+            padding-top: 16px;
 
             border-top:
                 1px solid
@@ -776,7 +776,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             gap: 7px;
 
-            padding: 10px 17px;
+            padding: 9px 16px;
 
             border-radius: 9px;
 
