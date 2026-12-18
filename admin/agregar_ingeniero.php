@@ -304,7 +304,7 @@ $paginaRegresar = "../CSRF/admin.php";
 
             max-width: 700px;
 
-            margin: 45px auto;
+            margin: 34px auto;
 
             padding: 0 22px;
 
@@ -313,14 +313,14 @@ $paginaRegresar = "../CSRF/admin.php";
 
         .panel {
 
-            padding: 35px;
+            padding: 26px 28px;
 
-            border-radius: 16px;
+            border-radius: 14px;
 
             background: var(--blanco);
 
             box-shadow:
-                0 12px 35px
+                0 8px 24px
                 #03264512;
 
         }
@@ -337,7 +337,7 @@ $paginaRegresar = "../CSRF/admin.php";
 
         .campo {
 
-            margin-top: 20px;
+            margin-top: 16px;
 
         }
 
@@ -357,7 +357,7 @@ $paginaRegresar = "../CSRF/admin.php";
 
             width: 100%;
 
-            padding: 13px;
+            padding: 11px 13px;
 
             border:
                 1px solid
@@ -383,16 +383,16 @@ $paginaRegresar = "../CSRF/admin.php";
 
             display: flex;
 
-            gap: 12px;
+            gap: 10px;
 
-            margin-top: 25px;
+            margin-top: 20px;
 
         }
 
 
         .boton {
 
-            padding: 13px 22px;
+            padding: 10px 18px;
 
             border: none;
 
@@ -427,7 +427,7 @@ $paginaRegresar = "../CSRF/admin.php";
 
         .cancelar {
 
-            padding: 13px 22px;
+            padding: 10px 18px;
 
             border-radius: 9px;
 
@@ -444,9 +444,9 @@ $paginaRegresar = "../CSRF/admin.php";
 
         .mensaje {
 
-            margin-top: 20px;
+            margin-top: 16px;
 
-            padding: 13px;
+            padding: 11px 13px;
 
             border-radius: 8px;
 
