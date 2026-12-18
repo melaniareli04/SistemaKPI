@@ -217,7 +217,8 @@ if ($promedioSegundos !== null) {
             background:
                 linear-gradient(
                     110deg,
-                    #075DA6 0%,
+                    #032645 0%,
+                    #075DA6 48%,
                     #369DF7 100%
                 );
 
@@ -314,9 +315,9 @@ if ($promedioSegundos !== null) {
 
         .icono-administracion {
 
-            width: 56px;
+            width: 58px;
 
-            height: 56px;
+            height: 58px;
 
             margin-right: 16px;
 
@@ -1745,7 +1746,7 @@ if ($promedioSegundos !== null) {
             </h1>
 
             <p>
-                Administrador:
+                Solicitudes de Atencion y Obtencion de KPI's |
                 <strong>
                     <?= htmlspecialchars($_SESSION["usuario"]) ?>
                 </strong>
