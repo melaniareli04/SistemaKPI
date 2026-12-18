@@ -416,14 +416,14 @@ try {
         }
 
         .contenido {
-            padding: 34px;
+            padding: 26px 30px;
             text-align: center;
         }
 
         .icono {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 18px;
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -431,14 +431,14 @@ try {
             background: #FFF1F1;
             border: 1px solid #F5C2C0;
             color: #C62828;
-            font-size: 34px;
+            font-size: 31px;
         }
 
         .nombre {
             color: var(--azul-oscuro);
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 700;
-            margin: 10px 0 12px;
+            margin: 8px 0 10px;
         }
 
         .mensaje {
@@ -451,8 +451,8 @@ try {
 
         .advertencia {
             max-width: 600px;
-            margin: 20px auto 0;
-            padding: 15px 16px;
+            margin: 16px auto 0;
+            padding: 12px 14px;
             border-radius: 9px;
             background: #FFF1F1;
             border: 1px solid #F5C2C0;
@@ -465,16 +465,16 @@ try {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 12px;
-            margin-top: 28px;
+            gap: 10px;
+            margin-top: 22px;
         }
 
         .boton {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 125px;
-            padding: 10px 18px;
+            min-width: 120px;
+            padding: 9px 16px;
             border-radius: 9px;
             text-decoration: none;
             border: none;
