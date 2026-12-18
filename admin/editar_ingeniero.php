@@ -217,49 +217,127 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         header {
 
-            background:
-                linear-gradient(
-                    110deg,
-                    #075DA6 0%,
-                    #369DF7 100%
-                );
-
-            color: var(--blanco);
-
-            padding: 22px 5%;
+            position: relative;
 
             display: flex;
 
-            justify-content: space-between;
-
             align-items: center;
+
+            justify-content: space-between;
 
             gap: 25px;
 
+            padding: 22px 4%;
+
+            color: #FFFFFF;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #032645 0%,
+                    #075DA6 48%,
+                    #369DF7 100%
+                );
+
             box-shadow:
-                0 4px 12px
-                rgba(3, 38, 69, .15);
+                0 6px 24px
+                rgba(3,38,69,.20);
+
+            overflow: hidden;
+
+        }
+
+
+        header:before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+
+            height: 420px;
+
+            right: -170px;
+
+            top: -250px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(255,255,255,.12);
+
+            box-shadow:
+                0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 70px rgba(255,255,255,.025);
+
+        }
+
+
+        header:after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            right: 170px;
+
+            bottom: -150px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.06);
 
         }
 
 
         .encabezado-principal {
 
+            position: relative;
+
+            z-index: 2;
+
             display: flex;
 
             align-items: center;
 
-            gap: 14px;
+            min-width: 0;
 
         }
 
 
         .logo {
 
-            width: 48px;
-            height: 48px;
+            width: 58px;
+
+            height: 58px;
+
+            margin-right: 16px;
+
+            padding: 9px;
+
+            flex-shrink: 0;
 
             object-fit: contain;
+
+            border:
+                1px solid
+                rgba(255,255,255,.18);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,.12);
+
+            box-shadow:
+                0 8px 18px rgba(3,38,69,.20),
+                inset 0 1px 0 rgba(255,255,255,.15);
 
         }
 
@@ -268,51 +346,63 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             margin: 0;
 
-            font-size: 24px;
+            font-size: 26px;
 
-            font-weight: 700;
+            line-height: 1.2;
+
+            letter-spacing: .15px;
 
         }
 
 
         header p {
 
-            margin: 5px 0 0;
+            margin: 7px 0 0;
 
-            font-size: 14px;
+            font-size: 13px;
 
-            opacity: .95;
+            line-height: 1.4;
+
+            color:
+                rgba(255,255,255,.88);
 
         }
 
 
-        /* SESIÓN */
+        /* SESI&Oacute;N */
 
         .sesion {
 
+            position: relative;
+
+            z-index: 3;
+
             text-align: right;
 
-            font-size: 14px;
+            font-size: 13px;
 
         }
 
 
         .etiqueta {
 
-            font-size: 13px;
+            margin-bottom: 4px;
 
-            color: #DCEEFF;
+            color:
+                rgba(255,255,255,.76);
+
+            font-size: 12px;
 
         }
 
 
         .usuario {
 
-            font-size: 15px;
+            color: #FFFFFF;
+
+            font-size: 14px;
 
             font-weight: 700;
-
-            color: var(--blanco);
 
         }
 
@@ -325,17 +415,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             justify-content: center;
 
-            gap: 7px;
+            gap: 8px;
 
             margin-top: 10px;
 
-            padding: 9px 16px;
+            padding: 10px 16px;
 
-            border-radius: 8px;
+            border:
+                1px solid
+                rgba(255,255,255,.65);
+
+            border-radius: 10px;
 
             color: var(--azul-oscuro);
 
-            background: var(--blanco);
+            background:
+                rgba(255,255,255,.96);
 
             text-decoration: none;
 
@@ -343,16 +438,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             font-weight: 700;
 
-            transition: .2s ease;
+            box-shadow:
+                0 5px 14px
+                rgba(3,38,69,.16);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
 
         }
 
 
         .salir:hover {
 
-            background: #F4FAFF;
+            background: #FFFFFF;
 
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(3,38,69,.22);
 
         }
 
@@ -360,7 +466,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         .salir img {
 
             width: 18px;
+
             height: 18px;
+
+            object-fit: contain;
 
         }
 
@@ -371,22 +480,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             width: 92%;
 
-            max-width: 800px;
+            max-width: 860px;
 
-            margin: 35px auto 45px;
+            margin: 34px auto 52px;
 
         }
 
 
         .panel {
 
-            background: var(--blanco);
+            background: #FFFFFF;
+
+            border:
+                1px solid
+                #DCEEFF;
 
             border-radius: 14px;
 
             box-shadow:
-                0 4px 14px
-                rgba(3, 38, 69, .08);
+                0 6px 20px
+                rgba(3,38,69,.08);
 
             overflow: hidden;
 
@@ -395,11 +508,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .encabezado-panel {
 
-            background: var(--azul-oscuro);
-
-            color: var(--blanco);
-
-            padding: 22px 28px;
+            position: relative;
 
             display: flex;
 
@@ -407,33 +516,107 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             gap: 14px;
 
+            padding: 22px 28px;
+
+            color: #FFFFFF;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #032645 0%,
+                    #075DA6 55%,
+                    #369DF7 100%
+                );
+
+            overflow: hidden;
+
+        }
+
+
+        .encabezado-panel:after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            right: -65px;
+
+            top: -95px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            box-shadow:
+                0 0 0 25px rgba(255,255,255,.025),
+                0 0 0 50px rgba(255,255,255,.018);
+
         }
 
 
         .encabezado-panel img {
 
-            width: 38px;
-            height: 38px;
+            position: relative;
+
+            z-index: 1;
+
+            width: 42px;
+
+            height: 42px;
+
+            padding: 7px;
+
+            object-fit: contain;
+
+            border:
+                1px solid
+                rgba(255,255,255,.18);
+
+            border-radius: 11px;
+
+            background:
+                rgba(255,255,255,.10);
 
         }
 
 
         .encabezado-panel h2 {
 
+            position: relative;
+
+            z-index: 1;
+
             margin: 0;
 
             font-size: 21px;
+
+            line-height: 1.25;
+
+            font-weight: 700;
 
         }
 
 
         .encabezado-panel p {
 
+            position: relative;
+
+            z-index: 1;
+
             margin: 5px 0 0;
 
             font-size: 13px;
 
-            color: #DCEEFF;
+            line-height: 1.4;
+
+            color:
+                rgba(255,255,255,.84);
 
         }
 
@@ -479,13 +662,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 1px solid
                 var(--borde);
 
-            border-radius: 8px;
+            border-radius: 9px;
 
-            font-family: Arial, Helvetica, sans-serif;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
 
             font-size: 14px;
 
             color: #34495E;
+
+            background: #FFFFFF;
 
             outline: none;
 
@@ -522,7 +710,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             padding: 13px 15px;
 
-            border-radius: 8px;
+            border-radius: 9px;
 
             margin-bottom: 20px;
 
@@ -535,7 +723,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: #FFF1F1;
 
-            border: 1px solid #F5C2C0;
+            border:
+                1px solid
+                #F5C2C0;
 
             color: #B42318;
 
@@ -546,7 +736,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: #E8F7ED;
 
-            border: 1px solid #B7DFC1;
+            border:
+                1px solid
+                #B7DFC1;
 
             color: #23733B;
 
@@ -586,7 +778,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             padding: 10px 17px;
 
-            border-radius: 8px;
+            border-radius: 9px;
 
             text-decoration: none;
 
@@ -594,13 +786,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             cursor: pointer;
 
-            font-family: Arial, Helvetica, sans-serif;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
 
             font-size: 14px;
 
             font-weight: 700;
 
-            transition: .2s ease;
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
 
         }
 
@@ -611,6 +809,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             color: var(--blanco);
 
+            box-shadow:
+                0 5px 14px
+                rgba(54,157,247,.18);
+
         }
 
 
@@ -618,7 +820,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: var(--azul-oscuro);
 
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(3,38,69,.18);
 
         }
 
@@ -640,7 +846,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             background: var(--azul-suave);
 
+            transform: translateY(-2px);
+
         }
+
+
 
 
         @media (max-width: 650px) {
