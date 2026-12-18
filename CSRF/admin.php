@@ -858,9 +858,9 @@ if ($promedioSegundos !== null) {
 
     min-width: 0;
 
-    min-height: 225px;
+    min-height: 205px;
 
-    padding: 24px 22px 21px;
+    padding: 20px 20px 18px;
 
     background:
         linear-gradient(
@@ -998,11 +998,11 @@ if ($promedioSegundos !== null) {
 
     z-index: 1;
 
-    width: 68px;
+    width: 62px;
 
-    height: 68px;
+    height: 62px;
 
-    margin-top: 18px;
+    margin-top: 14px;
 
     border-radius: 15px;
 
@@ -1049,9 +1049,9 @@ if ($promedioSegundos !== null) {
 
 .icono-modulo img {
 
-    width: 40px;
+    width: 36px;
 
-    height: 40px;
+    height: 36px;
 
     object-fit: contain;
 
