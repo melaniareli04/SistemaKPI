@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 
@@ -260,310 +260,252 @@ try {
 
 
         header {
-
-            background:
-                linear-gradient(
-                    110deg,
-                    #075DA6 0%,
-                    #369DF7 100%
-                );
-
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                110deg,
+                #032645 0%,
+                #075DA6 48%,
+                #369DF7 100%
+            );
             color: var(--blanco);
-
             padding: 22px 5%;
-
             display: flex;
-
             justify-content: space-between;
-
             align-items: center;
-
             gap: 25px;
-
-            box-shadow:
-                0 4px 12px
-                rgba(3, 38, 69, .15);
-
+            box-shadow: 0 4px 14px rgba(3, 38, 69, .18);
         }
 
+        header::before,
+        header::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .07);
+            pointer-events: none;
+        }
+
+        header::before {
+            width: 180px;
+            height: 180px;
+            right: -55px;
+            top: -95px;
+        }
+
+        header::after {
+            width: 110px;
+            height: 110px;
+            left: 42%;
+            bottom: -75px;
+        }
 
         .encabezado-principal {
-
+            position: relative;
+            z-index: 1;
             display: flex;
-
             align-items: center;
-
             gap: 14px;
-
         }
-
 
         .logo {
-
-            width: 48px;
-            height: 48px;
-
+            width: 58px;
+            height: 58px;
             object-fit: contain;
-
         }
-
 
         header h1 {
-
             margin: 0;
-
             font-size: 24px;
-
+            line-height: 1.2;
         }
-
 
         header p {
-
             margin: 5px 0 0;
-
             font-size: 14px;
-
+            line-height: 1.4;
         }
-
 
         .sesion {
-
+            position: relative;
+            z-index: 1;
             text-align: right;
-
             font-size: 14px;
-
         }
-
 
         .etiqueta {
-
             font-size: 13px;
-
             color: #DCEEFF;
-
         }
-
 
         .usuario {
-
             font-size: 15px;
-
             font-weight: 700;
-
         }
-
 
         .salir {
-
             display: inline-flex;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 7px;
-
             margin-top: 10px;
-
             padding: 9px 16px;
-
             border-radius: 8px;
-
             color: var(--azul-oscuro);
-
             background: var(--blanco);
-
             text-decoration: none;
-
             font-size: 13px;
-
             font-weight: 700;
-
+            transition: .2s ease;
         }
 
+        .salir:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(3, 38, 69, .18);
+        }
 
         .salir img {
-
             width: 18px;
             height: 18px;
-
         }
-
 
         main {
-
             width: 92%;
-
-            max-width: 650px;
-
-            margin: 60px auto;
-
+            max-width: 760px;
+            margin: 34px auto 52px;
         }
-
 
         .panel {
-
             background: var(--blanco);
-
+            border: 1px solid #DCEEFF;
             border-radius: 14px;
-
-            box-shadow:
-                0 4px 14px
-                rgba(3, 38, 69, .08);
-
+            box-shadow: 0 6px 20px rgba(3, 38, 69, .08);
             overflow: hidden;
-
         }
-
 
         .encabezado-panel {
-
-            background: var(--azul-oscuro);
-
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                110deg,
+                #032645 0%,
+                #075DA6 52%,
+                #369DF7 100%
+            );
             color: var(--blanco);
-
             padding: 22px 28px;
-
         }
 
+        .encabezado-panel::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            right: -35px;
+            top: -70px;
+            background: rgba(255, 255, 255, .08);
+            pointer-events: none;
+        }
 
         .encabezado-panel h2 {
-
+            position: relative;
+            z-index: 1;
             margin: 0;
-
             font-size: 21px;
-
         }
-
 
         .contenido {
-
-            padding: 30px;
-
+            padding: 34px;
             text-align: center;
-
         }
-
 
         .icono {
-
-            font-size: 45px;
-
-            margin-bottom: 15px;
-
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #FFF1F1;
+            border: 1px solid #F5C2C0;
+            color: #C62828;
+            font-size: 34px;
         }
-
 
         .nombre {
-
             color: var(--azul-oscuro);
-
-            font-size: 20px;
-
+            font-size: 21px;
             font-weight: 700;
-
-            margin: 10px 0;
-
+            margin: 10px 0 12px;
         }
-
 
         .mensaje {
-
+            max-width: 560px;
+            margin: 0 auto;
             color: var(--gris);
-
             font-size: 14px;
-
-            line-height: 1.6;
-
+            line-height: 1.65;
         }
-
 
         .advertencia {
-
-            margin-top: 20px;
-
-            padding: 14px;
-
-            border-radius: 8px;
-
+            max-width: 600px;
+            margin: 20px auto 0;
+            padding: 15px 16px;
+            border-radius: 9px;
             background: #FFF1F1;
-
             border: 1px solid #F5C2C0;
-
             color: #B42318;
-
             font-size: 14px;
-
+            line-height: 1.55;
         }
-
 
         .botones {
-
             display: flex;
-
             justify-content: center;
-
-            gap: 10px;
-
-            margin-top: 25px;
-
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
         }
-
 
         .boton {
-
             display: inline-flex;
-
             align-items: center;
-
             justify-content: center;
-
+            min-width: 125px;
             padding: 10px 18px;
-
-            border-radius: 8px;
-
+            border-radius: 9px;
             text-decoration: none;
-
             border: none;
-
             cursor: pointer;
-
             font-family: Arial, Helvetica, sans-serif;
-
             font-size: 14px;
-
             font-weight: 700;
-
+            transition: .2s ease;
         }
-
 
         .cancelar {
-
             background: #F4FAFF;
-
             color: var(--azul-oscuro);
-
             border: 1px solid var(--azul-suave);
-
         }
 
+        .cancelar:hover {
+            background: #E7F3FE;
+            transform: translateY(-1px);
+        }
 
         .eliminar {
-
             background: #C62828;
-
             color: var(--blanco);
-
         }
-
 
         .eliminar:hover {
-
             background: #A91F1F;
-
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(198, 40, 40, .22);
         }
-
-
         @media (max-width: 600px) {
 
             header {
@@ -715,7 +657,7 @@ try {
 
                 <p class="mensaje">
 
-                    ¿Estás segura de que deseas eliminar
+                    ¿Estás seguro de que deseas eliminar
                     este ingeniero del sistema?
 
                     <br><br>
