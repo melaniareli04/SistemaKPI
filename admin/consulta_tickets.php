@@ -129,8 +129,8 @@ header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:25px;
-    padding:22px 4%;
+    gap:20px;
+    padding:20px 5%;
     color:#FFFFFF;
     background:
         linear-gradient(
@@ -140,8 +140,8 @@ header{
             #369DF7 100%
         );
     box-shadow:
-        0 6px 24px
-        rgba(3,38,69,.20);
+        0 4px 14px
+        rgba(3,38,69,.12);
     overflow:hidden;
 }
 
@@ -200,16 +200,17 @@ header:after{
 
 header h1{
     margin:0;
-    font-size:26px;
+    font-size:25px;
     line-height:1.2;
     letter-spacing:.15px;
 }
 
 header p{
-    margin:7px 0 0;
-    font-size:13px;
-    line-height:1.4;
-    color:rgba(255,255,255,.88);
+    margin:5px 0 0;
+    color:#DCEEFF;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.2;
 }
 
 .sesion{
@@ -298,7 +299,7 @@ header p{
     align-items:center;
     justify-content:space-between;
     gap:20px;
-    padding:22px 28px;
+    padding:20px 28px;
     color:#FFFFFF;
     background:
         linear-gradient(
@@ -362,15 +363,15 @@ header p{
 ========================================================= */
 
 .contenido-panel{
-    padding:26px;
+    padding:22px 24px;
 }
 
 .barra-superior{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:20px;
-    margin-bottom:22px;
+    gap:18px;
+    margin-bottom:18px;
 }
 
 .descripcion{
@@ -449,7 +450,7 @@ table{
 }
 
 thead th{
-    padding:14px 13px;
+    padding:12px 13px;
     background:
         linear-gradient(
             135deg,
@@ -475,7 +476,7 @@ thead th:last-child{
 }
 
 tbody td{
-    padding:13px;
+    padding:11px 13px;
     background:#FFFFFF;
     color:#253B50;
     font-size:13px;
