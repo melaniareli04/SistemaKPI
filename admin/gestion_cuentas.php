@@ -122,8 +122,8 @@ header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:25px;
-    padding:22px 4%;
+    gap:20px;
+    padding:20px 5%;
     color:#FFFFFF;
     background:
         linear-gradient(
@@ -133,8 +133,8 @@ header{
             #369DF7 100%
         );
     box-shadow:
-        0 6px 24px
-        rgba(3,38,69,.20);
+        0 4px 14px
+        rgba(3,38,69,.12);
     overflow:hidden;
 }
 
@@ -193,16 +193,17 @@ header::after{
 
 header h1{
     margin:0;
-    font-size:26px;
+    font-size:25px;
     line-height:1.2;
     letter-spacing:.15px;
 }
 
 header p{
-    margin:7px 0 0;
-    color:rgba(255,255,255,.88);
-    font-size:13px;
-    line-height:1.4;
+    margin:5px 0 0;
+    color:#DCEEFF;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.2;
 }
 
 .sesion{
@@ -267,7 +268,7 @@ main{
     position:relative;
     width:92%;
     max-width:1250px;
-    margin:34px auto 52px;
+    margin:28px auto 44px;
 }
 
 .panel{
@@ -309,7 +310,7 @@ main{
     align-items:center;
     justify-content:space-between;
     gap:20px;
-    padding:22px 26px;
+    padding:20px 26px;
     background:
         linear-gradient(
             145deg,
@@ -385,7 +386,7 @@ main{
 .contenido-panel{
     position:relative;
     z-index:1;
-    padding:26px;
+    padding:22px 24px;
 }
 
 .barra-acciones{
@@ -393,7 +394,7 @@ main{
     align-items:center;
     justify-content:space-between;
     gap:18px;
-    margin-bottom:20px;
+    margin-bottom:18px;
 }
 
 .descripcion{
@@ -469,7 +470,7 @@ table{
 }
 
 th{
-    padding:14px 15px;
+    padding:12px 13px;
     color:#FFFFFF;
     background:
         linear-gradient(
@@ -494,7 +495,7 @@ th:last-child{
 }
 
 td{
-    padding:13px 15px;
+    padding:11px 13px;
     color:#253B50;
     background:#FFFFFF;
     border-bottom:1px solid #E7F3FE;
@@ -625,7 +626,7 @@ td:nth-child(2){
 ========================================================= */
 
 .regresar-contenedor{
-    margin-top:22px;
+    margin-top:18px;
 }
 
 .regresar{
