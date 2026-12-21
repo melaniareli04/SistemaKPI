@@ -428,9 +428,9 @@ try {
             align-items: center;
             justify-content: center;
             border-radius: 14px;
-            background: #FFF1F1;
-            border: 1px solid #F5C2C0;
-            color: #C62828;
+            background: #E7F3FE;
+            border: 1px solid #BADDFC;
+            color: #075DA6;
             font-size: 31px;
         }
 
@@ -454,9 +454,9 @@ try {
             margin: 16px auto 0;
             padding: 12px 14px;
             border-radius: 9px;
-            background: #FFF1F1;
-            border: 1px solid #F5C2C0;
-            color: #B42318;
+            background: #F4FAFF;
+            border: 1px solid #BADDFC;
+            color: #075DA6;
             font-size: 14px;
             line-height: 1.55;
         }
@@ -497,14 +497,26 @@ try {
         }
 
         .eliminar {
-            background: #C62828;
+            background:
+                linear-gradient(
+                    135deg,
+                    #075DA6,
+                    #032645
+                );
             color: var(--blanco);
+            border: 1px solid #075DA6;
+            box-shadow: 0 4px 10px rgba(7,93,166,.14);
         }
 
         .eliminar:hover {
-            background: #A91F1F;
+            background:
+                linear-gradient(
+                    135deg,
+                    #032645,
+                    #075DA6
+                );
             transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(198, 40, 40, .22);
+            box-shadow: 0 6px 13px rgba(7,93,166,.20);
         }
         @media (max-width: 600px) {
 
