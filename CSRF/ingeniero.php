@@ -1121,10 +1121,20 @@ tbody tr:last-child td{
 
     .tarjetas{
         grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:15px;
     }
 
     .modulos{
         grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:15px;
+    }
+
+    .contenedor{
+        width:92%;
+    }
+
+    .tabla-contenedor{
+        padding:6px;
     }
 }
 
@@ -1137,7 +1147,7 @@ tbody tr:last-child td{
 
     .contenedor{
         width:94%;
-        margin-top:24px;
+        margin-top:22px;
     }
 
     .tarjetas,
@@ -1145,13 +1155,29 @@ tbody tr:last-child td{
         grid-template-columns:1fr;
     }
 
+    .tarjeta{
+        min-height:112px;
+        padding:18px;
+    }
+
+    .modulo{
+        padding:18px;
+    }
+
     .filtros{
         flex-direction:column;
         align-items:stretch;
+        gap:10px;
+        padding:11px;
+    }
+
+    .busqueda{
+        min-width:0;
     }
 
     .selector-estado{
         justify-content:space-between;
+        gap:10px;
     }
 
     .selector-estado select{
@@ -1161,13 +1187,18 @@ tbody tr:last-child td{
     .boton-salir{
         align-self:flex-end;
     }
+
+    .tabla-contenedor{
+        border-radius:13px;
+    }
 }
 
 @media(max-width:520px){
 
     header{
         flex-direction:column;
-        gap:16px;
+        gap:14px;
+        padding:16px 5%;
     }
 
     .encabezado-izquierdo{
@@ -1175,30 +1206,45 @@ tbody tr:last-child td{
     }
 
     .icono-administracion{
-        width:48px;
-        height:48px;
-        margin-right:12px;
+        width:46px;
+        height:46px;
+        margin-right:11px;
     }
 
     .icono-administracion img{
-        width:31px;
-        height:31px;
+        width:30px;
+        height:30px;
     }
 
     header h1{
-        font-size:21px;
+        font-size:20px;
+        line-height:1.25;
     }
 
     header p{
-        font-size:12px;
+        font-size:11.5px;
+        line-height:1.4;
     }
 
     .boton-salir{
         width:100%;
     }
 
+    .tarjeta{
+        min-height:108px;
+        padding:17px;
+    }
+
     .tarjeta .numero{
         font-size:25px;
+    }
+
+    .modulo{
+        padding:17px;
+    }
+
+    .modulo h3{
+        font-size:16px;
     }
 
     .selector-estado{
@@ -1208,6 +1254,10 @@ tbody tr:last-child td{
 
     .selector-estado select{
         width:100%;
+    }
+
+    .boton-modulo{
+        padding:9px 12px;
     }
 }
 
