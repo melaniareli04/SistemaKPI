@@ -593,16 +593,28 @@ td:nth-child(2){
 }
 
 .boton-eliminar{
-    color:#B42318;
-    background:#FFF1F1;
-    border:1px solid #F5C2C0;
+    color:#FFFFFF;
+    background:
+        linear-gradient(
+            135deg,
+            #075DA6,
+            #032645
+        );
+    border:1px solid #075DA6;
+    box-shadow:
+        0 4px 10px rgba(7,93,166,.14);
 }
 
 .boton-eliminar:hover{
-    background:#FFE1E1;
+    background:
+        linear-gradient(
+            135deg,
+            #032645,
+            #075DA6
+        );
     transform:translateY(-1px);
     box-shadow:
-        0 4px 9px rgba(180,35,24,.12);
+        0 6px 13px rgba(7,93,166,.20);
 }
 
 
@@ -672,11 +684,6 @@ td:nth-child(2){
     .sesion{
         width:100%;
         justify-content:space-between;
-    }
-
-    .usuario-info{
-        align-items:flex-start;
-        text-align:left;
     }
 
     .encabezado-panel{
