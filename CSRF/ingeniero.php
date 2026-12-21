@@ -1020,34 +1020,37 @@ tbody tr:last-child td{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    padding:5px 9px;
+    min-height:26px;
+    padding:5px 10px;
+    border:1px solid transparent;
     border-radius:999px;
     font-size:10.5px;
     font-weight:700;
     line-height:1;
+    letter-spacing:.1px;
     white-space:nowrap;
 }
 
 .estado-abierto{
-    border:1px solid #8EC8FA;
+    border-color:#8EC8FA;
     background:#E7F3FE;
     color:#075DA6;
 }
 
 .estado-atendiendose{
-    border:1px solid #F0D08A;
+    border-color:#F0D08A;
     background:#FFF5DF;
     color:#946000;
 }
 
 .estado-cerrado{
-    border:1px solid #9BD4A7;
+    border-color:#9BD4A7;
     background:#E8F7EC;
     color:#247A3B;
 }
 
 .estado-sin-definir{
-    border:1px solid #D4D8DC;
+    border-color:#D4D8DC;
     background:#F1F3F5;
     color:#666;
 }
@@ -1076,31 +1079,38 @@ tbody tr:last-child td{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    padding:7px 12px;
-    border:1px solid rgba(54,157,247,.25);
-    border-radius:8px;
+    min-width:78px;
+    padding:8px 13px;
+    border:1px solid rgba(54,157,247,.28);
+    border-radius:9px;
     background:linear-gradient(135deg,#369DF7,#075DA6);
-    color:#fff;
+    color:#FFFFFF;
     text-decoration:none;
     font-size:11.5px;
     font-weight:700;
+    line-height:1.2;
     white-space:nowrap;
-    box-shadow:0 2px 7px rgba(54,157,247,.14);
+    box-shadow:0 3px 9px rgba(54,157,247,.16);
     transition:
         transform .2s ease,
-        box-shadow .2s ease;
+        box-shadow .2s ease,
+        border-color .2s ease;
 }
 
 .boton:hover{
     transform:translateY(-2px);
-    box-shadow:0 6px 13px rgba(54,157,247,.25);
+    border-color:#075DA6;
+    box-shadow:0 7px 15px rgba(54,157,247,.27);
 }
 
 .sin-resultados{
-    padding:38px!important;
+    padding:42px 24px!important;
+    border-bottom:none!important;
     color:#667085;
     text-align:center;
     font-size:14px;
+    font-weight:600;
+    background:#FBFDFF!important;
 }
 
 /* =========================================================
