@@ -751,18 +751,18 @@ header p{
 .modulos{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:16px;
+    gap:17px;
     margin-bottom:24px;
 }
 
 .modulo{
     position:relative;
     min-width:0;
-    padding:18px;
-    border:1px solid var(--borde);
-    border-radius:14px;
+    padding:20px;
+    border:1px solid #DCEEFF;
+    border-radius:15px;
     background:#FFFFFF;
-    box-shadow:0 6px 20px rgba(3,38,69,.08);
+    box-shadow:0 6px 20px rgba(3,38,69,.07);
     overflow:hidden;
     transition:
         transform .2s ease,
@@ -782,8 +782,8 @@ header p{
 
 .modulo:hover{
     transform:translateY(-3px);
-    border-color:var(--azul3);
-    box-shadow:0 12px 28px rgba(3,38,69,.10);
+    border-color:#8EC8FA;
+    box-shadow:0 12px 28px rgba(3,38,69,.11);
 }
 
 .modulo h3{
@@ -795,8 +795,8 @@ header p{
 
 .modulo p{
     min-height:40px;
-    margin:0 0 14px;
-    color:var(--gris);
+    margin:0 0 15px;
+    color:#667085;
     font-size:13px;
     line-height:1.55;
 }
@@ -810,7 +810,7 @@ header p{
     border:1px solid rgba(54,157,247,.25);
     border-radius:10px;
     background:linear-gradient(135deg,#369DF7,#075DA6);
-    color:#fff;
+    color:#FFFFFF;
     text-decoration:none;
     font-size:13px;
     font-weight:700;
@@ -831,6 +831,7 @@ header p{
     object-fit:contain;
 }
 
+
 /* =========================================================
    FILTROS
 ========================================================= */
@@ -841,33 +842,33 @@ header p{
     gap:11px;
     width:100%;
     margin-bottom:15px;
-    padding:10px 11px;
-    border:1px solid var(--borde);
-    border-radius:13px;
-    background:#FFFFFF;
-    box-shadow:0 4px 16px rgba(3,38,69,.06);
+    padding:12px;
+    border:1px solid #DCEEFF;
+    border-radius:14px;
+    background:#F8FBFF;
+    box-shadow:0 4px 16px rgba(3,38,69,.05);
+    flex-wrap:wrap;
 }
 
 .busqueda{
     position:relative;
     flex:1;
-    min-width:0;
+    min-width:280px;
 }
 
 .busqueda input{
     width:100%;
     height:42px;
     padding:10px 14px 10px 41px;
-    border:1px solid var(--azul4);
+    border:1px solid #BADDFC;
     border-radius:10px;
     outline:none;
-    background:#F9FCFF;
+    background:#FFFFFF;
     color:var(--oscuro);
     font-size:14px;
     transition:
         border-color .2s ease,
-        box-shadow .2s ease,
-        background .2s ease;
+        box-shadow .2s ease;
 }
 
 .busqueda input::placeholder{
@@ -875,9 +876,8 @@ header p{
 }
 
 .busqueda input:focus{
-    border-color:var(--azul2);
-    background:#fff;
-    box-shadow:0 0 0 4px rgba(54,157,247,.11);
+    border-color:#369DF7;
+    box-shadow:0 0 0 3px rgba(54,157,247,.12);
 }
 
 .icono-busqueda{
@@ -911,10 +911,10 @@ header p{
     min-width:160px;
     height:42px;
     padding:0 12px;
-    border:1px solid var(--azul4);
+    border:1px solid #BADDFC;
     border-radius:10px;
     outline:none;
-    background:#F9FCFF;
+    background:#FFFFFF;
     color:var(--oscuro);
     font-size:13px;
     font-weight:700;
@@ -925,9 +925,10 @@ header p{
 }
 
 .selector-estado select:focus{
-    border-color:var(--azul2);
-    box-shadow:0 0 0 4px rgba(54,157,247,.11);
+    border-color:#369DF7;
+    box-shadow:0 0 0 3px rgba(54,157,247,.12);
 }
+
 
 /* =========================================================
    TABLA
@@ -935,10 +936,10 @@ header p{
 
 .tabla-contenedor{
     width:100%;
-    padding:6px;
-    border:1px solid var(--borde);
-    border-radius:14px;
-    background:#fff;
+    padding:7px;
+    border:1px solid #DCEEFF;
+    border-radius:15px;
+    background:#FFFFFF;
     overflow-x:auto;
     box-shadow:0 5px 18px rgba(3,38,69,.06);
 }
@@ -952,14 +953,10 @@ table{
 }
 
 th{
-    padding:12px 13px;
+    padding:13px 13px;
     border-bottom:2px solid #064D88;
-    background:linear-gradient(
-        135deg,
-        #075DA6,
-        #0B6EBE
-    );
-    color:#fff;
+    background:linear-gradient(135deg,#075DA6,#0B6EBE);
+    color:#FFFFFF;
     text-align:left;
     font-size:10.5px;
     font-weight:700;
@@ -984,7 +981,7 @@ td{
 }
 
 tbody tr{
-    background:#fff;
+    background:#FFFFFF;
     transition:background .15s ease;
 }
 
@@ -1009,6 +1006,7 @@ tbody tr:last-child td{
     color:#7B8794;
     font-size:10.5px;
 }
+
 
 /* =========================================================
    ESTADOS
