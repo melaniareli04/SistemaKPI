@@ -643,30 +643,33 @@ header p{
     align-items:center;
     gap:11px;
     margin-bottom:22px;
-    padding:13px 17px;
-    border:1px solid var(--borde);
-    border-left:4px solid var(--azul2);
-    border-radius:12px;
-    background:rgba(255,255,255,.88);
-    color:var(--azul);
+    padding:12px 16px;
+    border:1px solid #DCEEFF;
+    border-left:4px solid #369DF7;
+    border-radius:13px;
+    background:linear-gradient(90deg,#F8FBFF,#FFFFFF);
+    color:#075DA6;
     font-size:13px;
-    box-shadow:0 5px 18px rgba(3,38,69,.06);
+    font-weight:600;
+    box-shadow:0 4px 15px rgba(3,38,69,.05);
 }
 
 #estadoSincronizacion:before{
-    content:"↻";
+    content:"\21BB";
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    width:25px;
-    height:25px;
+    width:27px;
+    height:27px;
     flex-shrink:0;
+    border:1px solid #BADDFC;
     border-radius:50%;
-    background:var(--fondo);
-    color:var(--azul);
+    background:#E7F3FE;
+    color:#075DA6;
     font-size:16px;
     font-weight:bold;
 }
+
 
 /* =========================================================
    TARJETAS KPI
@@ -675,24 +678,24 @@ header p{
 .tarjetas{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:16px;
+    gap:17px;
     margin-bottom:26px;
 }
 
 .tarjeta{
     position:relative;
     min-width:0;
-    min-height:122px;
-    padding:18px 18px;
-    border:1px solid var(--borde);
-    border-radius:14px;
+    min-height:126px;
+    padding:20px;
+    border:1px solid #DCEEFF;
+    border-radius:15px;
     background:#FFFFFF;
-    box-shadow:0 5px 18px rgba(3,38,69,.07);
+    box-shadow:0 6px 20px rgba(3,38,69,.07);
     overflow:hidden;
     transition:
-        transform .18s ease,
-        box-shadow .18s ease,
-        border-color .18s ease;
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
 }
 
 .tarjeta:before{
@@ -708,41 +711,42 @@ header p{
 .tarjeta:after{
     content:"";
     position:absolute;
-    width:76px;
-    height:76px;
-    right:-38px;
-    bottom:-38px;
+    width:86px;
+    height:86px;
+    right:-43px;
+    bottom:-43px;
     border-radius:50%;
     background:rgba(54,157,247,.055);
 }
 
 .tarjeta:hover{
-    transform:translateY(-1px);
-    border-color:var(--azul3);
-    box-shadow:0 9px 22px rgba(3,38,69,.10);
+    transform:translateY(-3px);
+    border-color:#8EC8FA;
+    box-shadow:0 12px 27px rgba(3,38,69,.11);
 }
 
 .tarjeta h3{
     position:relative;
     z-index:1;
-    margin:0 0 8px;
-    color:var(--gris);
+    margin:0 0 9px;
+    color:#667085;
     font-size:11px;
     font-weight:700;
     line-height:1.35;
     text-transform:uppercase;
-    letter-spacing:.5px;
+    letter-spacing:.55px;
 }
 
 .tarjeta .numero{
     position:relative;
     z-index:1;
     color:var(--oscuro);
-    font-size:28px;
+    font-size:29px;
     font-weight:800;
     line-height:1.15;
     overflow-wrap:anywhere;
 }
+
 
 /* =========================================================
    MODULOS
